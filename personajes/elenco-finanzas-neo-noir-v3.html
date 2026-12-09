@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elenco v3 — Finanzas y Fortunas Perdidas (Editorial Neo-Noir)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #07090d; color: #f1f5f9; font-family: 'Inter', sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; overflow-x: hidden;
+  }
+  header {
+    width: 100%; max-width: 1200px; padding: 20px 24px 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .brand-title { display: flex; flex-direction: column; }
+  .brand-title span.tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #eab308; margin-bottom: 4px; }
+  .brand-title h1 { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 900; letter-spacing: .04em; color: #fff; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: #cbd5e1; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 6px; cursor: pointer; transition: all .2s ease; }
+  button:hover { background: rgba(255,255,255,.12); color: #fff; }
+  button.active { background: #eab308; color: #090b10; border-color: #eab308; font-weight: 800; }
+  .stage-wrapper { position: relative; width: 100%; max-width: 1200px; padding: 20px 24px; display: flex; flex-direction: column; align-items: center; }
+  .canvas-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #0b0e14; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 70px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.09); }
+  canvas { width: 100%; height: 100%; display: block; }
+  .hud-bar { width: 100%; margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); padding: 12px 18px; border-radius: 10px; }
+  .char-info { display: flex; flex-direction: column; gap: 3px; }
+  .char-info h2 { font-size: 16px; font-weight: 800; color: #fff; }
+  .char-info p { font-size: 13px; color: #94a3b8; }
+  .mood-controls { display: flex; gap: 8px; align-items: center; }
+  .mood-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b; text-transform: uppercase; margin-right: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-title">
+    <span class="tag">Biblia Visual · Estilo Editorial Neo-Noir (v3)</span>
+    <h1>FINANZAS &amp; FORTUNAS PERDIDAS</h1>
+  </div>
+  <div class="controls" id="charButtons">
+    <button class="active" data-char="all">Elenco Completo (7)</button>
+    <button data-char="0">1. Heredero</button>
+    <button data-char="1">2. Falso Rico</button>
+    <button data-char="2">3. Estratega</button>
+    <button data-char="3">4. Nuevo Rico</button>
+    <button data-char="4">5. Estafador</button>
+    <button data-char="5">6. Banquero</button>
+    <button data-char="6">7. Visionario</button>
+  </div>
+</header>
+<div class="stage-wrapper">
+  <div class="canvas-frame"><canvas id="stage" width="1920" height="1080"></canvas></div>
+  <div class="hud-bar">
+    <div class="char-info">
+      <h2 id="infoTitle">Elenco Oficial — 7 Arquetipos Financieros</h2>
+      <p id="infoDesc">Siluetas de alto contraste, sombras duras tipo novela gráfica e iluminación dramática sobre fondo oscuro texturizado.</p>
+    </div>
+    <div class="mood-controls">
+      <span class="mood-label">Estado:</span>
+      <button class="mood-btn active" data-mood="neutral">Normal / Pose</button>
+      <button class="mood-btn" data-mood="win">Euforia / Ganancia</button>
+      <button class="mood-btn" data-mood="crash">Pánico / Quiebra</button>
+    </div>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+let selectedChar = 'all';
+let currentMood = 'neutral';
+let time = 0;
+
+const CAST = [
+  { id:0, name:"El Heredero Derrochador", role:"Cuna de oro · Dinero fácil que se evapora", desc:"Bata de seda púrpura y ribetes dorados, copa en mano, mirada arrogante. Quema fortunas heredadas sin mirar el saldo.", accent:"#f59e0b", secondary:"#581c87", skin:"#f1c29b", hair:"#d97706", hairStyle:"slick", outfit:"robe", prop:"champagne", ticker:"-$4,200,000" },
+  { id:1, name:"El Falso Millonario", role:"Logomanía a crédito · Apariencia y deuda", desc:"Chaqueta saturada de monogramas LV, hebilla dorada tipo Versace, gafas neón y tarjetas al límite. Puro logo por fuera, deuda por dentro.", accent:"#ec4899", secondary:"#1e293b", skin:"#e0ac69", hair:"#18181b", hairStyle:"fade", outfit:"flashy_lv", prop:"cards", ticker:"DEUDA 98%" },
+  { id:2, name:"El Estratega Austerio", role:"Mente fría y sagaz · Lujo silencioso", desc:"Abrigo estructurado oscuro sin logos, mirada afilada, barba recortada y tablet con métricas. Observa en silencio y golpea cuando el mercado cae.", accent:"#10b981", secondary:"#064e3b", skin:"#eab686", hair:"#1e293b", hairStyle:"sharp_quiff", outfit:"sharp_coat", prop:"tablet", ticker:"+14.8% ANUAL" },
+  { id:3, name:"El Nuevo Rico Impulsivo", role:"Golpe de suerte · Cero educación financiera", desc:"Chaqueta bomber, cadena gruesa de oro y fajo de billetes. Ganó millones de golpe pero no sabe cómo retenerlos.", accent:"#38bdf8", secondary:"#0f172a", skin:"#8d5524", hair:"#09090b", hairStyle:"curly", outfit:"street", prop:"cash", ticker:"+$10M -> $0" },
+  { id:4, name:"El Estafador de Cuello Blanco", role:"Esquemas Ponzi y burbujas · Encanto letal", desc:"Traje impecable, corbata rojo sangre y sonrisa calculada. Promete rentabilidades imposibles antes de desaparecer.", accent:"#ef4444", secondary:"#450a0a", skin:"#f5cba7", hair:"#1e293b", hairStyle:"parted", outfit:"suit_red", prop:"briefcase", ticker:"PONZI 400%" },
+  { id:5, name:"El Banquero / El Sistema", role:"Instituciones y monopolios · Siempre cobra", desc:"Traje gris acero geométrico, lentes rectangulares y reloj de bolsillo. Nunca pierde sin importar quién quiebre.", accent:"#94a3b8", secondary:"#1e293b", skin:"#d6b49c", hair:"#e2e8f0", hairStyle:"silver", outfit:"banker", prop:"scale", ticker:"COMISIÓN +3%" },
+  { id:6, name:"El Visionario Obsesivo", role:"Todo o nada · Genio o ruina total", desc:"Camisa arremangada, corbata floja, cabello revuelto y planos en mano. Apuesta hasta el último centavo en una sola idea.", accent:"#a855f7", secondary:"#3b0764", skin:"#f0c097", hair:"#27272a", hairStyle:"messy", outfit:"inventor", prop:"blueprint", ticker:"ALL-IN 100%" }
+];
+
+const grainCanvas = document.createElement('canvas');
+grainCanvas.width = 256; grainCanvas.height = 256;
+const gCtx = grainCanvas.getContext('2d');
+const gImg = gCtx.createImageData(256,256);
+for (let i=0;i<gImg.data.length;i+=4) { const v=Math.random()*255; gImg.data[i]=v; gImg.data[i+1]=v; gImg.data[i+2]=v; gImg.data[i+3]=11; }
+gCtx.putImageData(gImg,0,0);
+
+const particles = Array.from({length:34},(_,i)=>({x:Math.random()*1920,y:Math.random()*1080,size:4+Math.random()*10,speedY:-.3-Math.random()*.7,speedX:(Math.random()-.5)*.4,rot:Math.random()*Math.PI*2,rotSpeed:(Math.random()-.5)*.02,isBill:i%3===0}));
+
+function drawBackground(accentColor) {
+  const bgGrad=ctx.createRadialGradient(960,480,120,960,540,1200); bgGrad.addColorStop(0,'#131824'); bgGrad.addColorStop(.55,'#0a0d14'); bgGrad.addColorStop(1,'#040609'); ctx.fillStyle=bgGrad; ctx.fillRect(0,0,1920,1080);
+  const glow=ctx.createRadialGradient(960,520,40,960,520,750); glow.addColorStop(0,accentColor+'26'); glow.addColorStop(1,'transparent'); ctx.fillStyle=glow; ctx.fillRect(0,0,1920,1080);
+  ctx.strokeStyle='rgba(255,255,255,.032)'; ctx.lineWidth=1;
+  for(let x=0;x<1920;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1080);ctx.stroke();}
+  for(let y=0;y<1080;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1920,y);ctx.stroke();}
+  ctx.save(); ctx.strokeStyle=accentColor+'33'; ctx.lineWidth=3; ctx.beginPath();
+  for(let x=0;x<=1920;x+=40){const wave=Math.sin(x*.004+time*.8)*65+Math.cos(x*.011-time*.5)*35; const trend=currentMood==='crash'?x*.14:-x*.09; const y=660+wave+trend; if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);} ctx.stroke(); ctx.restore();
+  const floorGrad=ctx.createLinearGradient(0,860,0,1080); floorGrad.addColorStop(0,'#07090e'); floorGrad.addColorStop(1,'#030407'); ctx.fillStyle=floorGrad; ctx.fillRect(0,860,1920,220);
+  ctx.strokeStyle='rgba(255,255,255,.09)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,860); ctx.lineTo(1920,860); ctx.stroke();
+  particles.forEach(p=>{p.y+=currentMood==='crash'?Math.abs(p.speedY)*2.2:p.speedY;p.x+=p.speedX;p.rot+=p.rotSpeed;if(p.y<-20)p.y=1100;if(p.y>1100)p.y=-20;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);if(p.isBill){ctx.fillStyle=accentColor+'28';ctx.strokeStyle=accentColor+'55';ctx.lineWidth=1;ctx.fillRect(-p.size,-p.size*.5,p.size*2,p.size);ctx.strokeRect(-p.size,-p.size*.5,p.size*2,p.size);}else{ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.arc(0,0,p.size*.25,0,Math.PI*2);ctx.fill();}ctx.restore();});
+}
+
+function drawRoundedRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+
+function drawCharacter(char,cx,cy,scale,isSpotlight){ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);const phase=time*2.6+char.id*1.1;let bobY=Math.sin(phase)*4,tilt=Math.sin(phase*.5)*.018;if(currentMood==='win'){bobY=Math.abs(Math.sin(time*5+char.id))*-14;tilt=Math.sin(time*4+char.id)*.04;}else if(currentMood==='crash'){bobY=12+Math.sin(time*18+char.id)*2.5;tilt=-.05+Math.sin(time*22)*.015;}ctx.fillStyle='rgba(0,0,0,.65)';ctx.beginPath();ctx.ellipse(0,0,72,16,0,0,Math.PI*2);ctx.fill();if(isSpotlight){const spot=ctx.createRadialGradient(0,-210,10,0,-210,240);spot.addColorStop(0,char.accent+'45');spot.addColorStop(1,'transparent');ctx.fillStyle=spot;ctx.beginPath();ctx.arc(0,-210,240,0,Math.PI*2);ctx.fill();}ctx.translate(0,bobY);ctx.rotate(tilt);
+ctx.fillStyle='#0f131c';drawRoundedRect(-34,-145,26,138,8);ctx.fill();drawRoundedRect(8,-145,26,138,8);ctx.fill();ctx.fillStyle='#05070a';drawRoundedRect(-42,-16,36,16,6);ctx.fill();drawRoundedRect(6,-16,36,16,6);ctx.fill();ctx.fillStyle=char.accent;ctx.fillRect(-38,-5,28,3);ctx.fillRect(10,-5,28,3);
+
+if(char.outfit==='robe'){ctx.fillStyle=char.secondary;drawRoundedRect(-56,-290,112,165,22);ctx.fill();ctx.fillStyle=char.accent;ctx.beginPath();ctx.moveTo(-22,-290);ctx.lineTo(0,-225);ctx.lineTo(22,-290);ctx.lineTo(34,-290);ctx.lineTo(0,-205);ctx.lineTo(-34,-290);ctx.closePath();ctx.fill();ctx.fillRect(-56,-195,112,12);
+}else if(char.outfit==='flashy_lv'){ctx.save();drawRoundedRect(-54,-288,108,156,20);ctx.fillStyle='#1b1412';ctx.fill();ctx.clip();ctx.font='900 13px "Cinzel", serif';ctx.textAlign='center';const rows=[-272,-246,-220,-194,-168,-144],cols=[-38,-12,14,40];rows.forEach((ry,rIdx)=>cols.forEach((cxItem,cIdx)=>{const offset=(rIdx%2)*12;if((rIdx+cIdx)%2===0){ctx.fillStyle='rgba(234,179,8,.72)';ctx.fillText('LV',cxItem+offset-6,ry);}else{ctx.strokeStyle='rgba(236,72,153,.65)';ctx.lineWidth=1.5;ctx.strokeRect(cxItem+offset-10,ry-9,8,8);}}));ctx.fillStyle='#090b10';ctx.beginPath();ctx.moveTo(-22,-288);ctx.lineTo(0,-212);ctx.lineTo(22,-288);ctx.closePath();ctx.fill();ctx.restore();ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-22,-288);ctx.lineTo(0,-212);ctx.lineTo(22,-288);ctx.stroke();ctx.fillStyle='#090b10';ctx.fillRect(-52,-148,104,14);ctx.fillStyle='#f59e0b';drawRoundedRect(-16,-152,32,22,4);ctx.fill();ctx.strokeStyle='#090b10';ctx.lineWidth=2;ctx.strokeRect(-11,-147,22,12);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-54,-190);ctx.lineTo(-70,-170);ctx.stroke();ctx.fillStyle=char.accent;ctx.fillRect(-82,-170,22,28);ctx.fillStyle='#000';ctx.font='bold 9px monospace';ctx.textAlign='left';ctx.fillText('$$$',-79,-153);
+}else if(char.outfit==='sharp_coat'){ctx.fillStyle='#0f172a';drawRoundedRect(-52,-290,104,162,18);ctx.fill();ctx.fillStyle='#090d16';ctx.beginPath();ctx.moveTo(-24,-290);ctx.lineTo(0,-215);ctx.lineTo(24,-290);ctx.closePath();ctx.fill();ctx.fillStyle='#1e293b';drawRoundedRect(-18,-302,36,20,5);ctx.fill();ctx.strokeStyle=char.accent;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-24,-290);ctx.lineTo(0,-215);ctx.lineTo(24,-290);ctx.stroke();ctx.fillStyle=char.accent;ctx.fillRect(-36,-242,16,4);
+}else if(char.outfit==='street'){ctx.fillStyle='#172033';drawRoundedRect(-54,-288,108,152,22);ctx.fill();ctx.fillStyle=char.accent;ctx.fillRect(-14,-288,28,152);ctx.strokeStyle='#fbbf24';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,-278,24,.15*Math.PI,.85*Math.PI);ctx.stroke();ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(0,-248,11,0,Math.PI*2);ctx.fill();
+}else if(char.outfit==='suit_red'){ctx.fillStyle='#111318';drawRoundedRect(-52,-290,104,158,18);ctx.fill();ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(-20,-290);ctx.lineTo(0,-230);ctx.lineTo(20,-290);ctx.closePath();ctx.fill();ctx.fillStyle=char.accent;ctx.beginPath();ctx.moveTo(-5,-286);ctx.lineTo(5,-286);ctx.lineTo(8,-225);ctx.lineTo(0,-212);ctx.lineTo(-8,-225);ctx.closePath();ctx.fill();
+}else if(char.outfit==='banker'){ctx.fillStyle='#1e2430';drawRoundedRect(-58,-292,116,162,14);ctx.fill();ctx.fillStyle=char.accent;ctx.beginPath();ctx.arc(-16,-245,4,0,Math.PI*2);ctx.arc(16,-245,4,0,Math.PI*2);ctx.arc(-16,-215,4,0,Math.PI*2);ctx.arc(16,-215,4,0,Math.PI*2);ctx.fill();ctx.strokeStyle=char.accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(18,-210,22,.1,1.3);ctx.stroke();
+}else if(char.outfit==='inventor'){ctx.fillStyle='#e2e8f0';drawRoundedRect(-48,-288,96,150,18);ctx.fill();ctx.fillStyle='#1e1b2e';drawRoundedRect(-48,-288,32,150,10);ctx.fill();drawRoundedRect(16,-288,32,150,10);ctx.fill();ctx.fillStyle=char.accent;ctx.beginPath();ctx.moveTo(-6,-282);ctx.lineTo(6,-282);ctx.lineTo(12,-215);ctx.lineTo(2,-202);ctx.lineTo(-6,-215);ctx.closePath();ctx.fill();}
+ctx.fillStyle='rgba(0,0,0,.34)';ctx.fillRect(6,-288,48,152);
+ctx.fillStyle=char.skin;drawRoundedRect(-14,-314,28,30,8);ctx.fill();drawRoundedRect(-36,-388,72,82,24);ctx.fill();
+if(char.id===2){ctx.fillStyle='rgba(15,23,42,.42)';ctx.beginPath();ctx.moveTo(-36,-334);ctx.lineTo(-24,-322);ctx.lineTo(24,-322);ctx.lineTo(36,-334);ctx.lineTo(36,-316);ctx.quadraticCurveTo(36,-306,20,-306);ctx.lineTo(-20,-306);ctx.quadraticCurveTo(-36,-306,-36,-316);ctx.closePath();ctx.fill();}
+ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.moveTo(4,-388);ctx.lineTo(36,-388);ctx.lineTo(36,-306);ctx.lineTo(4,-306);ctx.closePath();ctx.fill();
+ctx.fillStyle=char.hair;if(char.hairStyle==='slick'){drawRoundedRect(-38,-398,76,30,14);ctx.fill();}else if(char.hairStyle==='fade'){drawRoundedRect(-36,-402,72,26,10);ctx.fill();}else if(char.hairStyle==='sharp_quiff'){ctx.beginPath();ctx.moveTo(-38,-366);ctx.lineTo(-38,-394);ctx.lineTo(-10,-406);ctx.lineTo(34,-398);ctx.lineTo(38,-366);ctx.lineTo(30,-378);ctx.lineTo(-28,-378);ctx.closePath();ctx.fill();}else if(char.hairStyle==='curly'){for(let i=-30;i<=30;i+=15){ctx.beginPath();ctx.arc(i,-388,14,0,Math.PI*2);ctx.fill();}}else if(char.hairStyle==='parted'){drawRoundedRect(-38,-398,76,28,12);ctx.fill();ctx.strokeStyle=char.skin;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-16,-398);ctx.lineTo(-12,-374);ctx.stroke();}else if(char.hairStyle==='silver'){drawRoundedRect(-38,-396,76,26,12);ctx.fill();}else if(char.hairStyle==='messy'){ctx.beginPath();ctx.moveTo(-42,-372);ctx.lineTo(-32,-408);ctx.lineTo(-12,-394);ctx.lineTo(4,-412);ctx.lineTo(22,-392);ctx.lineTo(42,-404);ctx.lineTo(38,-370);ctx.closePath();ctx.fill();}
+const eyeY=-348;if(char.id===1){ctx.fillStyle='#090d16';drawRoundedRect(-30,eyeY-10,26,18,4);ctx.fill();drawRoundedRect(4,eyeY-10,26,18,4);ctx.fill();ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.5;ctx.strokeRect(-30,eyeY-10,26,18);ctx.strokeRect(4,eyeY-10,26,18);}else if(char.id===2){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-15,eyeY,8,currentMood==='crash'?7:4.8,-.08,0,Math.PI*2);ctx.ellipse(15,eyeY,8,currentMood==='crash'?7:4.8,.08,0,Math.PI*2);ctx.fill();ctx.fillStyle='#065f46';ctx.beginPath();ctx.arc(-14,eyeY,3.6,0,Math.PI*2);ctx.arc(14,eyeY,3.6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#05070a';ctx.beginPath();ctx.arc(-14,eyeY,2,0,Math.PI*2);ctx.arc(14,eyeY,2,0,Math.PI*2);ctx.fill();}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-15,eyeY,currentMood==='crash'?8:6.5,0,Math.PI*2);ctx.arc(15,eyeY,currentMood==='crash'?8:6.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#090d16';const pupilR=currentMood==='crash'?2.5:3.5;ctx.beginPath();ctx.arc(-15,eyeY,pupilR,0,Math.PI*2);ctx.arc(15,eyeY,pupilR,0,Math.PI*2);ctx.fill();if(char.id===5){ctx.strokeStyle=char.accent;ctx.lineWidth=2.5;ctx.strokeRect(-27,eyeY-10,24,19);ctx.strokeRect(3,eyeY-10,24,19);ctx.beginPath();ctx.moveTo(-3,eyeY-2);ctx.lineTo(3,eyeY-2);ctx.stroke();}}
+ctx.strokeStyle='#0f172a';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.beginPath();if(currentMood==='crash'){ctx.moveTo(-25,eyeY-12);ctx.lineTo(-8,eyeY-18);ctx.moveTo(8,eyeY-18);ctx.lineTo(25,eyeY-12);}else if(char.id===2){ctx.moveTo(-26,eyeY-13);ctx.lineTo(-7,eyeY-9);ctx.moveTo(7,eyeY-10);ctx.lineTo(26,eyeY-16);}else if(char.id===4||char.id===0){ctx.moveTo(-25,eyeY-16);ctx.lineTo(-8,eyeY-12);ctx.moveTo(8,eyeY-13);ctx.lineTo(25,eyeY-17);}else{ctx.moveTo(-24,eyeY-14);ctx.lineTo(-8,eyeY-14);ctx.moveTo(8,eyeY-14);ctx.lineTo(24,eyeY-14);}ctx.stroke();
+ctx.strokeStyle='#0f172a';ctx.lineWidth=3;ctx.beginPath();if(currentMood==='win'){ctx.arc(0,-326,13,.1*Math.PI,.9*Math.PI);ctx.fillStyle='#fff';ctx.fill();}else if(currentMood==='crash'){ctx.ellipse(0,-320,9,12,0,0,Math.PI*2);ctx.fillStyle='#450a0a';ctx.fill();}else{if(char.id===2){ctx.moveTo(-9,-322);ctx.quadraticCurveTo(2,-321,12,-327);}else if(char.id===4||char.id===0||char.id===3){ctx.arc(0,-326,11,.15*Math.PI,.85*Math.PI);}else{ctx.moveTo(-10,-322);ctx.lineTo(10,-322);}}ctx.stroke();
+drawProp(char);
+const badgeY=-435+Math.sin(phase)*4;ctx.fillStyle='rgba(10,14,22,.88)';ctx.strokeStyle=char.accent;ctx.lineWidth=2;drawRoundedRect(-72,badgeY-22,144,28,6);ctx.fill();ctx.stroke();ctx.fillStyle=char.accent;ctx.font='bold 12px "JetBrains Mono", monospace';ctx.textAlign='center';ctx.fillText(char.ticker,0,badgeY-4);ctx.restore();}
+
+function drawProp(char){ctx.save();if(char.prop==='champagne'){ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(64,-210);ctx.lineTo(64,-235);ctx.moveTo(54,-210);ctx.lineTo(74,-210);ctx.stroke();ctx.fillStyle='rgba(251,191,36,.5)';ctx.beginPath();ctx.moveTo(52,-260);ctx.lineTo(76,-260);ctx.lineTo(70,-235);ctx.lineTo(58,-235);ctx.closePath();ctx.fill();}else if(char.prop==='cards'){for(let i=0;i<3;i++){ctx.save();ctx.translate(64,-225);ctx.rotate(-.3+i*.3);ctx.fillStyle=i===1?'#ec4899':'#334155';drawRoundedRect(-16,-24,32,20,3);ctx.fill();ctx.restore();}}else if(char.prop==='tablet'){ctx.fillStyle='#090d16';ctx.strokeStyle='#10b981';ctx.lineWidth=2.5;drawRoundedRect(46,-246,36,46,5);ctx.fill();ctx.stroke();ctx.strokeStyle='#34d399';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(52,-212);ctx.lineTo(60,-220);ctx.lineTo(67,-216);ctx.lineTo(76,-234);ctx.stroke();}else if(char.prop==='cash'){ctx.fillStyle='#16a34a';drawRoundedRect(48,-240,38,22,3);ctx.fill();ctx.fillStyle='#fde047';ctx.fillRect(63,-240,8,22);}else if(char.prop==='briefcase'){ctx.fillStyle='#18181b';ctx.strokeStyle='#ef4444';ctx.lineWidth=2.5;drawRoundedRect(46,-195,48,36,5);ctx.fill();ctx.stroke();ctx.strokeRect(62,-203,16,8);}else if(char.prop==='scale'){ctx.strokeStyle='#94a3b8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(66,-225,16,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(66,-225);ctx.lineTo(66,-235);ctx.moveTo(66,-225);ctx.lineTo(74,-225);ctx.stroke();}else if(char.prop==='blueprint'){ctx.save();ctx.translate(64,-225);ctx.rotate(.4);ctx.fillStyle='#3b0764';ctx.strokeStyle='#a855f7';ctx.lineWidth=2;drawRoundedRect(-8,-32,16,64,6);ctx.fill();ctx.stroke();ctx.restore();}ctx.restore();}
+
+function drawLineupUI(){ctx.save();ctx.fillStyle='#eab308';ctx.font='700 16px "JetBrains Mono", monospace';ctx.textAlign='left';ctx.fillText('CASTING OFICIAL · UNIVERSO FINANCIERO',72,74);ctx.fillStyle='#fff';ctx.font='900 42px "Cinzel", serif';ctx.fillText('LOS 7 ARQUETIPOS DEL DINERO',72,122);ctx.restore();const startX=215,spacing=248;CAST.forEach((char,idx)=>{const x=startX+idx*spacing;drawCharacter(char,x,855,1.02,false);ctx.save();ctx.fillStyle=char.accent;ctx.font='800 15px "Inter", sans-serif';ctx.textAlign='center';ctx.fillText(char.name.replace('El ',''),x,905);ctx.fillStyle='#94a3b8';ctx.font='500 12px "Inter", sans-serif';ctx.fillText(char.role.split('·')[0].trim(),x,926);ctx.restore();});}
+
+function drawSpotlightUI(char){drawCharacter(char,560,880,1.58,true);ctx.save();const panelX=920,panelY=230;ctx.fillStyle=char.accent;ctx.fillRect(panelX,panelY,6,460);ctx.fillStyle=char.accent;ctx.font='700 18px "JetBrains Mono", monospace';ctx.textAlign='left';ctx.fillText(`ARQUETIPO #0${char.id+1}`,panelX+32,panelY+26);ctx.fillStyle='#fff';ctx.font='900 54px "Cinzel", serif';ctx.fillText(char.name.toUpperCase(),panelX+32,panelY+92);ctx.fillStyle='#cbd5e1';ctx.font='600 24px "Inter", sans-serif';ctx.fillText(char.role,panelX+32,panelY+142);ctx.fillStyle='rgba(255,255,255,.04)';ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1.5;drawRoundedRect(panelX+32,panelY+180,820,150,12);ctx.fill();ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.font='400 22px "Inter", sans-serif';const words=char.desc.split(' ');let line='',y=panelY+230;for(let n=0;n<words.length;n++){const testLine=line+words[n]+' ';if(ctx.measureText(testLine).width>760&&n>0){ctx.fillText(line,panelX+60,y);line=words[n]+' ';y+=34;}else line=testLine;}ctx.fillText(line,panelX+60,y);ctx.fillStyle=char.accent;drawRoundedRect(panelX+32,panelY+365,260,56,8);ctx.fill();ctx.fillStyle='#07090d';ctx.font='800 18px "JetBrains Mono", monospace';ctx.fillText(`COLOR CLAVE: ${char.accent.toUpperCase()}`,panelX+52,panelY+400);ctx.restore();}
+
+function render(){time+=.016;const activeAccent=selectedChar==='all'?'#eab308':CAST[Number(selectedChar)].accent;drawBackground(activeAccent);if(selectedChar==='all')drawLineupUI();else drawSpotlightUI(CAST[Number(selectedChar)]);ctx.save();ctx.globalAlpha=.45;const pattern=ctx.createPattern(grainCanvas,'repeat');ctx.fillStyle=pattern;ctx.fillRect(0,0,1920,1080);ctx.restore();const vignette=ctx.createRadialGradient(960,540,580,960,540,1180);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(0,0,0,.72)');ctx.fillStyle=vignette;ctx.fillRect(0,0,1920,1080);requestAnimationFrame(render);}
+
+document.querySelectorAll('#charButtons button').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('#charButtons button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');selectedChar=btn.dataset.char;if(selectedChar==='all'){document.getElementById('infoTitle').textContent='Elenco Oficial — 7 Arquetipos Financieros';document.getElementById('infoDesc').textContent='Siluetas de alto contraste, sombras duras tipo novela gráfica e iluminación dramática sobre fondo oscuro texturizado.';}else{const c=CAST[Number(selectedChar)];document.getElementById('infoTitle').textContent=`${c.name} — ${c.role}`;document.getElementById('infoDesc').textContent=c.desc;}});});
+document.querySelectorAll('.mood-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentMood=btn.dataset.mood;});});
+render();
+</script>
+</body>
+</html>
