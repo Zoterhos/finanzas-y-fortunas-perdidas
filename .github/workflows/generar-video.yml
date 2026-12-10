@@ -64,7 +64,7 @@ jobs:
         if: steps.guiones.outputs.lista != ''
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-inter
+          sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
@@ -85,4 +85,5 @@ jobs:
           path: |
             salida/*.mp4
             salida/*.srt
+            salida/*.palabras.json
           retention-days: 30
