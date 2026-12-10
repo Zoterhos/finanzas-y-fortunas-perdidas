@@ -19,6 +19,7 @@
     canvas.width = W; canvas.height = H;
   };
 
+  const rr = (x, y, w, h, r) => drawRoundedRect(x, y, w, h, r);
   const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
   const easeBack = (x) => { x = Math.min(Math.max(x, 0), 1); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -154,8 +155,113 @@
       if (k < 1) py -= Math.abs(Math.sin(desdeEscena * 14)) * 28 * s;
       // Se pasean un poco por el escenario.
       if (plano.tipo === 'grupo') px += Math.sin(t * .9 + i * 2) * 35;
-      drawCharacter(ch, px, py, s, true);
+      accion(c.accion, ch, px, py, s, t, local, plano, i);
     });
+    ctx.restore();
+  }
+
+  // ---- Acciones: lo que hace cada personaje dentro del plano.
+  function accion(nombre, ch, px, py, s, t, local, plano, i) {
+    const dur = plano.fin - plano.inicio;
+    let sy = 1, rot = 0;
+    if (nombre === 'camina') { px += (local / dur - .5) * 260 * (plano.dir || 1); py -= Math.abs(Math.sin(t * 9 + i)) * 16 * s; }
+    if (nombre === 'salta') py -= Math.abs(Math.sin(t * 5.5 + i)) * 70 * s;
+    if (nombre === 'tiembla') px += Math.sin(t * 70 + i) * 6 * s;
+    if (nombre === 'abatido') { sy = .86; rot = -.06; }
+    ctx.save(); ctx.translate(px, py); ctx.rotate(rot); ctx.scale(1, sy);
+    drawCharacter(ch, 0, 0, s, true);
+    ctx.restore();
+    const cabeza = py - 348 * s * sy + 12 * s;
+    if (nombre === 'tira') {
+      // Billetes que salen volando de la mano.
+      for (let k = 0; k < 9; k++) {
+        const f = (t * 1.3 + k / 9) % 1, dir = k % 2 ? 1 : -1;
+        const x = px + 64 * s + dir * f * 330 * s, y = py - 230 * s - Math.sin(f * Math.PI) * 260 * s + f * 160 * s;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(f * 8 * dir); ctx.globalAlpha = 1 - f * .6;
+        ctx.fillStyle = '#22c55e'; ctx.fillRect(-26 * s, -12 * s, 52 * s, 24 * s);
+        ctx.fillStyle = '#14532d'; ctx.font = `900 ${18 * s}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, 1);
+        ctx.restore();
+      }
+    }
+    if (nombre === 'llora') {
+      ctx.fillStyle = '#60a5fa';
+      for (const lado of [-1, 1]) for (let k = 0; k < 4; k++) {
+        const f = (t * 1.6 + k / 4 + (lado > 0 ? .12 : 0)) % 1;
+        ctx.globalAlpha = 1 - f;
+        ctx.beginPath(); ctx.ellipse(px + lado * 17 * s, cabeza + 10 * s + f * 150 * s, 5 * s, 8 * s, 0, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (nombre === 'suda') {
+      ctx.fillStyle = '#bae6fd';
+      for (let k = 0; k < 5; k++) {
+        const f = (t * 1.8 + k / 5) % 1, lado = k % 2 ? 1 : -1;
+        ctx.globalAlpha = 1 - f;
+        ctx.beginPath(); ctx.ellipse(px + lado * (45 + f * 50) * s, cabeza - 40 * s + f * 60 * s, 6 * s, 10 * s, lado * .4, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (nombre === 'abatido') {
+      // Nube de lluvia sobre la cabeza.
+      const cx = px, cy = cabeza - 190 * s;
+      ctx.fillStyle = '#475569';
+      [[-50, 0, 45], [0, -25, 55], [50, 0, 45], [0, 15, 50]].forEach(([dx, dy, r]) => { ctx.beginPath(); ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, 7); ctx.fill(); });
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3 * s;
+      for (let k = 0; k < 8; k++) { const f = (t * 2.5 + k / 8) % 1, x = cx + (-70 + k * 20) * s; ctx.beginPath(); ctx.moveTo(x, cy + 40 * s + f * 120 * s); ctx.lineTo(x - 4 * s, cy + 60 * s + f * 120 * s); ctx.stroke(); }
+    }
+  }
+
+  // ---- Objetos que cuentan la historia, sobre el plano.
+  function objeto(ob, t) {
+    const local = t - ob.inicio;
+    if (local < 0 || t > ob.fin) return;
+    const k = easeBack(local / .3), salida = Math.min(1, (ob.fin - t) / .25);
+    ctx.save();
+    ctx.globalAlpha = salida;
+    ctx.translate(W / 2, H * .36 + Math.sin(t * 3) * 10);
+    ctx.scale(k, k); ctx.rotate(Math.sin(t * 2) * .03);
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(-W, -H, W * 2, H * 2);
+    const verde = '#22c55e', rojo = '#ef4444';
+    if (ob.tipo === 'movil') {
+      rr(-230, -420, 460, 840, 60); ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = '#334155'; ctx.stroke();
+      rr(-205, -390, 410, 780, 40); ctx.fillStyle = '#f8fafc'; ctx.fill();
+      ctx.fillStyle = '#1e3a8a'; ctx.fillRect(-205, -350, 410, 110);
+      ctx.fillStyle = '#fff'; ctx.font = '900 44px Inter'; ctx.textAlign = 'center'; ctx.fillText('MI BANCO', 0, -280);
+      // Notificación que cae.
+      const n = ease((local - .25) / .3);
+      ctx.save(); ctx.translate(0, -460 + n * 300);
+      rr(-190, -60, 380, 130, 24); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 28px Inter'; ctx.fillText(ob.titulo || 'NOTIFICACIÓN', 0, -10);
+      ctx.fillStyle = ob.valor < 0 ? rojo : verde; ctx.font = '900 38px Inter'; ctx.fillText(ob.valor != null ? (ob.valor < 0 ? '-' : '+') + dinero(Math.abs(ob.valor)) : '', 0, 40);
+      ctx.restore();
+      ctx.fillStyle = '#64748b'; ctx.font = '700 30px Inter'; ctx.fillText('SALDO', 0, 40);
+      const saldo = ob.saldo ?? ob.valor ?? 0;
+      ctx.fillStyle = saldo < 0 ? rojo : '#0f172a'; ctx.font = '900 64px Inter';
+      ctx.fillText(dinero(saldo * ease((local - .4) / .8)), 0, 120);
+    } else if (ob.tipo === 'tarjeta') {
+      const g = ctx.createLinearGradient(-300, -190, 300, 190); g.addColorStop(0, '#1f2937'); g.addColorStop(1, '#000');
+      rr(-300, -190, 600, 380, 30); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#d4a017'; ctx.lineWidth = 6; ctx.stroke();
+      rr(-240, -90, 90, 70, 12); ctx.fillStyle = '#d4a017'; ctx.fill();
+      ctx.fillStyle = '#e5e7eb'; ctx.font = '700 44px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('**** **** **** 4821', -240, 60);
+      ctx.fillStyle = '#d4a017'; ctx.font = '900 34px Cinzel'; ctx.fillText('PLATINUM', -240, 140);
+      if (local > .5) {
+        const e = easeBack((local - .5) / .2);
+        ctx.save(); ctx.rotate(-.2); ctx.scale(2.2 - 1.2 * e, 2.2 - 1.2 * e); ctx.textAlign = 'center';
+        ctx.strokeStyle = rojo; ctx.lineWidth = 12; ctx.strokeRect(-280, -70, 560, 140);
+        ctx.fillStyle = rojo; ctx.font = '900 96px Inter'; ctx.fillText(ob.titulo || 'RECHAZADA', 0, 35);
+        ctx.restore();
+      }
+    } else if (ob.tipo === 'billetes') {
+      const v = ob.desde + (ob.valor - ob.desde) * ease((local - .2) / (Math.max(ob.fin - ob.inicio, 1) - .6));
+      const max = Math.max(Math.abs(ob.desde), Math.abs(ob.valor), 1);
+      const fajos = Math.max(0, Math.round(14 * v / max));
+      for (let i = 0; i < fajos; i++) {
+        ctx.fillStyle = i % 2 ? '#16a34a' : '#22c55e'; ctx.fillRect(-200, 300 - i * 42, 400, 38);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(-25, 300 - i * 42, 50, 38);
+      }
+      ctx.fillStyle = v < 0 ? rojo : '#fff'; ctx.font = '900 92px Inter'; ctx.textAlign = 'center';
+      ctx.lineWidth = 14; ctx.strokeStyle = '#000'; ctx.strokeText(dinero(v), 0, -380); ctx.fillText(dinero(v), 0, -380);
+    }
     ctx.restore();
   }
 
@@ -230,6 +336,7 @@
     ctx.save(); ctx.globalAlpha = .3; ctx.fillStyle = ctx.createPattern(grainCanvas, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
     if (plano.mood === 'crash' && Math.sin(t * 9) > .6) { ctx.fillStyle = 'rgba(220,38,38,.12)'; ctx.fillRect(0, 0, W, H); }
 
+    for (const ob of TL.objetos || []) objeto(ob, t);
     for (const st of TL.sellos) sello(st, t);
     for (const g of TL.subtitulos) subtitulo(g, t);
   };

@@ -42,10 +42,17 @@ PERSONAJES = {
     "visionario": "6",
 }
 TODOS = ["0", "1", "2", "3", "4", "5", "6"]
-LUGARES = ["mansion", "tienda", "calle", "bolsa", "oficina", "ruina", "banco"]
+LUGARES = ["mansion", "tienda", "calle", "bolsa", "oficina", "ruina", "banco",
+           "yate", "casino", "aeropuerto"]
 # Escenario propio de cada personaje, para sus primeros planos.
 CASA = {"0": "mansion", "1": "tienda", "2": "oficina", "3": "calle",
         "4": "oficina", "5": "banco", "6": "bolsa"}
+# Lo que hace un personaje en la escena. Sin indicarlo, se elige según la emoción.
+ACCIONES = {"camina": "camina", "salta": "salta", "celebra": "salta", "tira": "tira",
+            "llora": "llora", "suda": "suda", "abatido": "abatido", "tiembla": "tiembla"}
+AUTO = {"win": ["salta", "tira", "camina"], "crash": ["tiembla", "llora", "suda", "abatido"],
+        "neutral": ["camina", None]}
+OBJETOS = ["movil", "tarjeta", "billetes"]
 ESTADOS = {
     "normal": "neutral", "pose": "neutral",
     "euforia": "win", "ganancia": "win",
@@ -68,12 +75,13 @@ class Escena:
     inicio: float | None = None  # segundos, si el guion lo fija con "@ mm:ss"
     sello: str | None = None     # texto grande al empezar la escena ("! QUIEBRA")
     lugar: str | None = None     # escenario de la escena ("[mansion]")
+    objetos: list[dict] = field(default_factory=list)  # "> movil: ..." dentro del texto
     fin: float = 0.0
     palabras: list[dict] = field(default_factory=list)
 
     @property
     def mood(self) -> str:
-        moods = [m for _, m, _ in self.personajes]
+        moods = [m for _, m, *_ in self.personajes]
         return max(set(moods), key=moods.count) if "crash" not in moods else "crash"
 
 
@@ -88,11 +96,18 @@ def _normaliza(s: str) -> str:
     return re.sub(r"^(el|la|los)\s+", "", s.strip().lower())
 
 
-def _estado(nombre: str) -> str:
-    nombre = _normaliza(nombre)
-    if nombre not in ESTADOS:
-        sys.exit(f"Estado desconocido en el guion: '{nombre}'. Opciones: {', '.join(sorted(ESTADOS))}")
-    return ESTADOS[nombre]
+def _estado(texto: str) -> tuple[str | None, str | None]:
+    """'panico llora' -> ('crash', 'llora'). Cualquiera de los dos puede faltar."""
+    mood = accion = None
+    for palabra in _normaliza(texto).split():
+        if palabra in ESTADOS:
+            mood = ESTADOS[palabra]
+        elif palabra in ACCIONES:
+            accion = ACCIONES[palabra]
+        elif palabra != "billetes":
+            sys.exit(f"No entiendo '{palabra}' en el guion. Estados: {', '.join(sorted(ESTADOS))}. "
+                     f"Acciones: {', '.join(sorted(ACCIONES))}")
+    return mood, accion
 
 
 def _cifra(m: re.Match) -> float:
@@ -115,12 +130,13 @@ def _saldo(texto: str) -> tuple[str, tuple[float | None, float] | None]:
     return texto[:m.start()] + texto[m.end():], par
 
 
-def _leer_personajes(cabecera: str) -> list[tuple[str, str, float | None]]:
+def _leer_personajes(cabecera: str) -> list[tuple]:
     """'heredero + nuevo rico · euforia $5.000.000' o
     'heredero: euforia $400.000 + estratega: normal'."""
     partes = re.split(r"[·|]", cabecera, maxsplit=1)
     resto, saldo_comun = _saldo(partes[1]) if len(partes) > 1 else ("", None)
-    comun = _estado(resto) if resto.strip() else "neutral"
+    comun, accion_comun = _estado(resto)
+    comun = comun or "neutral"
     resultado = []
     for item in re.split(r"\+|\by\b", partes[0]):
         if not item.strip():
@@ -129,15 +145,16 @@ def _leer_personajes(cabecera: str) -> list[tuple[str, str, float | None]]:
         saldo = saldo if saldo is not None else saldo_comun
         nombre, _, estado = item.partition(":")
         nombre = _normaliza(nombre)
-        mood = _estado(estado) if estado.strip() else comun
+        mood, accion = _estado(estado)
+        mood, accion = mood or comun, accion or accion_comun
         if nombre in ("todos", "elenco"):
-            resultado += [(i, mood, saldo) for i in TODOS]
+            resultado += [(i, mood, saldo, accion) for i in TODOS]
             continue
         if nombre not in PERSONAJES:
             sys.exit(f"Personaje desconocido en el guion: '{nombre}'. "
                      f"Opciones: todos, {', '.join(sorted(PERSONAJES))}")
-        resultado.append((PERSONAJES[nombre], mood, saldo))
-    return resultado or [(i, comun, saldo_comun) for i in TODOS]
+        resultado.append((PERSONAJES[nombre], mood, saldo, accion))
+    return resultado or [(i, comun, saldo_comun, accion_comun) for i in TODOS]
 
 
 def _a_segundos(marca: str) -> float:
@@ -174,9 +191,24 @@ def leer_guion(ruta: Path) -> tuple[dict, list[Escena]]:
         if "@" in cabecera:
             cabecera, marca = cabecera.rsplit("@", 1)
             inicio = _a_segundos(marca)
-        escenas.append(Escena(_leer_personajes(cabecera), cuerpo.strip(), inicio, sello, lugar))
+        # Líneas "> movil: TEXTO $cifra" dentro del texto: objetos que aparecen en ese punto.
+        texto, objetos, palabras_antes = [], [], 0
+        for linea in cuerpo.splitlines():
+            m_obj = re.match(r"\s*>\s*([^:\s]+)\s*:?\s*(.*)$", linea)
+            if not m_obj:
+                texto.append(linea)
+                palabras_antes += len(_tokens(linea))
+                continue
+            tipo = _sin_tildes(m_obj.group(1))
+            if tipo not in OBJETOS:
+                sys.exit(f"Objeto desconocido: '{tipo}'. Opciones: {', '.join(OBJETOS)}")
+            titulo, cifras = _saldo(m_obj.group(2))
+            objetos.append({"tipo": tipo, "titulo": titulo.strip().upper() or None,
+                            "desde": cifras[0] if cifras else None,
+                            "valor": cifras[1] if cifras else None, "pos": palabras_antes})
+        escenas.append(Escena(_leer_personajes(cabecera), "\n".join(texto).strip(), inicio, sello, lugar, objetos))
     if not escenas:
-        escenas.append(Escena([(i, "neutral", None) for i in TODOS], "", 0.0))
+        escenas.append(Escena([(i, "neutral", None, None) for i in TODOS], "", 0.0))
     return meta, escenas
 
 
@@ -275,7 +307,7 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
                 e.palabras.append(p)
                 break
 
-    planos, sellos, subtitulos, sonidos = [], [], [], []
+    planos, sellos, subtitulos, sonidos, objetos = [], [], [], [], []
     saldos: dict[str, float] = {}  # último saldo mostrado de cada personaje
     n_plano = 0
     mood_anterior = None
@@ -292,13 +324,14 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
 
         varios = len(e.personajes) > 1
         figuras = []
-        for i, m, saldo in e.personajes:
+        for i, m, saldo, accion_fija in e.personajes:
             antes = saldos.get(i, 0.0)
             if saldo is not None:
                 antes = saldo[0] if saldo[0] is not None else antes
                 saldo = saldo[1]
                 saldos[i] = saldo
-            figuras.append({"id": i, "mood": m, "saldo": saldos.get(i), "antes": antes if saldo is not None else saldos.get(i)})
+            figuras.append({"id": i, "mood": m, "saldo": saldos.get(i), "fija": accion_fija,
+                            "antes": antes if saldo is not None else saldos.get(i)})
             if saldo is not None and saldo != antes:
                 sonidos.append(("caja" if saldo > antes else "golpe", e.inicio + .2))
         tipos = (["grupo", "primer", "primer", "grupo", "medio", "medio"] if varios
@@ -313,7 +346,7 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
             foco = sum(1 for k in range(j) if tipos[k % len(tipos)] != "grupo") if varios else 0
             # Si la frase nombra a un personaje del grupo, el primer plano es suyo.
             dichas = [tok for p in e.palabras if ini <= p["inicio"] < fin for tok in _tokens(p["w"])]
-            ids = [i for i, _, _ in e.personajes]
+            ids = [i for i, *_ in e.personajes]
             for tok in dichas:
                 aludido = next((v for k, v in ALUDE.items() if tok.startswith(k)), None)
                 if aludido in ids:
@@ -322,14 +355,18 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
             # Sin nombre en la frase, seguimos con el último personaje mencionado.
             if varios and tipo != "grupo" and ultimo_aludido in ids:
                 foco = ids.index(ultimo_aludido)
-            if tipo == "grupo" or not varios:
+            if not varios:  # alterna el escenario de la escena con el del personaje
+                casa = CASA[e.personajes[0][0]]
+                lugar = (e.lugar or casa) if j % 3 != 2 else casa
+            elif tipo == "grupo":
                 lugar = e.lugar or CASA[e.personajes[0][0]]
             else:  # primer plano de uno del grupo: en su propio escenario
                 lugar = CASA[e.personajes[foco % len(e.personajes)][0]]
             planos.append({
                 "lugar": lugar, "escena_inicio": e.inicio,
                 "inicio": ini, "fin": fin, "mood": e.mood,
-                "personajes": figuras,
+                "personajes": [dict(f, accion=f["fija"] or AUTO[f["mood"]][(n_plano + k) % len(AUTO[f["mood"]])])
+                               for k, f in enumerate(figuras)],
                 "tipo": tipo, "foco": foco,
                 "mov": MOVIMIENTOS[n_plano % len(MOVIMIENTOS)], "entrada": entrada,
                 "dir": 1 if n_plano % 2 else -1, "semilla": n_plano * 17 + 3,
@@ -339,6 +376,16 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
             if entrada == "flash":
                 sonidos.append(("golpe" if e.mood == "crash" else "brillo", ini))
             n_plano += 1
+        for ob in e.objetos:
+            total = max(len(_tokens(e.texto)), 1)
+            k = min(round(ob["pos"] / total * len(e.palabras)), len(e.palabras) - 1)
+            ini = e.palabras[k]["inicio"] if e.palabras else e.inicio
+            dur = 2.6 if ob["tipo"] == "billetes" else 2.0
+            objetos.append(dict(ob, inicio=ini, fin=min(ini + dur, e.fin),
+                                saldo=saldos.get(e.personajes[0][0]),
+                                desde=ob["desde"] if ob["desde"] is not None else 0))
+            sonidos.append({"movil": ("brillo", ini + .3), "tarjeta": ("golpe", ini + .5),
+                            "billetes": ("caja", ini + .2)}[ob["tipo"]])
         if e.sello:
             sellos.append({"inicio": e.inicio + .1, "fin": min(e.inicio + 1.6, e.fin), "texto": e.sello,
                            "color": "#ef4444" if e.mood == "crash" else "#facc15"})
@@ -362,7 +409,7 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
                 grupo = []
 
     return {"ancho": ancho, "alto": alto, "planos": planos, "sellos": sellos,
-            "subtitulos": subtitulos, "sonidos": sonidos}
+            "subtitulos": subtitulos, "sonidos": sonidos, "objetos": objetos}
 
 
 # ---------------------------------------------------------------- imagen
@@ -499,6 +546,8 @@ def main() -> None:
         palabras = transcribir(audio) or palabras_aproximadas(escenas, duracion)
         (args.salida / f"{nombre}.palabras.json").write_text(
             json.dumps(palabras, ensure_ascii=False), encoding="utf-8")
+        if os.environ.get("MOSTRAR_PALABRAS"):
+            print("PALABRAS " + json.dumps(palabras, ensure_ascii=False))
     cuadrar_con_voz(escenas, palabras)
     calcular_tiempos(escenas, duracion)
     montaje = construir_montaje(escenas, palabras, *FORMATOS[formato])
@@ -507,7 +556,7 @@ def main() -> None:
     print(f"Audio: {audio.name} ({duracion:.1f} s), {len(escenas)} escenas, "
           f"{len(montaje['planos'])} planos, formato {formato}:")
     for e in escenas:
-        print(f"  {e.inicio:6.1f}–{e.fin:6.1f} s  " + ", ".join(f"{p}={m}" + (f" ${s[1]:,.0f}" if s is not None else "") for p, m, s in e.personajes))
+        print(f"  {e.inicio:6.1f}–{e.fin:6.1f} s  " + ", ".join(f"{p}={m}" + (f" ${s[1]:,.0f}" if s is not None else "") for p, m, s, _ in e.personajes))
 
     trabajo = args.salida / f".{nombre}"
     trabajo.mkdir(exist_ok=True)
