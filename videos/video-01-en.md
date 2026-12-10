@@ -1,6 +1,6 @@
 ---
 titulo: "Easy money goes fast"
-audio: "audios/AUDIO VIDEO NUMERO 1 EN.mp3"
+audio: "audios/audio number 1.mp3"
 idioma: en
 formato: vertical
 ---
