@@ -63,7 +63,7 @@ COLOR_CLAVE = {"win": "#4ade80", "crash": "#f87171", "neutral": "#60a5fa"}
 
 @dataclass
 class Escena:
-    personajes: list[tuple[str, str]]  # (id en el HTML, estado)
+    personajes: list[tuple]  # (id en el HTML, estado, saldo: (desde | None, hasta) | None)
     texto: str
     inicio: float | None = None  # segundos, si el guion lo fija con "@ mm:ss"
     sello: str | None = None     # texto grande al empezar la escena ("! QUIEBRA")
@@ -73,7 +73,7 @@ class Escena:
 
     @property
     def mood(self) -> str:
-        moods = [m for _, m in self.personajes]
+        moods = [m for _, m, _ in self.personajes]
         return max(set(moods), key=moods.count) if "crash" not in moods else "crash"
 
 
@@ -95,25 +95,49 @@ def _estado(nombre: str) -> str:
     return ESTADOS[nombre]
 
 
-def _leer_personajes(cabecera: str) -> list[tuple[str, str]]:
-    """'heredero + nuevo rico · euforia' o 'heredero: euforia + estratega: normal'."""
+def _cifra(m: re.Match) -> float:
+    numero = re.sub(r"[.,](?=\d{3}\b)", "", m.group(2)).replace(",", ".")
+    valor = float(numero) * {"m": 1e6, "k": 1e3}.get((m.group(3) or "").lower(), 1)
+    return -valor if m.group(1) else valor
+
+
+def _saldo(texto: str) -> tuple[str, tuple[float | None, float] | None]:
+    """Saca '$5.000.000', '-$250,000', '$5M' o '$5M > $3.8M' (de una cifra a otra)."""
+    cifra = r"(-?)\$\s*(\d[\d.,]*\d|\d)\s*([mk](?![a-z]))?"
+    m = re.search(cifra + r"(?:\s*>\s*" + cifra + ")?", texto, re.I)
+    if not m:
+        return texto, None
+    if m.group(5):
+        hasta = _cifra(re.match(cifra, texto[m.start(4):], re.I))
+        par = (_cifra(m), hasta)
+    else:
+        par = (None, _cifra(m))
+    return texto[:m.start()] + texto[m.end():], par
+
+
+def _leer_personajes(cabecera: str) -> list[tuple[str, str, float | None]]:
+    """'heredero + nuevo rico · euforia $5.000.000' o
+    'heredero: euforia $400.000 + estratega: normal'."""
     partes = re.split(r"[·|]", cabecera, maxsplit=1)
-    comun = _estado(partes[1]) if len(partes) > 1 and partes[1].strip() else "neutral"
+    resto, saldo_comun = _saldo(partes[1]) if len(partes) > 1 else ("", None)
+    comun = _estado(resto) if resto.strip() else "neutral"
     resultado = []
-    for item in re.split(r"[+,]|\by\b", partes[0]):
+    for item in re.split(r"\+|\by\b", partes[0]):
         if not item.strip():
             continue
+        item, saldo = _saldo(item)
+        saldo = saldo if saldo is not None else saldo_comun
         nombre, _, estado = item.partition(":")
         nombre = _normaliza(nombre)
         mood = _estado(estado) if estado.strip() else comun
         if nombre in ("todos", "elenco"):
-            resultado += [(i, mood) for i in TODOS]
+            resultado += [(i, mood, saldo) for i in TODOS]
             continue
         if nombre not in PERSONAJES:
             sys.exit(f"Personaje desconocido en el guion: '{nombre}'. "
                      f"Opciones: todos, {', '.join(sorted(PERSONAJES))}")
-        resultado.append((PERSONAJES[nombre], mood))
-    return resultado or [(i, comun) for i in TODOS]
+        resultado.append((PERSONAJES[nombre], mood, saldo))
+    return resultado or [(i, comun, saldo_comun) for i in TODOS]
 
 
 def _a_segundos(marca: str) -> float:
@@ -152,7 +176,7 @@ def leer_guion(ruta: Path) -> tuple[dict, list[Escena]]:
             inicio = _a_segundos(marca)
         escenas.append(Escena(_leer_personajes(cabecera), cuerpo.strip(), inicio, sello, lugar))
     if not escenas:
-        escenas.append(Escena([(i, "neutral") for i in TODOS], "", 0.0))
+        escenas.append(Escena([(i, "neutral", None) for i in TODOS], "", 0.0))
     return meta, escenas
 
 
@@ -252,6 +276,7 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
                 break
 
     planos, sellos, subtitulos, sonidos = [], [], [], []
+    saldos: dict[str, float] = {}  # último saldo mostrado de cada personaje
     n_plano = 0
     mood_anterior = None
     for e in escenas:
@@ -266,6 +291,16 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
         cortes.append(e.fin)
 
         varios = len(e.personajes) > 1
+        figuras = []
+        for i, m, saldo in e.personajes:
+            antes = saldos.get(i, 0.0)
+            if saldo is not None:
+                antes = saldo[0] if saldo[0] is not None else antes
+                saldo = saldo[1]
+                saldos[i] = saldo
+            figuras.append({"id": i, "mood": m, "saldo": saldos.get(i), "antes": antes if saldo is not None else saldos.get(i)})
+            if saldo is not None and saldo != antes:
+                sonidos.append(("caja" if saldo > antes else "golpe", e.inicio + .2))
         tipos = (["grupo", "primer", "primer", "grupo", "medio", "medio"] if varios
                  else ["medio", "primer", "medio", "primer"])
         ultimo_aludido = None
@@ -278,7 +313,7 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
             foco = sum(1 for k in range(j) if tipos[k % len(tipos)] != "grupo") if varios else 0
             # Si la frase nombra a un personaje del grupo, el primer plano es suyo.
             dichas = [tok for p in e.palabras if ini <= p["inicio"] < fin for tok in _tokens(p["w"])]
-            ids = [i for i, _ in e.personajes]
+            ids = [i for i, _, _ in e.personajes]
             for tok in dichas:
                 aludido = next((v for k, v in ALUDE.items() if tok.startswith(k)), None)
                 if aludido in ids:
@@ -294,7 +329,7 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
             planos.append({
                 "lugar": lugar, "escena_inicio": e.inicio,
                 "inicio": ini, "fin": fin, "mood": e.mood,
-                "personajes": [{"id": i, "mood": m} for i, m in e.personajes],
+                "personajes": figuras,
                 "tipo": tipo, "foco": foco,
                 "mov": MOVIMIENTOS[n_plano % len(MOVIMIENTOS)], "entrada": entrada,
                 "dir": 1 if n_plano % 2 else -1, "semilla": n_plano * 17 + 3,
@@ -472,7 +507,7 @@ def main() -> None:
     print(f"Audio: {audio.name} ({duracion:.1f} s), {len(escenas)} escenas, "
           f"{len(montaje['planos'])} planos, formato {formato}:")
     for e in escenas:
-        print(f"  {e.inicio:6.1f}–{e.fin:6.1f} s  " + ", ".join(f"{p}={m}" for p, m in e.personajes))
+        print(f"  {e.inicio:6.1f}–{e.fin:6.1f} s  " + ", ".join(f"{p}={m}" + (f" ${s[1]:,.0f}" if s is not None else "") for p, m, s in e.personajes))
 
     trabajo = args.salida / f".{nombre}"
     trabajo.mkdir(exist_ok=True)

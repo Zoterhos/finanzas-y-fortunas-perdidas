@@ -5,6 +5,15 @@
 (() => {
   let W = 1080, H = 1920, TL = null;
 
+  // El saldo que lleva cada personaje sobre la cabeza lo marca la historia:
+  // copiamos drawCharacter cambiando solo el color de esa etiqueta.
+  const fuente = drawCharacter.toString()
+    .replace("ctx.strokeStyle=char.accent;ctx.lineWidth=2;drawRoundedRect(-72", "ctx.strokeStyle=(char.tickerColor||char.accent);ctx.lineWidth=2;drawRoundedRect(-72")
+    .replace("ctx.fillStyle=char.accent;ctx.font='bold 12px", "ctx.fillStyle=(char.tickerColor||char.accent);ctx.font='bold 12px");
+  window.drawCharacter = eval('(' + fuente + ')');
+  const ORIGINAL = CAST.map((c) => c.ticker);
+  const dinero = (v) => (v < 0 ? '-' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+
   window.__configurar = (tl) => {
     TL = tl; W = tl.ancho; H = tl.alto;
     canvas.width = W; canvas.height = H;
@@ -131,6 +140,13 @@
     const lista = colocar(plano);
     lista.forEach(({ c, x, y, s }, i) => {
       currentMood = c.mood;
+      const ch = CAST[Number(c.id)];
+      if (c.saldo != null) {
+        // La cifra corre del saldo anterior al nuevo al empezar la escena.
+        const v = c.antes + (c.saldo - c.antes) * ease(desdeEscena / 1.2);
+        ch.ticker = dinero(v);
+        ch.tickerColor = v < 0 ? '#ef4444' : c.saldo > c.antes ? '#22c55e' : c.saldo < c.antes ? '#f97316' : null;
+      } else { ch.ticker = ORIGINAL[Number(c.id)]; ch.tickerColor = null; }
       // Al empezar la escena entran caminando desde los lados.
       const k = ease(desdeEscena / .7);
       const lado = lista.length === 1 ? (plano.dir > 0 ? 1 : -1) : (i < lista.length / 2 ? -1 : 1);
@@ -138,7 +154,7 @@
       if (k < 1) py -= Math.abs(Math.sin(desdeEscena * 14)) * 28 * s;
       // Se pasean un poco por el escenario.
       if (plano.tipo === 'grupo') px += Math.sin(t * .9 + i * 2) * 35;
-      drawCharacter(CAST[Number(c.id)], px, py, s, true);
+      drawCharacter(ch, px, py, s, true);
     });
     ctx.restore();
   }
