@@ -1,7 +1,8 @@
 # Finanzas y Fortunas Perdidas
 
-Generador automático de videos para YouTube: tu locución + el elenco animado de
-`personajes/` → un MP4 en 1080p con subtítulos.
+Generador automático de videos verticales (9:16) para Shorts, TikTok y Reels: tu
+locución + los personajes de `personajes/` → un MP4 con cortes cada 2-3 segundos,
+escenarios, texto animado palabra por palabra y efectos de sonido.
 
 ## Cómo hacer un video
 
@@ -13,13 +14,14 @@ Generador automático de videos para YouTube: tu locución + el elenco animado d
    ---
    titulo: "La caída del heredero"
    audio: "audios/AUDIO VIDEO NUMERO 2.mp3"
-   subtitulos: si
+   formato: vertical          # o horizontal
+   musica: "musica/pista.mp3" # opcional
    ---
 
-   ## heredero + nuevo rico · euforia
+   ## heredero + nuevo rico · euforia [banco]
    Dos hombres reciben exactamente la misma fortuna…
 
-   ## heredero + nuevo rico · panico
+   ## heredero + nuevo rico · panico [bolsa] ! EN ROJO
    Menos de un minuto después… sus cuentas están en rojo.
 
    ## heredero: euforia + nuevo rico: euforia + estratega: normal
@@ -34,11 +36,14 @@ Generador automático de videos para YouTube: tu locución + el elenco animado d
    - Debajo va el texto **tal como lo dices** en el audio. El generador
      transcribe tu voz y cambia de escena justo cuando empiezas a decir ese
      texto. Para un cambio de emoción a mitad de una escena, pártela en dos `##`.
+   - Escenario entre corchetes: `[mansion]`, `[tienda]`, `[calle]`, `[bolsa]`,
+     `[oficina]`, `[ruina]`, `[banco]`. Sin él, cada personaje sale en el suyo.
+   - `! TEXTO` pone un sello grande al empezar la escena.
    - Si quieres forzar un momento exacto, añade `@ mm:ss` a la línea `##`.
 3. **Haz commit en `main`.** La Action *Generar video* arranca sola (también la
    puedes lanzar a mano en *Actions → Generar video → Run workflow*).
 4. **Descarga el video** al terminar: *Actions → la ejecución → Artifacts →
-   videos*. Trae el `.mp4` y el `.srt` de subtítulos para subir a YouTube.
+   videos*. Trae el `.mp4` y el `.srt` de subtítulos.
 
 Un video de 2 minutos tarda unos 10 minutos en generarse.
 
