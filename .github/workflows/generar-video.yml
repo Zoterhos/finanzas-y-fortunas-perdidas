@@ -1,0 +1,91 @@
+name: Generar video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/**.md"
+      - "audios/**"
+      - "personajes/**"
+  pull_request:
+    paths:
+      - "videos/**.md"
+      - "audios/**"
+      - "personajes/**"
+      - "scripts/**"
+      - ".github/workflows/generar-video.yml"
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion a renderizar (por ejemplo videos/video-01.md). Vacío = todos."
+        required: false
+        default: ""
+
+jobs:
+  generar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Elegir qué guiones renderizar
+        id: guiones
+        env:
+          GUION: ${{ github.event.inputs.guion }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "$GUION" ]; then lista="$GUION"; else lista=$(ls videos/*.md); fi
+          else
+            cambios=$(git diff --name-only HEAD~1 HEAD || true)
+            lista=$(echo "$cambios" | grep -E '^videos/.*\.md$' || true)
+            # En un PR que toca el generador, probamos con todos los guiones.
+            if echo "$cambios" | grep -qE '^(scripts/|\.github/workflows/)'; then lista="$lista"$'\n'"$(ls videos/*.md)"; fi
+            # Si cambió un audio o los personajes, también los guiones que los usan.
+            while IFS= read -r f; do
+              case "$f" in
+                audios/*) lista="$lista"$'\n'"$(grep -lF "$f" videos/*.md || true)" ;;
+                personajes/*) lista="$lista"$'\n'"$(ls videos/*.md)" ;;
+              esac
+            done <<< "$cambios"
+          fi
+          lista=$(echo "$lista" | grep -E '\.md$' | sort -u | while read -r g; do [ -f "$g" ] && echo "$g"; done || true)
+          echo "Guiones: $lista"
+          { echo "lista<<FIN"; echo "$lista"; echo "FIN"; } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.guiones.outputs.lista != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        if: steps.guiones.outputs.lista != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Renderizar
+        if: steps.guiones.outputs.lista != ''
+        env:
+          LISTA: ${{ steps.guiones.outputs.lista }}
+          MOSTRAR_PALABRAS: "1"
+          OMITIR_SIN_AUDIO: "1"
+        run: |
+          echo "$LISTA" | while IFS= read -r g; do
+            [ -n "$g" ] && python scripts/generar_video.py "$g" --salida salida
+          done
+
+      - name: Guardar videos
+        if: steps.guiones.outputs.lista != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: |
+            salida/*.mp4
+            salida/*.srt
+            salida/*.palabras.json
+          retention-days: 30
