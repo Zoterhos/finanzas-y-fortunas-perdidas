@@ -15,7 +15,7 @@
   const dinero = (v) => (v < 0 ? '-' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
 
   window.__configurar = (tl) => {
-    TL = tl; W = tl.ancho; H = tl.alto;
+    TL = tl; W = tl.ancho; H = tl.alto; window.TEXTOS_VIDEO = tl.textos;
     canvas.width = W; canvas.height = H;
   };
 
@@ -226,7 +226,7 @@
       rr(-230, -420, 460, 840, 60); ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = '#334155'; ctx.stroke();
       rr(-205, -390, 410, 780, 40); ctx.fillStyle = '#f8fafc'; ctx.fill();
       ctx.fillStyle = '#1e3a8a'; ctx.fillRect(-205, -350, 410, 110);
-      ctx.fillStyle = '#fff'; ctx.font = '900 44px Inter'; ctx.textAlign = 'center'; ctx.fillText('MI BANCO', 0, -280);
+      ctx.fillStyle = '#fff'; ctx.font = '900 44px Inter'; ctx.textAlign = 'center'; ctx.fillText(TL.textos.banco, 0, -280);
       // Notificación que cae.
       const n = ease((local - .25) / .3);
       ctx.save(); ctx.translate(0, -460 + n * 300);
@@ -234,7 +234,7 @@
       ctx.fillStyle = '#0f172a'; ctx.font = '800 28px Inter'; ctx.fillText(ob.titulo || 'NOTIFICACIÓN', 0, -10);
       ctx.fillStyle = ob.valor < 0 ? rojo : verde; ctx.font = '900 38px Inter'; ctx.fillText(ob.valor != null ? (ob.valor < 0 ? '-' : '+') + dinero(Math.abs(ob.valor)) : '', 0, 40);
       ctx.restore();
-      ctx.fillStyle = '#64748b'; ctx.font = '700 30px Inter'; ctx.fillText('SALDO', 0, 40);
+      ctx.fillStyle = '#64748b'; ctx.font = '700 30px Inter'; ctx.fillText(TL.textos.saldo, 0, 40);
       const saldo = ob.saldo ?? ob.valor ?? 0;
       ctx.fillStyle = saldo < 0 ? rojo : '#0f172a'; ctx.font = '900 64px Inter';
       ctx.fillText(dinero(saldo * ease((local - .4) / .8)), 0, 120);
@@ -248,7 +248,7 @@
         const e = easeBack((local - .5) / .2);
         ctx.save(); ctx.rotate(-.2); ctx.scale(2.2 - 1.2 * e, 2.2 - 1.2 * e); ctx.textAlign = 'center';
         ctx.strokeStyle = rojo; ctx.lineWidth = 12; ctx.strokeRect(-280, -70, 560, 140);
-        ctx.fillStyle = rojo; ctx.font = '900 96px Inter'; ctx.fillText(ob.titulo || 'RECHAZADA', 0, 35);
+        ctx.fillStyle = rojo; ctx.font = '900 96px Inter'; ctx.fillText(ob.titulo || TL.textos.rechazada, 0, 35);
         ctx.restore();
       }
     } else if (ob.tipo === 'billetes') {

@@ -73,6 +73,7 @@ jobs:
         env:
           LISTA: ${{ steps.guiones.outputs.lista }}
           MOSTRAR_PALABRAS: "1"
+          OMITIR_SIN_AUDIO: "1"
         run: |
           echo "$LISTA" | while IFS= read -r g; do
             [ -n "$g" ] && python scripts/generar_video.py "$g" --salida salida

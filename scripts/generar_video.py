@@ -63,6 +63,14 @@ CLAVE = set("""fortuna fortunas dinero millon millones rojo quiebra riqueza capi
 heredo herencia golpe deuda saldo impuestos panico euforia disciplina reglas infinito
 suerte patrimonio abundancia perdida estructura habitos mentalidad""".split())
 # Palabras que, dichas en un plano, ponen la cámara sobre ese personaje.
+CLAVE_EN = set("""fortune fortunes money million millions red bankrupt wealth capital inherited
+crash debt balance taxes panic euphoria discipline rules infinite luck windfall abundance loss
+structure habits mindset""".split())
+ALUDE_EN = {"heir": "0", "fake": "1", "strateg": "2", "new": "3", "other": "3", "scammer": "4",
+            "banker": "5", "visionar": "6"}
+# Textos fijos del dibujo según el idioma del video.
+TEXTOS = {"es": {"banco": "MI BANCO", "saldo": "SALDO", "rechazada": "RECHAZADA", "embargo": "EMBARGADO"},
+          "en": {"banco": "MY BANK", "saldo": "BALANCE", "rechazada": "DECLINED", "embargo": "FORECLOSED"}}
 ALUDE = {"hered": "0", "falso": "1", "estrateg": "2", "nuevo": "3", "otro": "3",
          "consigui": "3", "estafad": "4", "banquer": "5", "visionari": "6"}
 COLOR_CLAVE = {"win": "#4ade80", "crash": "#f87171", "neutral": "#60a5fa"}
@@ -221,7 +229,7 @@ def duracion_audio(audio: Path) -> float:
     return float(out.strip())
 
 
-def transcribir(audio: Path) -> list[dict] | None:
+def transcribir(audio: Path, idioma: str = "es") -> list[dict] | None:
     """Palabras de la locución con su inicio y fin, transcritas con Whisper."""
     try:
         from faster_whisper import WhisperModel
@@ -230,7 +238,7 @@ def transcribir(audio: Path) -> list[dict] | None:
         return None
     print("Transcribiendo el audio…")
     modelo = WhisperModel("small", device="cpu", compute_type="int8")
-    segmentos, _ = modelo.transcribe(str(audio), language="es", vad_filter=True, word_timestamps=True)
+    segmentos, _ = modelo.transcribe(str(audio), language=idioma, vad_filter=True, word_timestamps=True)
     return [{"w": w.word.strip(), "inicio": w.start, "fin": w.end}
             for seg in segmentos for w in (seg.words or []) if w.word.strip()]
 
@@ -527,10 +535,19 @@ def main() -> None:
         sys.exit("El guion necesita 'audio: ruta/al/audio.mp3' en la cabecera.")
     audio = (RAIZ / meta["audio"]).resolve()
     if not audio.exists():
+        if os.environ.get("OMITIR_SIN_AUDIO"):
+            print(f"Aún no está el audio {meta['audio']}: me salto {args.guion}.")
+            return
         sys.exit(f"No encuentro el audio: {meta['audio']}")
     musica = (RAIZ / meta["musica"]).resolve() if meta.get("musica") else None
     if musica and not musica.exists():
         sys.exit(f"No encuentro la música: {meta['musica']}")
+    idioma = str(meta.get("idioma", "es")).lower()
+    if idioma not in TEXTOS:
+        sys.exit(f"Idioma no soportado: {idioma}. Opciones: {', '.join(TEXTOS)}")
+    if idioma == "en":
+        CLAVE.update(CLAVE_EN)
+        ALUDE.clear(); ALUDE.update(ALUDE_EN)
     formato = str(meta.get("formato", "vertical")).lower()
     if formato not in FORMATOS:
         sys.exit(f"Formato desconocido: {formato}. Opciones: {', '.join(FORMATOS)}")
@@ -543,7 +560,7 @@ def main() -> None:
     if args.palabras:
         palabras = json.loads(args.palabras.read_text(encoding="utf-8"))
     else:
-        palabras = transcribir(audio) or palabras_aproximadas(escenas, duracion)
+        palabras = transcribir(audio, idioma) or palabras_aproximadas(escenas, duracion)
         (args.salida / f"{nombre}.palabras.json").write_text(
             json.dumps(palabras, ensure_ascii=False), encoding="utf-8")
         if os.environ.get("MOSTRAR_PALABRAS"):
@@ -551,6 +568,7 @@ def main() -> None:
     cuadrar_con_voz(escenas, palabras)
     calcular_tiempos(escenas, duracion)
     montaje = construir_montaje(escenas, palabras, *FORMATOS[formato])
+    montaje["textos"] = TEXTOS[idioma]
 
     desde, hasta = args.desde, min(args.hasta or duracion, duracion)
     print(f"Audio: {audio.name} ({duracion:.1f} s), {len(escenas)} escenas, "

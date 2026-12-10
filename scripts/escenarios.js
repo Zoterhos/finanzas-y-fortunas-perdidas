@@ -209,7 +209,7 @@
     [[60, 0], [180, 1], [880, 0]].forEach(([x, k]) => { ctx.fillStyle = '#a16207'; ctx.fillRect(x, piso - 140 - k * 120, 160, 120); ctx.fillStyle = '#854d0e'; ctx.fillRect(x + 70, piso - 140 - k * 120, 20, 120); });
     ctx.save(); ctx.translate(W / 2, 330); ctx.rotate(-.18); ctx.fillStyle = '#facc15'; ctx.fillRect(-700, -40, 1400, 80);
     ctx.fillStyle = '#000'; ctx.font = '900 52px Inter, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('EMBARGADO  ·  EMBARGADO  ·  EMBARGADO', 0, 18); ctx.restore();
+    const emb = (window.TEXTOS_VIDEO || {}).embargo || 'EMBARGADO'; ctx.fillText(`${emb}  ·  ${emb}  ·  ${emb}`, 0, 18); ctx.restore();
   };
 
   E.banco = (t, mood, W, H, piso) => {
