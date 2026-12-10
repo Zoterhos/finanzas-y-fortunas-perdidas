@@ -15,6 +15,9 @@
   const dinero = (v) => (v < 0 ? '-' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
 
   window.__configurar = (tl) => {
+    // Traduce las etiquetas originales del elenco (p. ej. "+14.8% ANUAL").
+    const et = (tl.textos || {}).etiquetas || {};
+    CAST.forEach((c, i) => { let x = ORIGINAL[i]; for (const [a, b] of Object.entries(et)) x = x.replace(a, b); ORIGINAL[i] = x; });
     TL = tl; W = tl.ancho; H = tl.alto; window.TEXTOS_VIDEO = tl.textos;
     canvas.width = W; canvas.height = H;
   };
@@ -283,7 +286,7 @@
     const tam = 104, y0 = H * .85;
     ctx.save(); ctx.font = `900 ${tam}px Inter, sans-serif`; ctx.textBaseline = 'middle';
     // Reparte las palabras en líneas que quepan.
-    const lineas = [[]]; let ancho = 0; const max = W - 120, esp = tam * .4;
+    const lineas = [[]]; let ancho = 0; const max = W - 120, esp = tam * .48;
     for (const w of g.palabras) {
       const a = ctx.measureText(w.w).width;
       if (ancho + a > max && lineas[lineas.length - 1].length) { lineas.push([]); ancho = 0; }

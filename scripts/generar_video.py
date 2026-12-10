@@ -70,7 +70,8 @@ ALUDE_EN = {"heir": "0", "fake": "1", "strateg": "2", "new": "3", "other": "3", 
             "banker": "5", "visionar": "6"}
 # Textos fijos del dibujo según el idioma del video.
 TEXTOS = {"es": {"banco": "MI BANCO", "saldo": "SALDO", "rechazada": "RECHAZADA", "embargo": "EMBARGADO"},
-          "en": {"banco": "MY BANK", "saldo": "BALANCE", "rechazada": "DECLINED", "embargo": "FORECLOSED"}}
+          "en": {"banco": "MY BANK", "saldo": "BALANCE", "rechazada": "DECLINED", "embargo": "FORECLOSED",
+                 "etiquetas": {"ANUAL": "ANNUAL", "DEUDA": "DEBT", "COMISIÓN": "FEE"}}}
 ALUDE = {"hered": "0", "falso": "1", "estrateg": "2", "nuevo": "3", "otro": "3",
          "consigui": "3", "estafad": "4", "banquer": "5", "visionari": "6"}
 COLOR_CLAVE = {"win": "#4ade80", "crash": "#f87171", "neutral": "#60a5fa"}
