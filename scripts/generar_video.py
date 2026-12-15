@@ -45,7 +45,7 @@ PERSONAJES = {
 }
 TODOS = ["0", "1", "2", "3", "4", "5", "6"]
 LUGARES = ["mansion", "tienda", "calle", "bolsa", "oficina", "ruina", "banco",
-           "yate", "casino", "aeropuerto"]
+           "yate", "casino", "aeropuerto", "lounge"]
 # Escenario propio de cada personaje, para sus primeros planos.
 CASA = {"0": "mansion", "1": "tienda", "2": "oficina", "3": "calle",
         "4": "oficina", "5": "banco", "6": "bolsa"}
@@ -73,7 +73,7 @@ suerte patrimonio abundancia perdida estructura habitos mentalidad""".split())
 CLAVE_EN = set("""fortune fortunes money million millions red bankrupt wealth capital inherited
 crash debt balance taxes panic euphoria discipline rules infinite luck windfall abundance loss
 structure habits mindset""".split())
-ALUDE_EN = {"heir": "0", "fake": "1", "strateg": "2", "new": "3", "other": "3", "scammer": "4",
+ALUDE_EN = {"heir": "0", "fake": "1", "logos": "1", "leased": "1", "coat": "2", "quiet": "2", "strateg": "2", "new": "3", "other": "3", "scammer": "4",
             "banker": "5", "visionar": "6"}
 # Textos fijos del dibujo según el idioma del video.
 TEXTOS = {"es": {"banco": "MI BANCO", "saldo": "SALDO", "rechazada": "RECHAZADA", "embargo": "EMBARGADO"},

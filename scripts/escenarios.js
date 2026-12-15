@@ -310,6 +310,37 @@
     if (mood === 'crash') { ctx.fillStyle = 'rgba(30,41,59,.45)'; ctx.fillRect(0, 0, W, H); }
   };
 
+  E.lounge = (t, mood, W, H, piso) => {
+    // Salón privado en penumbra: paneles de madera, lámparas cálidas y humo.
+    ctx.fillStyle = grad(0, piso, [[0, '#120c08'], [1, '#1f140c']]); ctx.fillRect(0, 0, W, piso);
+    for (let x = 0; x < W; x += 135) { ctx.fillStyle = x % 270 ? '#1a110a' : '#21160d'; ctx.fillRect(x, 120, 128, piso - 160); ctx.strokeStyle = 'rgba(201,162,75,.25)'; ctx.lineWidth = 2; ctx.strokeRect(x + 14, 160, 100, piso - 260); }
+    // Barra con botellas al fondo.
+    ctx.fillStyle = '#2b1d12'; ctx.fillRect(0, piso - 380, W, 60);
+    for (let i = 0; i < 14; i++) { const x = 40 + i * 74, h = 90 + rnd(i * 3) * 50; ctx.fillStyle = ['#7c2d12', '#14532d', '#78350f', '#1e3a8a'][i % 4]; rr(x, piso - 380 - h, 34, h, 8); ctx.fill(); brillo(x + 17, piso - 380 - h * .6, 26, 'rgba(253,230,138,.25)'); }
+    // Lámparas colgantes que parpadean levemente.
+    [220, 540, 860].forEach((x, i) => {
+      const on = .75 + .25 * Math.sin(t * 2.3 + i * 2) * (mood === 'crash' ? 2 : .4);
+      ctx.strokeStyle = '#0a0705'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 300); ctx.stroke();
+      ctx.save(); ctx.globalAlpha = Math.max(.2, on);
+      ctx.fillStyle = 'rgba(253,224,150,.07)'; ctx.beginPath(); ctx.moveTo(x - 40, 340); ctx.lineTo(x + 40, 340); ctx.lineTo(x + 300, piso + 200); ctx.lineTo(x - 300, piso + 200); ctx.fill();
+      brillo(x, 330, 170, 'rgba(253,224,150,.45)'); ctx.restore();
+      ctx.fillStyle = '#C9A24B'; ctx.beginPath(); ctx.moveTo(x - 55, 345); ctx.lineTo(x + 55, 345); ctx.lineTo(x + 30, 295); ctx.lineTo(x - 30, 295); ctx.fill();
+    });
+    suelo(W, H, piso, '#2a1a10', '#0c0805', 'rgba(201,162,75,.12)');
+    // Mesas con copas en primer término.
+    [[140, piso + 230], [940, piso + 260]].forEach(([x, y]) => {
+      ctx.fillStyle = '#0d0906'; ctx.beginPath(); ctx.ellipse(x, y, 150, 38, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#C9A24B'; ctx.fillRect(x - 6, y, 12, 120);
+      ctx.fillStyle = 'rgba(253,230,138,.6)'; ctx.beginPath(); ctx.moveTo(x - 50, y - 70); ctx.lineTo(x - 26, y - 70); ctx.lineTo(x - 34, y - 36); ctx.lineTo(x - 42, y - 36); ctx.fill();
+    });
+    // Humo tenue que sube.
+    for (let i = 0; i < 5; i++) {
+      const x = W * (.15 + i * .18) + Math.sin(t * .4 + i) * 40, y = H * .5 - ((t * 25 + i * 160) % (H * .45));
+      const g = ctx.createRadialGradient(x, y, 10, x, y, 190); g.addColorStop(0, 'rgba(200,190,180,.07)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(x - 190, y - 190, 380, 380);
+    }
+  };
+
   window.ESCENARIOS = E;
 })();
 true;
