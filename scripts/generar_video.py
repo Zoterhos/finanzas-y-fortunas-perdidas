@@ -513,7 +513,7 @@ def renderizar_imagen(html: Path, montaje: dict, desde: float, hasta: float, des
         pagina.add_init_script("window.requestAnimationFrame = () => 0;")
         pagina.goto(html.resolve().as_uri())
         pagina.evaluate("document.fonts.ready")
-        for js in ("escenarios.js", "transiciones.js", "motor.js"):
+        for js in ("escenarios.js", "transiciones.js", "rostros.js", "motor.js"):
             pagina.evaluate((Path(__file__).parent / js).read_text(encoding="utf-8"))
         pagina.evaluate("tl => __configurar(tl)", montaje)
         for cuadro in range(total):
@@ -541,44 +541,56 @@ def efectos_de_sonido(sonidos: list, duracion: float, destino: Path, tasa: int =
         t = np.arange(n) / tasa
         return np.minimum(t / ataque, 1) * np.exp(-np.maximum(t - ataque, 0) / caida)
 
-    def whoosh():
-        n = int(.45 * tasa)
-        ruido = rng.standard_normal(n)
-        # Filtro paso banda que barre de grave a agudo.
-        f = np.linspace(.02, .25, n)
+    def soplo(semilla: int, tono: float):
+        """Transición suave: aire filtrado que sube y baja, con un acorde tenue
+        debajo. Sin ataques bruscos ni agudos que cansen el oído."""
+        r = np.random.default_rng(semilla)
+        n = int(.75 * tasa)
+        ruido = r.standard_normal(n)
+        corte = .006 + .05 * np.sin(np.linspace(0, np.pi, n))  # el filtro se abre y se cierra
         out, y1, y2 = np.zeros(n), 0.0, 0.0
-        for i in range(n):
-            y1 += f[i] * (ruido[i] - y1)
-            y2 += f[i] * (y1 - y2)
-            out[i] = y1 - y2
-        v = np.sin(np.linspace(0, np.pi, n)) ** 2
-        return out * v / (np.abs(out).max() + 1e-9) * .8
+        for i in range(n):  # paso bajo de 2 polos: sin siseo agudo
+            y1 += corte[i] * (ruido[i] - y1)
+            y2 += corte[i] * (y1 - y2)
+            out[i] = y2
+        out /= np.abs(out).max() + 1e-9
+        t = np.arange(n) / tasa
+        acorde = sum(np.sin(2 * np.pi * f * tono * t) for f in (220, 277.2, 329.6)) / 3
+        v = np.hanning(n) ** 1.5
+        return (out * .32 + acorde * .07) * v
 
     def golpe():
-        n = int(.9 * tasa)
-        t = np.arange(n) / tasa
-        frec = 110 * np.exp(-t * 4) + 38
-        tono = np.sin(2 * np.pi * np.cumsum(frec) / tasa) * env(n, .005, .35)
-        chasquido = rng.standard_normal(n) * env(n, .001, .04) * .5
-        return (tono + chasquido) * .9
-
-    def brillo():
         n = int(.8 * tasa)
         t = np.arange(n) / tasa
-        return sum(np.sin(2 * np.pi * f * t) for f in (1568, 2093, 2637)) / 3 * env(n, .003, .18) * .6
+        frec = 72 * np.exp(-t * 3) + 44
+        return np.sin(2 * np.pi * np.cumsum(frec) / tasa) * env(n, .018, .32) * .5
+
+    def brillo():
+        n = int(1.0 * tasa)
+        t = np.arange(n) / tasa
+        return sum(np.sin(2 * np.pi * f * t) for f in (880, 1108.7, 1318.5)) / 3 * env(n, .012, .35) * .3
 
     def caja():
         n = int(.7 * tasa)
         t = np.arange(n) / tasa
-        cling = (np.sin(2 * np.pi * 2400 * t) + np.sin(2 * np.pi * 3200 * t)) / 2 * env(n, .002, .12)
-        cling[int(.12 * tasa):] += cling[:n - int(.12 * tasa)] * .7
-        return cling * .6
+        cling = (np.sin(2 * np.pi * 1760 * t) + np.sin(2 * np.pi * 2217 * t)) / 2 * env(n, .006, .14)
+        cling[int(.12 * tasa):] += cling[:n - int(.12 * tasa)] * .6
+        return cling * .3
 
-    banco = {"whoosh": whoosh(), "golpe": golpe(), "brillo": brillo(), "caja": caja()}
+    soplos = [soplo(k, f) for k, f in enumerate((1.0, 1.122, .891))]
+    banco = {"golpe": golpe(), "brillo": brillo(), "caja": caja()}
     pista = np.zeros(int((duracion + 2) * tasa))
-    for nombre, t in sonidos:
-        s = banco[nombre]
-        i = int(max(t - (.2 if nombre == "whoosh" else 0), 0) * tasa)
+    ultimo, n_soplo = -1.0, 0
+    for nombre, t in sorted(sonidos, key=lambda x: x[1]):
+        if t - ultimo < .3:  # dos efectos casi a la vez se pisan: suena solo el primero
+            continue
+        ultimo = t
+        if nombre == "whoosh":
+            s = soplos[n_soplo % len(soplos)]  # tres variantes para que no suene repetitivo
+            n_soplo += 1
+        else:
+            s = banco[nombre]
+        i = int(max(t - (.35 if nombre == "whoosh" else 0), 0) * tasa)
         pista[i:i + len(s)] += s[:len(pista) - i]
     pista = np.clip(pista, -1, 1)
     with wave.open(str(destino), "wb") as w:
@@ -671,7 +683,7 @@ def main() -> None:
     cmd = ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(imagen),
            "-ss", str(desde), "-t", str(hasta - desde), "-i", str(audio),
            "-ss", str(desde), "-t", str(hasta - desde), "-i", str(sfx)]
-    mezcla = "[1:a]volume=1.0[v];[2:a]volume=0.45[s];"
+    mezcla = "[1:a]volume=1.0[v];[2:a]volume=0.4,lowpass=f=6500[s];"
     if musica:
         cmd += ["-stream_loop", "-1", "-ss", str(desde), "-t", str(hasta - desde), "-i", str(musica)]
         # La música baja sola cuando hablas (sidechain).

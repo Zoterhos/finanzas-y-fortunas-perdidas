@@ -7,9 +7,21 @@
 
   // El saldo que lleva cada personaje sobre la cabeza lo marca la historia:
   // copiamos drawCharacter cambiando solo el color de esa etiqueta.
-  const fuente = drawCharacter.toString()
+  let fuente = drawCharacter.toString()
     .replace("ctx.strokeStyle=char.accent;ctx.lineWidth=2;drawRoundedRect(-72", "ctx.strokeStyle=(char.tickerColor||char.accent);ctx.lineWidth=2;drawRoundedRect(-72")
     .replace("ctx.fillStyle=char.accent;ctx.font='bold 12px", "ctx.fillStyle=(char.tickerColor||char.accent);ctx.font='bold 12px");
+  // Rostros: la cabeza y el pelo los dibuja rostros.js (ver ahí el porqué).
+  const PARCHES = [
+    ["ctx.fillStyle=char.skin;drawRoundedRect(-14,-314,28,30,8);ctx.fill();drawRoundedRect(-36,-388,72,82,24);ctx.fill();", "__cabeza(char);"],
+    [/if\(char\.id===2\)\{ctx\.fillStyle='rgba\(15,23,42,\.42\)'[\s\S]*?ctx\.closePath\(\);ctx\.fill\(\);\}/, ""],
+    ["ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.moveTo(4,-388);ctx.lineTo(36,-388);ctx.lineTo(36,-306);ctx.lineTo(4,-306);ctx.closePath();ctx.fill();", ""],
+    [/ctx\.fillStyle=char\.hair;if\(char\.hairStyle==='slick'\)[\s\S]*?(?=const eyeY)/, "__pelo(char);\n"],
+  ];
+  if (window.__cabeza) for (const [a, b] of PARCHES) {
+    const antes = fuente;
+    fuente = fuente.replace(a, b);
+    if (fuente === antes) throw new Error('No se pudo mejorar el rostro: el dibujo del elenco cambió (' + String(a).slice(0, 40) + ')');
+  }
   window.drawCharacter = eval('(' + fuente + ')');
   const ORIGINAL = CAST.map((c) => c.ticker);
   const dinero = (v) => (v < 0 ? '-' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
