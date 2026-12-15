@@ -39,7 +39,7 @@ In the beginning, the numbers look real because
 * NEW MONEY PAYS OLD MONEY
 early payouts are funded by new arrivals.
 
-## nuevo rico + heredero · euforia [lounge]
+## nuevo rico + heredero · euforia $140.000 [lounge]
 Word spreads. Neighbors brag at dinner parties.
 * FOMO > DUE DILIGENCE
 Fear of missing out overrides basic due diligence.
