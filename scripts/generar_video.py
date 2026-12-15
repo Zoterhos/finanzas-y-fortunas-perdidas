@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import difflib
 import json
 import os
 import re
@@ -26,6 +25,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import subtitulos as st  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 FPS = 30
@@ -53,6 +55,11 @@ ACCIONES = {"camina": "camina", "salta": "salta", "celebra": "salta", "tira": "t
 AUTO = {"win": ["salta", "tira", "camina"], "crash": ["tiembla", "llora", "suda", "abatido"],
         "neutral": ["camina", None]}
 OBJETOS = ["movil", "tarjeta", "billetes"]
+TRANSICIONES_ALIAS = {"persiana": "persiana", "whip": "whip", "barrido": "whip", "iris": "iris", "foco": "iris",
+                      "parallax": "parallax", "empuje": "parallax", "sombra": "sombra", "flash": "flash",
+                      "destello": "flash"}
+UNIDADES = {"years", "year", "months", "month", "days", "times", "percent", "x", "años", "meses",
+            "dias", "veces", "por", "million", "millones", "billion"}
 ESTADOS = {
     "normal": "neutral", "pose": "neutral",
     "euforia": "win", "ganancia": "win",
@@ -85,6 +92,8 @@ class Escena:
     sello: str | None = None     # texto grande al empezar la escena ("! QUIEBRA")
     lugar: str | None = None     # escenario de la escena ("[mansion]")
     objetos: list[dict] = field(default_factory=list)  # "> movil: ..." dentro del texto
+    transicion: str | None = None  # "~ persiana" en la cabecera: transición de entrada
+    destacados: list[dict] = field(default_factory=list)  # "* TEXTO" dentro del texto
     fin: float = 0.0
     palabras: list[dict] = field(default_factory=list)
 
@@ -192,6 +201,13 @@ def leer_guion(ruta: Path) -> tuple[dict, list[Escena]]:
             cabecera = cabecera[:m_lugar.start()] + cabecera[m_lugar.end():]
             if lugar not in LUGARES:
                 sys.exit(f"Escenario desconocido: '{lugar}'. Opciones: {', '.join(LUGARES)}")
+        transicion = None
+        m_tr = re.search(r"~\s*([a-zñ]+)", _sin_tildes(cabecera))
+        if m_tr:
+            transicion = TRANSICIONES_ALIAS.get(m_tr.group(1))
+            if not transicion:
+                sys.exit(f"Transición desconocida: '{m_tr.group(1)}'. Opciones: {', '.join(TRANSICIONES_ALIAS)}")
+            cabecera = re.sub(r"~\s*\S+", "", cabecera)
         sello = None
         if "!" in cabecera:
             cabecera, sello = cabecera.split("!", 1)
@@ -202,7 +218,12 @@ def leer_guion(ruta: Path) -> tuple[dict, list[Escena]]:
             inicio = _a_segundos(marca)
         # Líneas "> movil: TEXTO $cifra" dentro del texto: objetos que aparecen en ese punto.
         texto, objetos, palabras_antes = [], [], 0
+        destacados = []
         for linea in cuerpo.splitlines():
+            m_dest = re.match(r"\s*\*\s*(.+)$", linea)
+            if m_dest:
+                destacados.append({"texto": m_dest.group(1).strip().upper(), "pos": palabras_antes})
+                continue
             m_obj = re.match(r"\s*>\s*([^:\s]+)\s*:?\s*(.*)$", linea)
             if not m_obj:
                 texto.append(linea)
@@ -215,7 +236,8 @@ def leer_guion(ruta: Path) -> tuple[dict, list[Escena]]:
             objetos.append({"tipo": tipo, "titulo": titulo.strip().upper() or None,
                             "desde": cifras[0] if cifras else None,
                             "valor": cifras[1] if cifras else None, "pos": palabras_antes})
-        escenas.append(Escena(_leer_personajes(cabecera), "\n".join(texto).strip(), inicio, sello, lugar, objetos))
+        escenas.append(Escena(_leer_personajes(cabecera), "\n".join(texto).strip(), inicio, sello, lugar,
+                              objetos, transicion, destacados))
     if not escenas:
         escenas.append(Escena([(i, "neutral", None, None) for i in TODOS], "", 0.0))
     return meta, escenas
@@ -255,37 +277,6 @@ def _tokens(texto: str) -> list[str]:
     return re.findall(r"[a-z0-9ñ]+", _sin_tildes(texto))
 
 
-def cuadrar_con_voz(escenas: list[Escena], palabras: list[dict]) -> None:
-    """Pone el inicio de cada escena (sin '@ mm:ss') en el momento en que la voz
-    dice sus primeras palabras, comparando el guion con la transcripción."""
-    guion, primera = [], []
-    for e in escenas:
-        primera.append(len(guion))
-        guion += _tokens(e.texto)
-    voz, tiempos_voz = [], []
-    for p in palabras:
-        for tok in _tokens(p["w"]):
-            voz.append(tok)
-            tiempos_voz.append(p["inicio"])
-    if not guion or not voz:
-        return
-    a_voz = {}
-    for b in difflib.SequenceMatcher(None, guion, voz, autojunk=False).get_matching_blocks():
-        for k in range(b.size):
-            a_voz[b.a + k] = b.b + k
-    ultimo = 0.0
-    for i, e in enumerate(escenas):
-        if i == 0 or e.inicio is not None:
-            ultimo = e.inicio or ultimo
-            continue
-        fin = primera[i + 1] if i + 1 < len(escenas) else len(guion)
-        for k in range(primera[i], min(fin, primera[i] + 5)):
-            if k in a_voz and tiempos_voz[a_voz[k]] > ultimo:
-                e.inicio = max(tiempos_voz[a_voz[k]] - 0.12, ultimo + 0.1)
-                ultimo = e.inicio
-                break
-
-
 def calcular_tiempos(escenas: list[Escena], duracion: float) -> None:
     """Escenas sin inicio fijado se reparten el hueco entre marcas según sus palabras."""
     escenas[0].inicio = escenas[0].inicio or 0.0
@@ -306,17 +297,98 @@ def calcular_tiempos(escenas: list[Escena], duracion: float) -> None:
 
 # ---------------------------------------------------------------- montaje
 
+def _momento(e: Escena, pos_tokens: int) -> float:
+    """Segundo en que la voz llega a la palabra número pos_tokens (en piezas) de la escena."""
+    cuenta = 0
+    for p in e.palabras:
+        if cuenta >= pos_tokens:
+            return p["inicio"]
+        cuenta += len(_tokens(p["w"])) or 1
+    return e.palabras[-1]["inicio"] if e.palabras else e.inicio
+
+
+def _destacados(e: Escena) -> list[dict]:
+    """Cifras, cantidades con unidad y conceptos en MAYÚSCULAS del guion, más los
+    marcados con '* TEXTO', para mostrarlos como gráfico editorial."""
+    out = [{"texto": d["texto"], "inicio": _momento(e, d["pos"])} for d in e.destacados]
+    ws = e.palabras
+    k = 0
+    while k < len(ws):
+        w = re.sub(r"[.,;:!?…]+$", "", ws[k]["w"])
+        sig = re.sub(r"[.,;:!?…]+$", "", ws[k + 1]["w"]).lower() if k + 1 < len(ws) else ""
+        if re.match(r"^-?\$\d", w):
+            texto = w + (" " + sig.upper() if sig in ("million", "billion", "millones") else "")
+            out.append({"texto": texto, "inicio": ws[k]["inicio"]})
+        elif re.match(r"^\d[\d,.]*%?$", w) and sig in UNIDADES:
+            out.append({"texto": f"{w} {sig.upper()}", "inicio": ws[k]["inicio"]})
+        elif len(w) > 1 and w.isupper() and re.search("[A-Z]", w):
+            grupo = [w]
+            while k + 1 < len(ws) and re.sub(r"[.,;:!?…]+$", "", ws[k + 1]["w"]).isupper():
+                k += 1
+                grupo.append(re.sub(r"[.,;:!?…]+$", "", ws[k]["w"]))
+            out.append({"texto": " ".join(grupo), "inicio": ws[k - len(grupo) + 1]["inicio"]})
+        k += 1
+    for d in out:
+        d["fin"] = min(d["inicio"] + 1.9, e.fin)
+        d["color"] = "#F87171" if e.mood == "crash" or d["texto"].startswith("-") else None
+    return out
+
+
+ORDEN_RESERVA = ["sombra", "parallax", "persiana", "whip", "iris", "flash"]
+
+
+def dirigir_transiciones(planos: list[dict], escenas: list[Escena], objetos: list[dict], sonidos: list) -> None:
+    """Elige la transición de cada corte según lo que pasa en la historia, sin repetir
+    nunca la misma dos veces seguidas."""
+    anterior = None
+    intra = ["sombra", "parallax", "whip", "persiana"]
+    for n, pl in enumerate(planos[1:], 1):
+        prev = planos[n - 1]
+        e, ep = escenas[pl["escena"]], escenas[prev["escena"]]
+        if pl["primero"]:
+            ids, ids_prev = {f["id"] for f in pl["personajes"]}, {f["id"] for f in prev["personajes"]}
+            if e.transicion:
+                tipo = e.transicion
+            elif e.sello or (e.mood == "crash" and ep.mood == "crash"):
+                tipo = "flash"            # giro dramático
+            elif e.mood != ep.mood and "crash" in (e.mood, ep.mood):
+                tipo = "whip"             # causa -> consecuencia
+            elif ids != ids_prev:
+                tipo = "persiana"         # cambio de perspectiva / revelación
+            else:
+                tipo = "parallax"         # misma historia, nuevo lugar
+            dur = .7
+        else:
+            # Un objeto que se acaba de ver: la luz se cierra sobre él.
+            if any(prev["inicio"] <= o["inicio"] < prev["fin"] for o in objetos):
+                tipo = "iris"
+            else:
+                tipo = intra[n % len(intra)]
+            dur = .45
+        if tipo == anterior:
+            tipo = next(t for t in ORDEN_RESERVA[n % 6:] + ORDEN_RESERVA if t != anterior)
+        if tipo == "iris":
+            dur = .8
+        pl["transicion"] = {"tipo": tipo, "dur": min(dur, (pl["fin"] - pl["inicio"]) * .5),
+                            "dir": 1 if n % 2 else -1, "foco": [.5, .36]}
+        sonidos.append({"whip": ("whoosh", pl["inicio"]), "sombra": ("whoosh", pl["inicio"]),
+                        "persiana": ("whoosh", pl["inicio"]), "parallax": ("whoosh", pl["inicio"]),
+                        "iris": ("brillo", pl["inicio"] + .3),
+                        "flash": ("golpe" if e.mood == "crash" else "brillo", pl["inicio"] + .1)}[tipo])
+        anterior = tipo
+
+
 MOVIMIENTOS = ["acercar", "izquierda", "alejar", "derecha", "subir"]
 
 
-def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, alto: int) -> dict:
+def construir_montaje(escenas: list[Escena], palabras: list[dict], bloques: list, ancho: int, alto: int) -> dict:
     for p in palabras:
         for e in escenas:
             if e.inicio <= p["inicio"] < e.fin:
                 e.palabras.append(p)
                 break
 
-    planos, sellos, subtitulos, sonidos, objetos = [], [], [], [], []
+    planos, sellos, subtitulos, sonidos, objetos, editoriales = [], [], [], [], [], []
     saldos: dict[str, float] = {}  # último saldo mostrado de cada personaje
     n_plano = 0
     mood_anterior = None
@@ -347,10 +419,6 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
                  else ["medio", "primer", "medio", "primer"])
         ultimo_aludido = None
         for j, (ini, fin) in enumerate(zip(cortes, cortes[1:])):
-            if j == 0:
-                entrada = "flash" if e.mood == "crash" or mood_anterior is None else "golpe"
-            else:
-                entrada = ["barrido", "golpe", "barrido", "corte"][n_plano % 4]
             tipo = tipos[j % len(tipos)]
             foco = sum(1 for k in range(j) if tipos[k % len(tipos)] != "grupo") if varios else 0
             # Si la frase nombra a un personaje del grupo, el primer plano es suyo.
@@ -377,18 +445,12 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
                 "personajes": [dict(f, accion=f["fija"] or AUTO[f["mood"]][(n_plano + k) % len(AUTO[f["mood"]])])
                                for k, f in enumerate(figuras)],
                 "tipo": tipo, "foco": foco,
-                "mov": MOVIMIENTOS[n_plano % len(MOVIMIENTOS)], "entrada": entrada,
+                "mov": MOVIMIENTOS[n_plano % len(MOVIMIENTOS)], "escena": escenas.index(e), "primero": j == 0,
                 "dir": 1 if n_plano % 2 else -1, "semilla": n_plano * 17 + 3,
             })
-            if entrada in ("barrido", "golpe"):
-                sonidos.append(("whoosh", ini))
-            if entrada == "flash":
-                sonidos.append(("golpe" if e.mood == "crash" else "brillo", ini))
             n_plano += 1
         for ob in e.objetos:
-            total = max(len(_tokens(e.texto)), 1)
-            k = min(round(ob["pos"] / total * len(e.palabras)), len(e.palabras) - 1)
-            ini = e.palabras[k]["inicio"] if e.palabras else e.inicio
+            ini = _momento(e, ob["pos"])
             dur = 2.6 if ob["tipo"] == "billetes" else 2.0
             objetos.append(dict(ob, inicio=ini, fin=min(ini + dur, e.fin),
                                 saldo=saldos.get(e.personajes[0][0]),
@@ -400,25 +462,38 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], ancho: int, a
                            "color": "#ef4444" if e.mood == "crash" else "#facc15"})
             sonidos.append(("golpe" if e.mood == "crash" else "caja", e.inicio + .1))
         mood_anterior = e.mood
+        editoriales += _destacados(e)
 
-        # Texto en pantalla: grupos de hasta 3 palabras, cortando en la puntuación.
-        grupo: list[dict] = []
-        for k, p in enumerate(e.palabras):
-            limpio = re.sub(r"[.,;:…]+$", "", p["w"]).upper()
-            clave = COLOR_CLAVE[e.mood] if (_tokens(p["w"]) and _tokens(p["w"])[0] in CLAVE) \
-                or re.search(r"\d", p["w"]) else None
-            grupo.append({"w": limpio, "inicio": p["inicio"], "fin": p["fin"], "clave": clave})
-            sig = e.palabras[k + 1] if k + 1 < len(e.palabras) else None
-            if (len(grupo) == 3 or re.search(r"[.,;:?!…]$", p["w"]) or sig is None
-                    or sig["inicio"] - p["fin"] > .35):
-                fin = p["fin"] + .15
-                if sig and sig["inicio"] - fin < .5:
-                    fin = sig["inicio"]
-                subtitulos.append({"inicio": grupo[0]["inicio"], "fin": min(fin, e.fin), "palabras": grupo})
-                grupo = []
+    dirigir_transiciones(planos, escenas, objetos, sonidos)
+    # Gráficos editoriales: no encima de un objeto o un sello, y con aire entre ellos.
+    ocupado = [(o["inicio"], o["fin"]) for o in objetos] + [(x["inicio"], x["fin"]) for x in sellos]
+    elegidos = []
+    for ed in sorted(editoriales, key=lambda x: x["inicio"]):
+        if any(a - .2 < ed["inicio"] < b + .2 for a, b in ocupado):
+            continue
+        if elegidos and ed["inicio"] - elegidos[-1]["inicio"] < 2.4:
+            continue
+        elegidos.append(ed)
+        sonidos.append(("brillo", ed["inicio"]))
+    editoriales = elegidos
+
+    # Texto en pantalla: los mismos bloques del SRT, con la palabra que suena resaltada.
+    for b in bloques:
+        mood = next((e.mood for e in escenas if e.inicio <= b.palabras[0].inicio < e.fin), "neutral")
+        lineas = []
+        for ln in b.lineas:
+            fila = []
+            for i in ln:
+                w = b.palabras[i]
+                clave = COLOR_CLAVE[mood] if (_tokens(w.texto) and _tokens(w.texto)[0] in CLAVE) \
+                    or re.search(r"\d", w.texto) else None
+                fila.append({"w": w.texto, "inicio": w.inicio, "fin": w.fin, "clave": clave})
+            lineas.append(fila)
+        subtitulos.append({"inicio": b.inicio, "fin": b.fin, "lineas": lineas})
 
     return {"ancho": ancho, "alto": alto, "planos": planos, "sellos": sellos,
-            "subtitulos": subtitulos, "sonidos": sonidos, "objetos": objetos}
+            "subtitulos": subtitulos, "sonidos": sonidos, "objetos": objetos,
+            "editoriales": editoriales}
 
 
 # ---------------------------------------------------------------- imagen
@@ -438,7 +513,7 @@ def renderizar_imagen(html: Path, montaje: dict, desde: float, hasta: float, des
         pagina.add_init_script("window.requestAnimationFrame = () => 0;")
         pagina.goto(html.resolve().as_uri())
         pagina.evaluate("document.fonts.ready")
-        for js in ("escenarios.js", "motor.js"):
+        for js in ("escenarios.js", "transiciones.js", "motor.js"):
             pagina.evaluate((Path(__file__).parent / js).read_text(encoding="utf-8"))
         pagina.evaluate("tl => __configurar(tl)", montaje)
         for cuadro in range(total):
@@ -511,15 +586,6 @@ def efectos_de_sonido(sonidos: list, duracion: float, destino: Path, tasa: int =
         w.writeframes((pista * 32767).astype("<i2").tobytes())
 
 
-def escribir_srt(palabras: list[dict], subtitulos: list[dict], destino: Path) -> None:
-    def ts(s: float) -> str:
-        ms = int(round(s * 1000))
-        return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
-    bloques = [f"{n}\n{ts(g['inicio'])} --> {ts(g['fin'])}\n" + " ".join(w["w"] for w in g["palabras"]) + "\n"
-               for n, g in enumerate(subtitulos, 1)]
-    destino.write_text("\n".join(bloques), encoding="utf-8")
-
-
 # ---------------------------------------------------------------- principal
 
 def main() -> None:
@@ -528,6 +594,7 @@ def main() -> None:
     parser.add_argument("--salida", type=Path, default=RAIZ / "salida")
     parser.add_argument("--desde", type=float, default=0.0)
     parser.add_argument("--hasta", type=float)
+    parser.add_argument("--forzar", action="store_true", help="renderizar aunque el validador encuentre errores")
     parser.add_argument("--palabras", type=Path, help="JSON con [{w, inicio, fin}] en vez de transcribir")
     args = parser.parse_args()
 
@@ -566,9 +633,26 @@ def main() -> None:
             json.dumps(palabras, ensure_ascii=False), encoding="utf-8")
         if os.environ.get("MOSTRAR_PALABRAS"):
             print("PALABRAS " + json.dumps(palabras, ensure_ascii=False))
-    cuadrar_con_voz(escenas, palabras)
+    # El texto manda el guion; la voz solo da los tiempos.
+    informe = st.Informe()
+    del_guion = st.alinear([e.texto for e in escenas], palabras, duracion, informe)
+    for n, e in enumerate(escenas):
+        primera = next((p for p in del_guion if p.escena == n), None)
+        if n and e.inicio is None and primera and primera.cuadrada:
+            e.inicio = max(primera.inicio - 0.12, 0.0)
     calcular_tiempos(escenas, duracion)
-    montaje = construir_montaje(escenas, palabras, *FORMATOS[formato])
+    bloques = st.agrupar(del_guion, idioma)
+    st.validar(bloques, del_guion, duracion, idioma, informe)
+    (args.salida / f"{nombre}.informe.md").write_text(informe.markdown(), encoding="utf-8")
+    (args.salida / f"{nombre}.srt").write_text(st.srt(bloques), encoding="utf-8")
+    print(f"Subtítulos: {len(bloques)} bloques, {len(informe.errores)} errores, {len(informe.avisos)} avisos "
+          f"(ver {nombre}.informe.md)")
+    for err in informe.errores:
+        print("  ERROR:", err)
+    if informe.errores and not args.forzar:
+        sys.exit("Los subtítulos no pasan la validación. Corrige el guion o usa --forzar.")
+    palabras_guion = [{"w": p.texto, "inicio": p.inicio, "fin": p.fin} for p in del_guion]
+    montaje = construir_montaje(escenas, palabras_guion, bloques, *FORMATOS[formato])
     montaje["textos"] = TEXTOS[idioma]
 
     desde, hasta = args.desde, min(args.hasta or duracion, duracion)
@@ -582,10 +666,9 @@ def main() -> None:
     imagen, sfx = trabajo / "imagen.mp4", trabajo / "efectos.wav"
     renderizar_imagen(html, montaje, desde, hasta, imagen)
     efectos_de_sonido(montaje["sonidos"], duracion, sfx)
-    escribir_srt(palabras, montaje["subtitulos"], args.salida / f"{nombre}.srt")
 
     final = args.salida / f"{nombre}.mp4"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(imagen),
+    cmd = ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(imagen),
            "-ss", str(desde), "-t", str(hasta - desde), "-i", str(audio),
            "-ss", str(desde), "-t", str(hasta - desde), "-i", str(sfx)]
     mezcla = "[1:a]volume=1.0[v];[2:a]volume=0.45[s];"

@@ -76,7 +76,7 @@ jobs:
           OMITIR_SIN_AUDIO: "1"
         run: |
           echo "$LISTA" | while IFS= read -r g; do
-            [ -n "$g" ] && python scripts/generar_video.py "$g" --salida salida
+            [ -n "$g" ] && python scripts/generar_video.py "$g" --salida salida < /dev/null
           done
 
       - name: Guardar videos

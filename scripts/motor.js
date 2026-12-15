@@ -79,6 +79,18 @@
   // Encima del escenario: billetes en euforia, flechas rojas y tinte en pánico.
   function atmosfera(mood, t, generico) {
     const p = PALETA[mood] || PALETA.neutral;
+    // Haz de luz con polvo flotando: micro-movimiento constante en todas las escenas.
+    ctx.save();
+    const haz = ctx.createLinearGradient(W * .2, 0, W * .65, H);
+    haz.addColorStop(0, 'rgba(255,236,200,.10)'); haz.addColorStop(1, 'rgba(255,236,200,0)');
+    ctx.fillStyle = haz; ctx.beginPath(); ctx.moveTo(W * .15, 0); ctx.lineTo(W * .45, 0); ctx.lineTo(W * .9, H); ctx.lineTo(W * .35, H); ctx.fill();
+    for (let i = 0; i < 46; i++) {
+      const x = W * .2 + rnd(i * 9.1) * W * .6 + Math.sin(t * .4 + i) * 30;
+      const y = (rnd(i * 4.7) * H + t * (8 + rnd(i) * 14)) % H;
+      ctx.fillStyle = `rgba(255,240,210,${.25 + .35 * Math.abs(Math.sin(t * 1.3 + i))})`;
+      ctx.beginPath(); ctx.arc(x, y, 1.5 + rnd(i * 2.2) * 2.5, 0, 7); ctx.fill();
+    }
+    ctx.restore();
     if (!generico) {
       if (mood === 'crash') { ctx.fillStyle = 'rgba(127,29,29,.28)'; ctx.fillRect(0, 0, W, H); }
       if (mood === 'win') { const r = ctx.createRadialGradient(W / 2, H * .45, 50, W / 2, H * .45, H * .6); r.addColorStop(0, 'rgba(250,204,21,.18)'); r.addColorStop(1, 'transparent'); ctx.fillStyle = r; ctx.fillRect(0, 0, W, H); }
@@ -121,7 +133,7 @@
     return cs.map((c, i) => ({ c, x: n === 1 ? W / 2 : margen + i * (W - 2 * margen) / (n - 1), y: H * .76, s }));
   }
 
-  function personajes(plano, t, local) {
+  function personajes(plano, t, local, empuje = 0) {
     const dur = plano.fin - plano.inicio, k = ease(local / dur);
     let zoom = 1, dx = 0, dy = 0;
     if (plano.mov === 'acercar') zoom = 1 + .14 * k;
@@ -129,17 +141,18 @@
     if (plano.mov === 'izquierda') { dx = 70 - 140 * k; zoom = 1.06; }
     if (plano.mov === 'derecha') { dx = -70 + 140 * k; zoom = 1.06; }
     if (plano.mov === 'subir') { dy = 60 - 120 * k; zoom = 1.05; }
-    // Entrada con golpe de zoom.
-    if (plano.entrada === 'golpe') zoom *= 1 + .35 * (1 - ease(local / .28));
+    // Respiración de cámara: nunca queda quieta del todo.
+    dx += Math.sin(t * .7 + plano.semilla) * 8; dy += Math.cos(t * .55 + plano.semilla) * 6;
     // El escenario se mueve la mitad que los personajes: da profundidad.
     ctx.save();
-    const zf = 1 + (zoom - 1) * .5;
+    const zf = (1 + (zoom - 1) * .5) * (1 + .12 * empuje);
     ctx.translate(W / 2 + dx * .4, H / 2 + dy * .4); ctx.scale(zf, zf); ctx.translate(-W / 2, -H / 2);
     fondo(plano.mood, t, plano.semilla, plano.lugar);
     ctx.restore();
 
     ctx.save();
-    ctx.translate(W / 2 + dx, H / 2 + dy); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
+    const zc = zoom * (1 + .32 * empuje);  // en el empuje parallax los personajes llegan más rápido
+    ctx.translate(W / 2 + dx, H / 2 + dy + 120 * empuje); ctx.scale(zc, zc); ctx.translate(-W / 2, -H / 2);
     const desdeEscena = t - plano.escena_inicio;
     const lista = colocar(plano);
     lista.forEach(({ c, x, y, s }, i) => {
@@ -268,6 +281,39 @@
     ctx.restore();
   }
 
+  // Gráfico editorial: cifras y conceptos clave en el momento en que se dicen.
+  function editorial(ed, t) {
+    const local = t - ed.inicio;
+    if (local < 0 || t > ed.fin) return;
+    const salida = Math.min(1, (ed.fin - t) / .25);
+    const y = H * (W < H ? .16 : .2);
+    ctx.save(); ctx.globalAlpha = salida; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // Cifra que corre hasta su valor; el resto se escribe letra a letra.
+    let texto = ed.texto;
+    const m = /^(-?)\$([\d,]+)$/.exec(texto);
+    if (m) {
+      const v = Number(m[2].replace(/,/g, '')) * ease(local / .7);
+      texto = m[1] + '$' + Math.round(v).toLocaleString('en-US');
+    } else {
+      texto = texto.slice(0, Math.ceil(texto.length * ease(local / .4)));
+    }
+    let tam = 118; ctx.font = `900 ${tam}px Cinzel, serif`;
+    while (ctx.measureText(ed.texto).width > W - 140 && tam > 50) { tam -= 6; ctx.font = `900 ${tam}px Cinzel, serif`; }
+    const ancho = ctx.measureText(ed.texto).width;
+    // Filetes dorados que se dibujan.
+    const k = ease(local / .5);
+    ctx.strokeStyle = 'rgba(201,162,75,.95)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(W / 2 - (ancho / 2 + 40) * k, y - tam * .75); ctx.lineTo(W / 2 + (ancho / 2 + 40) * k, y - tam * .75); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W / 2 - (ancho / 2 + 40) * k, y + tam * .72); ctx.lineTo(W / 2 + (ancho / 2 + 40) * k, y + tam * .72); ctx.stroke();
+    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 30;
+    ctx.fillStyle = ed.color || '#F5F0E6'; ctx.fillText(texto, W / 2, y + 4);
+    if (ed.sub) {
+      ctx.shadowBlur = 0; ctx.font = `700 34px "JetBrains Mono", monospace`; ctx.fillStyle = '#C9A24B';
+      ctx.fillText(ed.sub, W / 2, y + tam * .72 + 46);
+    }
+    ctx.restore();
+  }
+
   function sello(st, t) {
     const local = t - st.inicio;
     if (local < 0 || t > st.fin) return;
@@ -281,65 +327,84 @@
     ctx.restore();
   }
 
+  // Subtítulo en pantalla: el bloque del SRT (1 o 2 líneas) con la palabra que
+  // suena resaltada. Entra con un pequeño impulso y no parpadea entre bloques.
   function subtitulo(g, t) {
     if (t < g.inicio || t > g.fin) return;
-    const tam = 104, y0 = H * .85;
-    ctx.save(); ctx.font = `900 ${tam}px Inter, sans-serif`; ctx.textBaseline = 'middle';
-    // Reparte las palabras en líneas que quepan.
-    const lineas = [[]]; let ancho = 0; const max = W - 120, esp = tam * .48;
-    for (const w of g.palabras) {
-      const a = ctx.measureText(w.w).width;
-      if (ancho + a > max && lineas[lineas.length - 1].length) { lineas.push([]); ancho = 0; }
-      lineas[lineas.length - 1].push({ ...w, a }); ancho += a + esp;
-    }
-    const entrada = easeBack((t - g.inicio) / .16);
-    lineas.forEach((ln, i) => {
-      const total = ln.reduce((s, w) => s + w.a, 0) + esp * (ln.length - 1);
-      let x = W / 2 - total / 2;
-      const y = y0 + (i - (lineas.length - 1) / 2) * tam * 1.08;
+    const y0 = H * (W < H ? .83 : .86), maxAncho = W - 110;
+    ctx.save(); ctx.textBaseline = 'middle';
+    // Tamaño que hace caber la línea más larga (hasta 42 caracteres).
+    let tam = W < H ? 62 : 54;
+    const medir = () => g.lineas.map((ln) => ln.reduce((s, w) => s + ctx.measureText(w.w).width, 0) + tam * .28 * (ln.length - 1));
+    ctx.font = `800 ${tam}px Inter, sans-serif`;
+    let anchos = medir();
+    while (Math.max(...anchos) > maxAncho && tam > 36) { tam -= 2; ctx.font = `800 ${tam}px Inter, sans-serif`; anchos = medir(); }
+    const esp = tam * .28, alto = tam * 1.24;
+    // Entra el bloque entero con un leve impulso (sin deformar los espacios).
+    const k = Math.min(1, (t - g.inicio) / .16), escala = .92 + .08 * ease(k);
+    ctx.translate(W / 2, y0); ctx.scale(escala, escala); ctx.translate(-W / 2, -y0);
+    ctx.globalAlpha = Math.min(1, k * 1.5);
+    const placaW = Math.max(...anchos) + 64, placaH = alto * g.lineas.length + 30;
+    ctx.save(); ctx.globalAlpha *= .62;
+    rr(W / 2 - placaW / 2, y0 - placaH / 2, placaW, placaH, 18); ctx.fillStyle = '#07090d'; ctx.fill();
+    ctx.restore();
+    g.lineas.forEach((ln, i) => {
+      let x = W / 2 - anchos[i] / 2;
+      const y = y0 + (i - (g.lineas.length - 1) / 2) * alto;
       for (const w of ln) {
-        const activa = t >= w.inicio && t < w.fin + .05;
-        const pop = activa ? 1 + .08 * (1 - ease((t - w.inicio) / .18)) : 1;
-        const color = activa ? '#facc15' : w.clave ? w.clave : '#ffffff';
-        ctx.save(); ctx.translate(x + w.a / 2, y); ctx.scale(pop * entrada, pop * entrada);
-        ctx.lineWidth = 16; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round'; ctx.textAlign = 'center';
-        ctx.strokeText(w.w, 0, 0); ctx.fillStyle = color; ctx.fillText(w.w, 0, 0);
-        ctx.restore();
-        x += w.a + esp;
+        const a = ctx.measureText(w.w).width;
+        const activa = t >= w.inicio && t < w.fin + .08;
+        const dicha = t >= w.fin + .08;
+        ctx.fillStyle = activa ? '#C9A24B' : w.clave && dicha ? w.clave : dicha ? '#ffffff' : 'rgba(255,255,255,.72)';
+        ctx.lineWidth = Math.max(6, tam * .13); ctx.strokeStyle = '#000'; ctx.lineJoin = 'round'; ctx.textAlign = 'left';
+        ctx.strokeText(w.w, x, y); ctx.fillText(w.w, x, y);
+        x += a + esp;
       }
     });
     ctx.restore();
   }
 
-  window.__cuadro = (t) => {
-    const plano = TL.planos.find((p) => t >= p.inicio && t < p.fin) || TL.planos[TL.planos.length - 1];
+  let bufA = null, bufB = null;
+  function lienzo() { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
+
+  // Un plano completo (escenario, personajes, acabado), sin textos encima.
+  function dibujarPlano(plano, t, empuje = 0) {
     const local = t - plano.inicio;
-    time = t * 0.96;  // reloj de las animaciones del dibujo original
-
     ctx.save();
-    if (plano.mood === 'crash') ctx.translate(Math.sin(t * 53) * 12, Math.cos(t * 47) * 9);
-    // Barrido: el plano entra deslizándose con estelas.
-    if (plano.entrada === 'barrido') ctx.translate((1 - ease(local / .25)) * W * plano.dir, 0);
-    personajes(plano, t, local);
+    if (plano.mood === 'crash') ctx.translate(Math.sin(t * 53) * 10, Math.cos(t * 47) * 7);
+    personajes(plano, t, local, empuje);
     ctx.restore();
-
-    if (plano.entrada === 'barrido' && local < .25) {
-      ctx.save(); ctx.globalAlpha = .5 * (1 - local / .25);
-      for (let i = 0; i < 14; i++) { ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(0, rnd(i + plano.semilla) * H, W, 4 + rnd(i * 2) * 18); }
-      ctx.restore();
-    }
-    if (plano.entrada === 'flash' && local < .22) {
-      ctx.fillStyle = `rgba(255,255,255,${.9 * (1 - local / .22)})`; ctx.fillRect(0, 0, W, H);
-    }
-
-    // Viñeta y grano para el acabado cinematográfico.
     const v = ctx.createRadialGradient(W / 2, H / 2, W * .45, W / 2, H / 2, H * .75);
     v.addColorStop(0, 'transparent'); v.addColorStop(1, 'rgba(0,0,0,.75)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.globalAlpha = .3; ctx.fillStyle = ctx.createPattern(grainCanvas, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.globalAlpha = .3; ctx.fillStyle = ctx.createPattern(grainCanvas, 'repeat');
+    ctx.translate((t * 613) % 256, (t * 331) % 256); ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore();
     if (plano.mood === 'crash' && Math.sin(t * 9) > .6) { ctx.fillStyle = 'rgba(220,38,38,.12)'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  window.__cuadro = (t) => {
+    let i = TL.planos.findIndex((p) => t >= p.inicio && t < p.fin);
+    if (i < 0) i = TL.planos.length - 1;
+    const plano = TL.planos[i], local = t - plano.inicio;
+    time = t * 0.96;  // reloj de las animaciones del dibujo original
+    const tr = i > 0 ? plano.transicion : null;
+
+    if (tr && local < tr.dur && window.TRANSICIONES[tr.tipo]) {
+      // Transición: dibujamos el plano que sale y el que entra, y los mezclamos.
+      if (!bufA) { bufA = lienzo(); bufB = lienzo(); }
+      const p = local / tr.dur;
+      dibujarPlano(TL.planos[i - 1], t);
+      bufA.getContext('2d').drawImage(canvas, 0, 0);
+      dibujarPlano(plano, t, tr.tipo === 'parallax' ? 1 - ease(p) : 0);
+      bufB.getContext('2d').drawImage(canvas, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      window.TRANSICIONES[tr.tipo](ctx, bufA, bufB, p, tr, W, H);
+    } else {
+      dibujarPlano(plano, t);
+    }
 
     for (const ob of TL.objetos || []) objeto(ob, t);
+    for (const ed of TL.editoriales || []) editorial(ed, t);
     for (const st of TL.sellos) sello(st, t);
     for (const g of TL.subtitulos) subtitulo(g, t);
   };
