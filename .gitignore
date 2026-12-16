@@ -1,0 +1,8 @@
+# Videos y temporales: el MP4 va en la Release de cada video, no en git.
+salida/**/*.mp4
+salida/**/.trabajo/
+salida/*.mp4
+salida/*.srt
+salida/*.palabras.json
+salida/*.informe.md
+__pycache__/
