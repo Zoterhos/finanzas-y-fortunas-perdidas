@@ -54,10 +54,11 @@ def _recorta(frase: str, maximo: int) -> str:
 
 def _titulo_caso(s: str) -> str:
     menores = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "vs"}
+    s = re.sub(r"([—–])", r" \1 ", s)  # "Build—or Lose—afterward": cada parte con su mayúscula
     ws = s.split()
     return " ".join(w if (w.isupper() and len(w) > 1) or w.startswith("$") else
                     (w.lower() if 0 < i < len(ws) - 1 and w.lower() in menores else w[:1].upper() + w[1:])
-                    for i, w in enumerate(ws))
+                    for i, w in enumerate(ws)).replace(" — ", "—").replace(" – ", "–")
 
 
 def titulos(g: d.Guion, res: dict) -> list[str]:
@@ -80,8 +81,10 @@ def titulos(g: d.Guion, res: dict) -> list[str]:
                        else f"The {fig} Secret Behind {tema}")
         out.append(f"The Dark Psychology of {tema}" if res["mood"] == "panico"
                    else f"The Truth About {tema} Nobody Tells You")
-        out.append(f"Why {tema} Fool Smart People" if res["arquetipos"][0] in ("estafador", "falso rico")
-                   else f"What {tema} Teach Us About Money")
+        singular = res["arquetipos"][0] in ("banquero", "estratega")
+        out.append(f"Why {tema} {'Fools' if singular else 'Fool'} Smart People"
+                   if res["arquetipos"][0] in ("estafador", "falso rico", "banquero")
+                   else f"What {tema} {'Teaches' if singular else 'Teach'} Us About Money")
         out.append(_recorta(gancho, 70))
     else:
         if cifra:

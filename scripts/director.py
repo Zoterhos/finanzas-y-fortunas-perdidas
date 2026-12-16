@@ -32,7 +32,7 @@ ARQUETIPOS = {
                 "trust-fund family-fortune old-money heredero* herencia* hered* dinast* abuelo*",
     "falso rico": "fake* flex* logo* designer leased lease rented show-off instagram influencer* "
                   "appearance* impress* lambo* rolex gucci status-symbol* falso* aparent* presum* "
-                  "postureo marcas",
+                  "postureo marcas impuls* spender* splurg* derroch* caprich*",
     "estratega": "quiet* invest* index compound* discipline* patien* strateg* budget* saving* "
                  "frugal* diversif* long-term ahorr* inviert* inversi* disciplin* paciencia estrateg* "
                  "rule rules lesson* truth remember subscribe* regla* lección leccion verdad recuerd* "
@@ -286,15 +286,24 @@ def dirigir(g: Guion) -> list[EscenaPlan]:
         # Personajes: los que nombra la escena (máx. 2); si no nombra ninguno, se sigue
         # con el de antes y cada tres escenas se vuelve al protagonista o al secundario.
         puntos = {k: puntuar(texto, lex) for k, lex in _LEX.items()}
-        nombrados = [k for k in sorted(puntos, key=lambda k: -puntos[k]) if puntos[k] > 0][:2]
+        # El protagonista entra con una sola mención; los demás necesitan dos, para que
+        # una palabra suelta ("budget") no robe la escena a quien protagoniza la historia.
+        nombrados = [k for k in sorted(puntos, key=lambda k: -puntos[k])
+                     if puntos[k] >= (1 if k == protagonista else 2)][:2]
         if nombrados:
             e.personajes = nombrados
-        elif n and n % 3:
-            e.personajes = planes[n - 1].personajes[:1]
+        elif n % 4 == 3:
+            e.personajes = [secundario]
         else:
-            e.personajes = [protagonista if n % 2 == 0 else secundario]
+            e.personajes = [protagonista]
         if n == 0 and protagonista not in e.personajes:
             e.personajes = [protagonista] + e.personajes[:1]
+        # Si la escena va de caída y solo están los que nunca pierden (banquero, estafador),
+        # entra quien paga las consecuencias.
+        if e.mood == "panico" and set(e.personajes) <= {"banquero", "estafador"}:
+            candidatas = (["falso rico"] if total["falso rico"] else []) + [secundario, "nuevo rico"]
+            victima = next(k for k in candidatas if k not in ("banquero", "estafador"))
+            e.personajes = e.personajes[:1] + [victima]
 
         # Emoción por personaje: el estafador celebra cuando los demás caen; el banquero no se inmuta.
         for p in e.personajes:

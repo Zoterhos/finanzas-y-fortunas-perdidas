@@ -39,6 +39,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      # "video 5.mp3 el banquero.mp3" + "video 5 .txt" -> video-05.mp3 + video-05.txt
+      - name: Ordenar nombres de entrada
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/ordenar_entrada.py
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Ordenar nombres en entrada/"
+            for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          fi
+
       - name: Qué videos hay que generar
         id: lista
         env:
