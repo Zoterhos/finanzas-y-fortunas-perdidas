@@ -498,10 +498,11 @@ def construir_montaje(escenas: list[Escena], palabras: list[dict], bloques: list
 
 # ---------------------------------------------------------------- imagen
 
-def renderizar_imagen(html: Path, montaje: dict, desde: float, hasta: float, destino: Path) -> None:
+def renderizar_imagen(html: Path, montaje: dict, desde: float, hasta: float, destino: Path,
+                      cuadros: int | None = None, etiqueta: str = "") -> None:
     from playwright.sync_api import sync_playwright
 
-    total = int((hasta - desde) * FPS)
+    total = cuadros if cuadros is not None else int((hasta - desde) * FPS)
     ffmpeg = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS),
          "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
@@ -517,12 +518,12 @@ def renderizar_imagen(html: Path, montaje: dict, desde: float, hasta: float, des
             pagina.evaluate((Path(__file__).parent / js).read_text(encoding="utf-8"))
         pagina.evaluate("tl => __configurar(tl)", montaje)
         for cuadro in range(total):
-            t = desde + cuadro / FPS
+            t = desde + cuadro / FPS  # cada cuadro depende solo de t: se puede renderizar por trozos
             datos = pagina.evaluate(
                 "t => { __cuadro(t); return document.getElementById('stage').toDataURL('image/jpeg', 0.9); }", t)
             ffmpeg.stdin.write(base64.b64decode(datos.split(",", 1)[1]))
             if cuadro % (FPS * 10) == 0:
-                print(f"  cuadro {cuadro}/{total}")
+                print(f"  {etiqueta}cuadro {cuadro}/{total}", flush=True)
         navegador.close()
     ffmpeg.stdin.close()
     if ffmpeg.wait() != 0:
@@ -598,6 +599,54 @@ def efectos_de_sonido(sonidos: list, duracion: float, destino: Path, tasa: int =
         w.writeframes((pista * 32767).astype("<i2").tobytes())
 
 
+def mezclar(imagen: Path, audio: Path, sfx: Path, musica: Path | None, desde: float, hasta: float,
+            final: Path) -> None:
+    """Une la imagen con la voz, los efectos (y la música, si hay) en el MP4 final."""
+    cmd = ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(imagen),
+           "-ss", str(desde), "-t", str(hasta - desde), "-i", str(audio),
+           "-ss", str(desde), "-t", str(hasta - desde), "-i", str(sfx)]
+    mezcla = "[1:a]volume=1.0[v];[2:a]volume=0.4,lowpass=f=6500[s];"
+    if musica:
+        cmd += ["-stream_loop", "-1", "-ss", str(desde), "-t", str(hasta - desde), "-i", str(musica)]
+        # La música baja sola cuando hablas (sidechain).
+        mezcla += ("[3:a]volume=0.35[m0];[v]asplit[v1][vk];[m0][vk]sidechaincompress=threshold=0.03:"
+                   "ratio=8:attack=20:release=400[m];[v1][s][m]amix=inputs=3:normalize=0[a]")
+    else:
+        mezcla += "[v][s]amix=inputs=2:normalize=0[a]"
+    cmd += ["-filter_complex", mezcla, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)]
+    subprocess.run(cmd, check=True)
+
+
+def _trozo(args: tuple) -> None:
+    renderizar_imagen(*args)
+
+
+def renderizar_paralelo(html: Path, montaje: dict, desde: float, hasta: float, destino: Path,
+                        trozos: int = 0) -> None:
+    """Reparte los cuadros en varios navegadores a la vez (uno por núcleo) y une los
+    trozos sin recodificar. Cada cuadro depende solo de su tiempo, así que el
+    resultado es idéntico al de un solo navegador."""
+    import multiprocessing as mp
+    trozos = trozos or max(1, min(os.cpu_count() or 1, 4))
+    total = int(round((hasta - desde) * FPS))
+    if trozos == 1 or total < FPS * 20:
+        renderizar_imagen(html, montaje, desde, hasta, destino, total)
+        return
+    limites = [round(total * k / trozos) for k in range(trozos + 1)]
+    partes = [destino.with_name(f"{destino.stem}.{k}.mp4") for k in range(trozos)]
+    tareas = [(html, montaje, desde + limites[k] / FPS, desde + limites[k + 1] / FPS, partes[k],
+               limites[k + 1] - limites[k], f"[{k + 1}/{trozos}] ") for k in range(trozos)]
+    with mp.get_context("spawn").Pool(trozos) as pool:
+        pool.map(_trozo, tareas)
+    lista = destino.with_name(f"{destino.stem}.txt")
+    lista.write_text("".join(f"file '{p.name}'\n" for p in partes), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                    "-i", str(lista), "-c", "copy", str(destino)], check=True)
+    for p in partes + [lista]:
+        p.unlink()
+
+
 # ---------------------------------------------------------------- principal
 
 def main() -> None:
@@ -608,6 +657,7 @@ def main() -> None:
     parser.add_argument("--hasta", type=float)
     parser.add_argument("--forzar", action="store_true", help="renderizar aunque el validador encuentre errores")
     parser.add_argument("--palabras", type=Path, help="JSON con [{w, inicio, fin}] en vez de transcribir")
+    parser.add_argument("--trozos", type=int, default=0, help="navegadores en paralelo (0 = uno por núcleo, máx. 4)")
     args = parser.parse_args()
 
     meta, escenas = leer_guion(args.guion)
@@ -676,24 +726,11 @@ def main() -> None:
     trabajo = args.salida / f".{nombre}"
     trabajo.mkdir(exist_ok=True)
     imagen, sfx = trabajo / "imagen.mp4", trabajo / "efectos.wav"
-    renderizar_imagen(html, montaje, desde, hasta, imagen)
+    renderizar_paralelo(html, montaje, desde, hasta, imagen, args.trozos)
     efectos_de_sonido(montaje["sonidos"], duracion, sfx)
 
     final = args.salida / f"{nombre}.mp4"
-    cmd = ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(imagen),
-           "-ss", str(desde), "-t", str(hasta - desde), "-i", str(audio),
-           "-ss", str(desde), "-t", str(hasta - desde), "-i", str(sfx)]
-    mezcla = "[1:a]volume=1.0[v];[2:a]volume=0.4,lowpass=f=6500[s];"
-    if musica:
-        cmd += ["-stream_loop", "-1", "-ss", str(desde), "-t", str(hasta - desde), "-i", str(musica)]
-        # La música baja sola cuando hablas (sidechain).
-        mezcla += ("[3:a]volume=0.35[m0];[v]asplit[v1][vk];[m0][vk]sidechaincompress=threshold=0.03:"
-                   "ratio=8:attack=20:release=400[m];[v1][s][m]amix=inputs=3:normalize=0[a]")
-    else:
-        mezcla += "[v][s]amix=inputs=2:normalize=0[a]"
-    cmd += ["-filter_complex", mezcla, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)]
-    subprocess.run(cmd, check=True)
+    mezclar(imagen, audio, sfx, musica, desde, hasta, final)
     for f in trabajo.iterdir():
         f.unlink()
     trabajo.rmdir()

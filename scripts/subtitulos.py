@@ -55,6 +55,7 @@ class Palabra:
     oida: str | None = None  # lo que entendió la transcripción, si difiere
     cuadrada: bool = False   # tiempo sacado del audio (no interpolado)
     escena: int = 0
+    pausa: bool = False      # después de esta palabra hay un silencio real en el mp3
 
 
 @dataclass
@@ -97,7 +98,7 @@ def alinear(textos_escenas: list[str], voz: list[dict], duracion: float,
     for n, texto in enumerate(textos_escenas):
         for w in texto.split():
             palabras.append(Palabra(w, escena=n))
-            for t in tokens(w) or [""]:
+            for t in tokens(w):  # un signo suelto ("—") no se busca en el audio
                 tok_guion.append((t, len(palabras) - 1))
 
     tok_voz: list[tuple[str, float, float, str]] = []
@@ -131,6 +132,11 @@ def alinear(textos_escenas: list[str], voz: list[dict], duracion: float,
     for i, ts in tiempos.items():
         palabras[i].inicio, palabras[i].fin = min(a for a, _ in ts), max(b for _, b in ts)
         palabras[i].cuadrada = True
+    # Signos sueltos: el tiempo de la palabra anterior, sin contar como fallo.
+    for i, p in enumerate(palabras):
+        if not tokens(p.texto) and i > 0 and palabras[i - 1].cuadrada:
+            p.inicio = p.fin = palabras[i - 1].fin
+            p.cuadrada = True
 
     # Las que no se encontraron en el audio: entre sus vecinas, según su longitud.
     i = 0
@@ -173,7 +179,7 @@ def _pausa_natural(p: Palabra, sig: Palabra | None) -> bool:
     if sig is None or sig.escena != p.escena:
         return True
     return bool(re.search(r"[,;:.!?…—–-]['\")]?$", p.texto)) or sig.inicio - p.fin >= PAUSA \
-        or sig.texto.startswith(("—", "–"))
+        or p.pausa or sig.texto.startswith(("—", "–"))
 
 
 def _colgante(p: Palabra, idioma: str) -> bool:
@@ -258,6 +264,38 @@ def agrupar(palabras: list[Palabra], idioma: str) -> list[Bloque]:
             b.fin = sig.palabras[0].inicio - .02
         b.fin = max(b.fin, b.inicio + MIN_DURACION)
     return bloques
+
+
+def marcar_pausas(palabras: list[Palabra], silencios: list[tuple[float, float]],
+                  minimo: float = PAUSA) -> int:
+    """Marca las palabras tras las que el mp3 tiene un silencio real de >= 0.25 s."""
+    n = 0
+    for p, sig in zip(palabras, palabras[1:]):
+        for a, b in silencios:
+            hueco = min(b, sig.inicio + .05) - max(a, p.fin - .05)
+            if b - a >= minimo and hueco >= minimo * .8:
+                p.pausa = True
+                n += 1
+                break
+    return n
+
+
+def ajustar_a_cuadros(bloques: list[Bloque], duracion: float, fps: int = 30) -> None:
+    """Redondea cada bloque a la rejilla de cuadros del video y lo encaja dentro de la
+    duración real del mp3. Los tiempos son absolutos (medidos en el audio), así que
+    redondear no acumula desfase."""
+    ultimo = int(duracion * fps) / fps
+    previo = 0.0
+    for b in bloques:
+        b.inicio = max(round(b.inicio * fps) / fps, previo)
+        b.fin = min(round(b.fin * fps) / fps, ultimo)
+        if b.fin - b.inicio < MIN_DURACION and b is not bloques[-1]:
+            b.fin = b.inicio + MIN_DURACION
+        previo = b.fin + 1 / fps
+    # El último no puede pasarse del audio: si queda corto, empieza un poco antes.
+    if bloques and bloques[-1].fin - bloques[-1].inicio < MIN_DURACION:
+        b = bloques[-1]
+        b.inicio = max(b.fin - MIN_DURACION, bloques[-2].fin + 1 / fps if len(bloques) > 1 else 0.0)
 
 
 # ---------------------------------------------------------------- validar

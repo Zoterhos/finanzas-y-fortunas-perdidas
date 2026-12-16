@@ -1,0 +1,144 @@
+name: Pipeline de video
+
+# Sube a entrada/ el audio (video-05.mp3) y el guion (video-05.txt) y esta Action
+# deja en salida/video-05/ el SRT, las miniaturas, títulos, descripción e informe,
+# y publica una Release "video-05" con el MP4 y todo lo demás para descargar.
+# Si editas salida/video-05/escenas.md, el video se vuelve a renderizar con tus cambios.
+on:
+  push:
+    paths:
+      - "entrada/**"
+      - "salida/*/escenas.md"
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video a renderizar (por ejemplo video-05)"
+        required: true
+      regenerar:
+        description: "Volver a crear las escenas desde el .txt"
+        type: boolean
+        default: false
+      forzar:
+        description: "Renderizar aunque el validador de subtítulos encuentre errores"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-video-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Qué videos hay que generar
+        id: lista
+        env:
+          ANTES: ${{ github.event.before }}
+          VIDEO: ${{ github.event.inputs.video }}
+          REGENERAR: ${{ github.event.inputs.regenerar }}
+        run: |
+          : > lista.txt
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "$VIDEO $([ "$REGENERAR" = "true" ] && echo regenerar)" >> lista.txt
+          else
+            if [ -z "$ANTES" ] || [ "$ANTES" = "0000000000000000000000000000000000000000" ]; then ANTES="HEAD~1"; fi
+            cambios=$(git diff --name-only "$ANTES" HEAD)
+            echo "$cambios"
+            nombres=$(echo "$cambios" | sed -nE 's#^entrada/([^/]+)\.(mp3|wav|m4a|txt|md)$#\1#p; s#^salida/([^/]+)/escenas\.md$#\1#p' | sort -u)
+            for n in $nombres; do
+              if [ ! -f "entrada/$n.txt" ] || ! ls entrada/"$n".mp3 entrada/"$n".wav entrada/"$n".m4a >/dev/null 2>&1; then
+                echo "::notice::$n: falta el audio o el guion en entrada/, lo genero cuando estén los dos."
+                continue
+              fi
+              if echo "$cambios" | grep -qxE "entrada/$n\.(txt|md)"; then echo "$n regenerar" >> lista.txt; else echo "$n" >> lista.txt; fi
+            done
+          fi
+          cat lista.txt
+          echo "hay=$([ -s lista.txt ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.lista.outputs.hay == 'si'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Modelos de alineación (MMS) y de Whisper: se descargan una vez y quedan en caché.
+      - uses: actions/cache@v4
+        if: steps.lista.outputs.hay == 'si'
+        with:
+          path: |
+            ~/.cache/torch/hub
+            ~/.cache/huggingface
+          key: modelos-mms-whisper-base-v1
+
+      - name: Instalar dependencias
+        if: steps.lista.outputs.hay == 'si'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          # Usamos el Chrome que ya trae el runner: no hace falta descargar Chromium.
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+
+      - name: Generar
+        if: steps.lista.outputs.hay == 'si'
+        env:
+          FORZAR: ${{ github.event.inputs.forzar }}
+        run: |
+          : > ok.txt; fallos=0
+          while read -r nombre opcion; do
+            [ -z "$nombre" ] && continue
+            echo "::group::$nombre"
+            extra=""
+            [ "$opcion" = "regenerar" ] && extra="--regenerar"
+            [ "$FORZAR" = "true" ] && extra="$extra --forzar"
+            if python scripts/pipeline.py "$nombre" $extra < /dev/null; then echo "$nombre" >> ok.txt; else fallos=1; echo "::error::$nombre no pasó: mira salida/$nombre/informe.md"; fi
+            echo "::endgroup::"
+          done < lista.txt
+          exit $fallos
+
+      - name: Guardar salida en el repo
+        if: always() && steps.lista.outputs.hay == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add salida
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Salida del pipeline: $(cut -d' ' -f1 lista.txt | tr '\n' ' ')"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+
+      - name: Publicar Release con el MP4
+        if: always() && steps.lista.outputs.hay == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f ok.txt ] || exit 0
+          while read -r nombre; do
+            d="salida/$nombre"
+            [ -f "$d/$nombre.mp4" ] || continue
+            if [ "$GITHUB_REF_NAME" = "${{ github.event.repository.default_branch }}" ]; then tag="$nombre"; pre=""; else tag="$nombre-prueba"; pre="--prerelease"; fi
+            titulo=$(sed -n '3s/^1\. //p' "$d/titulos.md")
+            archivos="$d/$nombre.mp4 $d/$nombre.srt $d/thumbnail-16x9.png $d/thumbnail-9x16.png $d/titulos.md $d/descripcion.md $d/informe.md"
+            gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$tag" $archivos $pre --target "$(git rev-parse HEAD)" \
+              --title "$nombre · $titulo" --notes-file "$d/descripcion.md"
+            url=$(gh release view "$tag" --json url -q .url)
+            {
+              echo "## $nombre"
+              echo "Descarga: $url"
+              echo
+              cat "$d/titulos.md"
+              echo
+              grep -E "^- (Tiempos por paso|Bloques|Duración del audio|Transiciones usadas|Tramos quietos)" "$d/informe.md" || true
+            } >> "$GITHUB_STEP_SUMMARY"
+          done < ok.txt

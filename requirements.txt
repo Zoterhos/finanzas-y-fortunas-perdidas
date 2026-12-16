@@ -4,3 +4,8 @@ faster-whisper==1.*
 av<19
 PyYAML==6.*
 numpy
+num2words==0.5.*
+pillow
+# La alineación forzada usa torch + torchaudio (CPU). En GitHub Actions se instalan
+# aparte desde el índice CPU de PyTorch, que pesa mucho menos que el de CUDA:
+#   pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
