@@ -55,7 +55,9 @@ jobs:
             echo "$cambios"
             nombres=$(echo "$cambios" | sed -nE 's#^entrada/([^/]+)\.(mp3|wav|m4a|txt|md)$#\1#p; s#^salida/([^/]+)/escenas\.md$#\1#p' | sort -u)
             for n in $nombres; do
-              if [ ! -f "entrada/$n.txt" ] || ! ls entrada/"$n".mp3 entrada/"$n".wav entrada/"$n".m4a >/dev/null 2>&1; then
+              [ "$n" = "README" ] && continue
+              audio=""; for ext in mp3 wav m4a; do [ -f "entrada/$n.$ext" ] && audio=si; done
+              if [ ! -f "entrada/$n.txt" ] || [ -z "$audio" ]; then
                 echo "::notice::$n: falta el audio o el guion en entrada/, lo genero cuando estén los dos."
                 continue
               fi
