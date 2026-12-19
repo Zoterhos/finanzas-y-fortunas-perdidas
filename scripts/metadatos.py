@@ -105,8 +105,14 @@ def titulos(g: d.Guion, res: dict) -> list[str]:
 
 def palabras_miniatura(g: d.Guion, res: dict) -> list[str]:
     """2 o 3 palabras como máximo, partidas en dos líneas (la segunda va en dorado)."""
+    titulo = g.cabecera.get("titulo", "")
     if g.cabecera.get("miniatura"):
         ws = g.cabecera["miniatura"].upper().split()[:3]
+    elif titulo and len(titulo.split()) <= 3:
+        # Un título corto ya es el mejor gancho: "The Leverage Trap" -> THE LEVERAGE / TRAP
+        ws = titulo.upper().split()
+        if len(ws) == 3 and ws[0] in ("THE", "A", "EL", "LA", "LOS", "LAS"):
+            ws = ws[1:]  # "THE LEVERAGE TRAP" -> LEVERAGE / TRAP: el artículo resta tamaño
     else:
         cifra = max(res["cifras"], key=abs, default=None)
         if cifra and res["mood"] == "panico":

@@ -11,7 +11,7 @@
 - Duración del audio: 51.07 s
 - Fin del último bloque: 51.07 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
-- Miniatura: QUIET / WEALTH
+- Miniatura: WRONG / PARTNER
 - Planos: 19
 - Transiciones usadas: flash ×1, iris ×1, parallax ×6, persiana ×2, sombra ×4, whip ×4
 - Tramos quietos > 1.5 s: 0

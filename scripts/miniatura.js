@@ -49,6 +49,14 @@
     ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
+  // Tamaño común para las dos líneas: el de la que menos cabe. Así no se pisan.
+  function ajustar(lineas, tam, max) {
+    let t = tam;
+    const cabe = () => lineas.every((l) => { ctx.font = `900 ${t}px "BTD Serif"`; return ctx.measureText(l).width <= max; });
+    while (!cabe() && t > 20) t -= 4;
+    return t;
+  }
+
   function texto(str, x, y, opts) {
     const { tam, color, max, align = 'center' } = opts;
     let t = tam;
@@ -98,8 +106,9 @@
       const x = W * .06, max = W * .5;
       if (lineas.length === 1) texto(lineas[0], x, H * .6, { tam: 190, color: C.oro, max, align: 'left' });
       else {
-        const a = texto(lineas[0], x, H * .47, { tam: 170, color: C.marfil, max, align: 'left' });
-        texto(lineas[1], x, H * .47 + a.tam * .95, { tam: 170, color: C.oro, max, align: 'left' });
+        const t = ajustar(lineas, 170, max), y0 = H * .5 - t * .1;
+        texto(lineas[0], x, y0, { tam: t, color: C.marfil, max, align: 'left' });
+        texto(lineas[1], x, y0 + t * .92, { tam: t, color: C.oro, max, align: 'left' });
       }
     } else {
       // 9:16 — texto arriba, personajes abajo.
@@ -114,8 +123,9 @@
       const max = W * .88;
       if (lineas.length === 1) texto(lineas[0], W / 2, H * .3, { tam: 250, color: C.oro, max });
       else {
-        const a = texto(lineas[0], W / 2, H * .24, { tam: 210, color: C.marfil, max });
-        texto(lineas[1], W / 2, H * .24 + a.tam * 1.0, { tam: 210, color: C.oro, max });
+        const t = ajustar(lineas, 210, max);
+        texto(lineas[0], W / 2, H * .24, { tam: t, color: C.marfil, max });
+        texto(lineas[1], W / 2, H * .24 + t * .95, { tam: t, color: C.oro, max });
       }
     }
     grano(W, H);

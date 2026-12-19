@@ -11,7 +11,7 @@
 - Duración del audio: 51.33 s
 - Fin del último bloque: 51.30 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
-- Miniatura: QUIET / WEALTH
+- Miniatura: LIFESTYLE / CREEP
 - Planos: 19
 - Transiciones usadas: iris ×1, parallax ×3, persiana ×4, sombra ×5, whip ×5
 - Tramos quietos > 1.5 s: 0

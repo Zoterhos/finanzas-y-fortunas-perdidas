@@ -11,7 +11,7 @@
 - Duración del audio: 54.60 s
 - Fin del último bloque: 54.57 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
-- Miniatura: FAKE / RICH
+- Miniatura: ILLIQUID / RICH
 - Planos: 19
 - Transiciones usadas: flash ×2, iris ×1, parallax ×6, persiana ×1, sombra ×3, whip ×5
 - Tramos quietos > 1.5 s: 0

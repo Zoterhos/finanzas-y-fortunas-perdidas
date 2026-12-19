@@ -11,7 +11,7 @@
 - Duración del audio: 51.33 s
 - Fin del último bloque: 51.30 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
-- Miniatura: BANK / TRAP
+- Miniatura: TAX / BLINDSPOT
 - Planos: 19
 - Transiciones usadas: flash ×1, iris ×1, parallax ×4, persiana ×5, sombra ×2, whip ×5
 - Tramos quietos > 1.5 s: 0
