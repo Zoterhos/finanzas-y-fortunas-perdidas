@@ -111,6 +111,31 @@ def planos_quietos(video: Path) -> list[str]:
     return [f"Imagen quieta desde {float(t):.1f} s" for t in re.findall(r"freeze_start: ([\d.]+)", log)]
 
 
+def trayectoria_saldos(escenas) -> str:
+    """Cómo cambia la cifra de cada personaje a lo largo del video, para revisarla de un vistazo.
+    Los motivos de cada cambio están como comentario en escenas.md."""
+    nombres = {v: k for k, v in reversed(list(gv.PERSONAJES.items()))}
+    vistos: dict[str, list[str]] = {}
+    ultimo: dict[str, float] = {}
+    for n, e in enumerate(escenas, 1):
+        for pid, _, saldo, _ in e.personajes:
+            if saldo is None:
+                continue
+            desde, hasta = saldo
+            previo = ultimo.get(pid)
+            if previo is None and desde is not None and desde != hasta:
+                vistos.setdefault(pid, []).append(f"${desde:,.0f}".replace("$-", "-$") + " (inicio)")
+                previo = desde
+            if previo is None or hasta != previo:
+                txt = f"${hasta:,.0f}".replace("$-", "-$")
+                vistos.setdefault(pid, []).append(f"{txt} (escena {n})")
+            ultimo[pid] = hasta
+    if not vistos:
+        return ""
+    lineas = [f"- {nombres.get(pid, pid)}: " + " → ".join(v) for pid, v in vistos.items()]
+    return "\n## Saldos por personaje\n\n" + "\n".join(lineas) + "\n"
+
+
 # ---------------------------------------------------------------- miniaturas
 
 def miniaturas(html: Path, cfg: dict, carpeta: Path) -> list[str]:
@@ -237,7 +262,7 @@ def main() -> None:
 
     def guardar_informe():
         informe.datos["Tiempos por paso"] = ", ".join(f"{n} {s:.0f} s" for n, s in crono.tramos)
-        (carpeta / "informe.md").write_text(informe.markdown(), encoding="utf-8")
+        (carpeta / "informe.md").write_text(informe.markdown() + trayectoria_saldos(escenas), encoding="utf-8")
 
     print(f"Subtítulos: {len(bloques)} bloques, {len(informe.errores)} errores, {len(informe.avisos)} avisos")
     for err in informe.errores:

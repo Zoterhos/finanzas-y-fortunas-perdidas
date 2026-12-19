@@ -42,3 +42,21 @@ hashtags: #Ponzi #Madoff
 - **Si el validador para el video** (por ejemplo, la voz se saltó una frase), el motivo
   está en `salida/video-05/informe.md`. Corrige el audio o el guion, o lanza la Action a
   mano desde la pestaña *Actions* con la casilla *forzar*.
+
+## Cifras sobre la cabeza de los personajes
+
+Las pone `scripts/saldos.py` y solo cambian cuando el guion cuenta algo con dinero:
+
+- **Escala:** si el guion trae una cifra (`$5,000,000`), esa es la de partida. Si no, se
+  deduce del tema: un sueldo (~$85,000), trading (~$400,000), un negocio (~$2M), una
+  cartera de inmuebles (~$3.2M), una herencia (~$5M). El banquero siempre está muy por encima.
+- **Cambios:** cifras del guion, porcentajes ("a ten-percent drop"; con apalancamiento pesa
+  el triple), "doble" o "mitad", "lo perdió todo" (con deuda queda en negativo), o una
+  subida o bajada que la escena cuenta. Las frases negadas ("do not collapse") no cuentan,
+  y las de reflexión o la despedida no tocan nada.
+- Lo que pierde la víctima de un estafador en la misma escena lo gana él.
+- La cara acompaña al número: baja → pánico, sube → euforia.
+
+Cada cambio deja su motivo como comentario en `escenas.md`, y el `informe.md` resume la
+evolución de cada personaje. Para fijar una cifra a mano, edita la cabecera de la escena
+en `escenas.md` (`heredero: panico $5,000,000 > $1,200,000`) y súbelo.

@@ -22,6 +22,8 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+import saldos
+
 CLAVES_CABECERA = {"titulo": "titulo", "título": "titulo", "title": "titulo",
                    "miniatura": "miniatura", "thumbnail": "miniatura",
                    "idioma": "idioma", "language": "idioma", "hashtags": "hashtags"}
@@ -196,6 +198,7 @@ class EscenaPlan:
     sello: str | None = None
     objeto: tuple | None = None  # (índice de frase tras la que aparece, línea "> ...")
     editoriales: dict = field(default_factory=dict)  # índice de frase -> "* TEXTO"
+    motivos: list = field(default_factory=list)  # por qué cambia cada saldo
 
     @property
     def texto(self) -> str:
@@ -277,7 +280,7 @@ def dirigir(g: Guion) -> list[EscenaPlan]:
     secundario = sorted((k for k in total if k != protagonista), key=lambda k: -total[k])[0] \
         if sorted(total.values())[-2] > 0 else ("estafador" if protagonista != "estafador" else "nuevo rico")
 
-    saldo = dict(SALDO_INICIAL)
+    libro = saldos.Libro(" ".join(g.frases), cifras(" ".join(g.frases)), protagonista)
     lugares_previos: list[str] = []
     sellos_usados, ultimo_sello, ultimo_objeto = 0, -9, -9
     for n, e in enumerate(planes):
@@ -300,8 +303,10 @@ def dirigir(g: Guion) -> list[EscenaPlan]:
             e.personajes = [protagonista] + e.personajes[:1]
         # Si la escena va de caída y solo están los que nunca pierden (banquero, estafador),
         # entra quien paga las consecuencias.
-        if e.mood == "panico" and set(e.personajes) <= {"banquero", "estafador"}:
-            candidatas = (["falso rico"] if total["falso rico"] else []) + [secundario, "nuevo rico"]
+        if set(e.personajes) <= {"banquero", "estafador"} and \
+                (e.mood == "panico" or saldos._hay(saldos.BAJA, saldos.plano(texto))):
+            candidatas = (["falso rico"] if total["falso rico"] else []) + \
+                         (["nuevo rico"] if total["nuevo rico"] else []) + [secundario, "estratega"]
             victima = next(k for k in candidatas if k not in ("banquero", "estafador"))
             e.personajes = e.personajes[:1] + [victima]
 
@@ -316,22 +321,20 @@ def dirigir(g: Guion) -> list[EscenaPlan]:
                 estado = "normal"
             e.estados[p] = estado
 
-        # Saldos: toda figura en pantalla lleva cifra explícita y coherente con la historia.
-        cs = cifras(texto)
-        for k, p in enumerate(e.personajes):
-            antes = saldo[p]
-            if cs and k == 0:
-                nuevo = cs[-1] if e.estados[p] == "panico" and len(cs) > 1 and cs[-1] < cs[0] else cs[0]
-                if e.estados[p] == "panico" and nuevo > antes:
-                    antes, nuevo = nuevo, nuevo * .1
-            elif e.estados[p] == "panico":
-                nuevo = antes * .35 if antes > 50_000 else -abs(antes) * .5 - 25_000
-            elif e.estados[p] == "euforia":
-                nuevo = antes * 1.4 if antes > 0 else 250_000
-            else:
-                nuevo = antes
-            saldo[p] = round(nuevo, -3) if abs(nuevo) >= 10_000 else round(nuevo)
-            e.saldos[p] = (antes, saldo[p])
+        # Saldos: toda figura lleva cifra explícita, y solo cambia por un hecho del guion
+        # (ver saldos.py). La cara acompaña al número.
+        e.saldos, e.motivos = libro.escena(texto, e.personajes, e.mood, cifras(texto))
+        for p, (antes, despues) in e.saldos.items():
+            if despues < antes and p != "estafador":
+                e.estados[p] = "panico"
+            elif despues > antes:
+                e.estados[p] = "euforia"
+            elif p not in ("estafador", "banquero"):
+                # Sin cambio en esta escena, la cara no puede contradecir al número:
+                # pánico solo si ya perdió algo, euforia solo si no está por debajo de su máximo.
+                abajo = despues < libro.pico[p]
+                if (e.estados[p] == "panico" and not abajo) or (e.estados[p] == "euforia" and abajo):
+                    e.estados[p] = "normal"
 
         # Escenario: el que pide el texto; si no, la casa del personaje sin repetir tres veces.
         lp = {k: puntuar(texto, lex) for k, lex in _LUG.items()}
@@ -408,6 +411,8 @@ def escribir_md(g: Guion, planes: list[EscenaPlan], audio: str) -> str:
         if e.sello:
             cab += f" ! {e.sello}"
         out.append(cab)
+        if e.motivos:
+            out.append("<!-- saldo: " + "; ".join(e.motivos) + " -->")
         for i, f in enumerate(e.frases):
             if i in e.editoriales:
                 out.append(e.editoriales[i])
