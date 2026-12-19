@@ -13,9 +13,9 @@
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: JACKPOT / TO ZERO
 - Planos: 24
-- Transiciones usadas: flash ×2, iris ×2, parallax ×5, persiana ×6, sombra ×2, whip ×6
+- Transiciones usadas: flash ×4, iris ×1, parallax ×5, persiana ×6, sombra ×2, whip ×5
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 19 s, metadatos y miniaturas 2 s, render 82 s, mezcla y comprobaciones 6 s
+- Tiempos por paso: escenas 0 s, subtítulos 20 s, metadatos y miniaturas 2 s, render 59 s, mezcla y comprobaciones 5 s
 
 ## Errores (0)
 
@@ -26,5 +26,5 @@
 
 ## Saldos por personaje
 
-- nuevo rico: $1,000,000 (inicio) → $1,250,000 (escena 1) → $1,000,000 (escena 4) → $800,000 (escena 5)
-- banquero: $20,000,000 (escena 4)
+- nuevo rico: $40,000 (inicio) → $10,000,000 (escena 1) → $8,500,000 (escena 3) → $3,000,000 (escena 4) → $400,000 (escena 5) → -$150,000 (escena 6)
+- banquero: $50,000,000 (escena 4)
