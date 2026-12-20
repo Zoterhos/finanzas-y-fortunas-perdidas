@@ -13,9 +13,9 @@
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: FAMILY / LOAN
 - Planos: 21
-- Transiciones usadas: iris ×1, parallax ×8, persiana ×2, sombra ×4, whip ×5
+- Transiciones usadas: flash ×1, parallax ×6, persiana ×3, sombra ×4, whip ×6
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 23 s, metadatos y miniaturas 13 s, render 73 s, mezcla y comprobaciones 6 s
+- Tiempos por paso: escenas 0 s, subtítulos 15 s, metadatos y miniaturas 4 s, render 64 s, mezcla y comprobaciones 6 s
 
 ## Errores (0)
 
@@ -28,5 +28,6 @@
 
 ## Saldos por personaje
 
-- banquero: $10,000,000 (escena 1)
-- estafador: $120,000 (escena 4)
+- estratega: $90,000 (escena 1) → $50,000 (escena 2)
+- nuevo rico: $0 (inicio) → $40,000 (escena 2) → $15,000 (escena 3) → $0 (escena 4)
+- banquero: $10,000,000 (escena 5)
