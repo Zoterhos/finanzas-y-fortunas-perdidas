@@ -13,9 +13,9 @@
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: GENIUS GOT / BURNED
 - Planos: 22
-- Transiciones usadas: flash ×1, parallax ×7, persiana ×3, sombra ×4, whip ×6
+- Transiciones usadas: flash ×1, iris ×1, parallax ×5, persiana ×5, sombra ×3, whip ×6
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 25 s, metadatos y miniaturas 12 s, render 83 s, mezcla y comprobaciones 6 s
+- Tiempos por paso: escenas 0 s, subtítulos 16 s, metadatos y miniaturas 19 s, render 71 s, mezcla y comprobaciones 6 s
 
 ## Errores (0)
 
@@ -26,5 +26,5 @@
 
 ## Saldos por personaje
 
-- estratega: $2,000,000 (escena 1) → $2,500,000 (escena 3) → $2,000,000 (escena 4)
-- estafador: $6,000,000 (inicio) → $6,500,000 (escena 4)
+- estratega: $2,000,000 (escena 1) → $2,500,000 (escena 3) → $500,000 (escena 5)
+- nuevo rico: $1,000,000 (inicio) → $1,500,000 (escena 2) → $3,000,000 (escena 3) → $4,000,000 (escena 4) → $800,000 (escena 5)
