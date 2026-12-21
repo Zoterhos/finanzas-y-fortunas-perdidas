@@ -13,9 +13,9 @@
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: THE / NEIGHBOR TAX
 - Planos: 27
-- Transiciones usadas: flash ×1, iris ×1, parallax ×7, persiana ×6, sombra ×2, whip ×9
+- Transiciones usadas: flash ×2, iris ×2, parallax ×6, persiana ×6, sombra ×2, whip ×8
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 20 s, metadatos y miniaturas 8 s, render 93 s, mezcla y comprobaciones 7 s
+- Tiempos por paso: escenas 0 s, subtítulos 24 s, metadatos y miniaturas 2 s, render 81 s, mezcla y comprobaciones 7 s
 
 ## Errores (0)
 
@@ -34,5 +34,6 @@
 
 ## Saldos por personaje
 
-- estratega: $95,000 (escena 1) → $120,000 (escena 5)
-- nuevo rico: $95,000 (inicio) → $15,000 (escena 4)
+- nuevo rico: $60,000 (escena 1) → -$35,000 (escena 4)
+- falso: $250,000 (escena 1) → -$120,000 (escena 5)
+- estratega: $300,000 (escena 6) → $450,000 (escena 7)
