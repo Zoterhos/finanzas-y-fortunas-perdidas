@@ -81,7 +81,7 @@
 
 <div class="hud">
   <h2 id="infoTitle">Elenco oficial — 7 rostros de la ciencia</h2>
-  <p id="infoDesc">Glamour sci-fi: figuras adultas estilizadas, vestuario entallado, luz de borde del color de cada personaje y movimiento constante. Atractivo sin desnudos, apto para monetizar.</p>
+  <p id="infoDesc">Caricatura sci-fi de los 2000: contorno negro, siluetas reloj de arena, ojos grandes, vestuario entallado, luz de borde del color de cada personaje y movimiento constante. Atractivo sin desnudos, apto para monetizar.</p>
 </div>
 
 <script>
@@ -115,13 +115,13 @@ const CAST = [
     desc:"Pelo peinado hacia atrás, mirada intensa, cuello alto negro y blazer carbón a medida. Hace girar un átomo de luz sobre la palma.",
     accent:"#ffd23f", secondary:"#1f2229", skin:"#d9a27a", hair:"#121212", hair2:"#2c2c2c", lips:"#8a4b3a", iris:"#2a1a10", ticker:"E = MC²" },
   { id:4, kind:'alien', sex:'f', name:"Zara", role:"La visitante · La humanidad vista desde fuera",
-    cuerpo:{ wa:14, hi:35, sw:31 }, desc:"Alienígena de piel lavanda con cresta luminosa, ojos grandes brillantes y marcas de luz en las mejillas. Vestido plateado de noche con escote en V y curvas marcadas.",
+    cuerpo:{ wa:10, hi:44, sw:30 }, desc:"Alienígena de piel lavanda con cresta luminosa, ojos grandes brillantes y marcas de luz en las mejillas. Vestido plateado de noche con escote en V y curvas marcadas.",
     accent:"#2de1c2", secondary:"#c9d2e8", skin:"#9aa6ff", hair:"#2de1c2", hair2:"#7a5cff", lips:"#5b2bb5", iris:"#2de1c2", ticker:"1,400 LY AWAY" },
   { id:5, kind:'diver', sex:'f', name:"Marina", role:"Exploradora abisal · El océano profundo",
     desc:"Coleta alta, piel bronceada y traje de neopreno ajustado con paneles turquesa. Gafas de buceo en la cabeza y linterna en la mano.",
     accent:"#14d1b4", secondary:"#0d1b20", skin:"#a86b45", hair:"#1a0f0a", hair2:"#4a2a18", lips:"#9c3b3b", iris:"#3a2010", ticker:"DEPTH 10,935 M" },
   { id:6, kind:'holo', sex:'f', name:"LUMEN", role:"La IA · Futuro y tecnología",
-    cuerpo:{ wa:13, hi:35 }, reposo:['hip','nuca'], desc:"Silueta femenina de curvas marcadas hecha de luz rosa, con melena larga que se deshace en partículas y una mano en la nuca. Parpadea y falla como señal, proyectada desde un disco.",
+    cuerpo:{ wa:10, hi:43 }, reposo:['hip','nuca'], desc:"Silueta femenina de curvas marcadas hecha de luz rosa, con melena larga que se deshace en partículas y una mano en la nuca. Parpadea y falla como señal, proyectada desde un disco.",
     accent:"#ff5fb8", secondary:"#3a0a2a", skin:"#ff5fb8", hair:"#ff5fb8", hair2:"#ffd1ea", lips:"#ffffff", iris:"#ffffff", ticker:"PROCESSING" }
 ];
 
@@ -149,8 +149,9 @@ function glow(x, y, r, color, a) { const g = ctx.createRadialGradient(x, y, 0, x
 let HOLO = false; // modo holograma: todo se dibuja como luz
 function pintar(fill) {
   if (HOLO) { ctx.fillStyle = 'rgba(255,95,184,.10)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,140,205,.95)'; ctx.lineWidth = 1.6; ctx.stroke(); }
-  else { ctx.fillStyle = fill; ctx.fill(); }
+  else { ctx.fillStyle = fill; ctx.fill(); if (CONTORNO) { const sc = ctx.shadowColor; ctx.shadowColor = 'transparent'; ctx.strokeStyle = '#0a0712'; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.stroke(); ctx.shadowColor = sc; } }
 }
+let CONTORNO = true;
 function limb(x1, y1, x2, y2, w1, w2, fill) {
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, a = Math.atan2(ny, nx);
   ctx.beginPath();
@@ -163,7 +164,7 @@ function limb(x1, y1, x2, y2, w1, w2, fill) {
 function sombraLado(x1, y1, x2, y2, w) { if (HOLO) return; ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = .18; limb(x1 + w * .22, y1, x2 + w * .18, y2, w * .45, w * .35, '#000'); ctx.restore(); }
 
 const CUERPO = {
-  f: { sw: 31, wa: 15, hi: 33, cuello: 7, cabeza: 19 },
+  f: { sw: 30, wa: 11, hi: 41, cuello: 6.5, cabeza: 21 },
   m: { sw: 42, wa: 29, hi: 28, cuello: 10, cabeza: 21 },
 };
 
@@ -212,11 +213,12 @@ function dibujarBrazo(char, p, lado, manga, mano, ancho, prop, cfg) {
 // Piernas: contrapposto (una recta, la otra cruzando un poco).
 function dibujarPiernas(char, p, pierna, bota, alturaBota, tacon) {
   const B = CUERPO[char.sex], c = p.cadera, f = char.sex === 'f';
-  const L = { hip: [c - 13, -222], knee: [f ? -6 : -16, -114], ank: [f ? -4 : -20, -14] };
-  const R = { hip: [c + 13, -222], knee: [f ? 12 : 16, -112], ank: [f ? 6 : 20, -14] };
+  const L = { hip: [c - (f ? 19 : 13), -222], knee: [f ? -8 : -16, -114], ank: [f ? -5 : -20, -14] };
+  const R = { hip: [c + (f ? 19 : 13), -222], knee: [f ? 11 : 16, -112], ank: [f ? 6 : 20, -14] };
   for (const P of [R, L]) {
-    limb(P.hip[0], P.hip[1], P.knee[0], P.knee[1], f ? 30 : 30, f ? 16 : 20, pierna);
-    limb(P.knee[0], P.knee[1], P.ank[0], P.ank[1], f ? 16 : 20, f ? 9 : 14, pierna);
+    limb(P.hip[0], P.hip[1], P.knee[0], P.knee[1], f ? 38 : 30, f ? 15 : 20, pierna);
+    if (f) { const mx = P.knee[0] + (P.ank[0] - P.knee[0]) * .32, my = P.knee[1] + (P.ank[1] - P.knee[1]) * .32; limb(P.knee[0], P.knee[1], mx, my, 15, 17, pierna); limb(mx, my, P.ank[0], P.ank[1], 17, 8, pierna); }
+    else limb(P.knee[0], P.knee[1], P.ank[0], P.ank[1], 20, 14, pierna);
     sombraLado(P.hip[0], P.hip[1], P.ank[0], P.ank[1], 24);
     // bota
     const k = alturaBota || 30;
@@ -241,7 +243,7 @@ function torsoPath(char, p, abajo, extraHi) {
     ctx.bezierCurveTo(-B.sw, -320, -B.wa - 6, -300, -B.wa, -276);
     ctx.lineTo(-hi + c, -236);
   }
-  ctx.lineTo(-hi + c + 2, abajo); ctx.lineTo(hi + c - 2, abajo); ctx.lineTo(hi + c, -236);
+  ctx.quadraticCurveTo(-hi + c, abajo + 2, -hi * .5 + c, abajo); ctx.lineTo(hi * .5 + c, abajo); ctx.quadraticCurveTo(hi + c, abajo + 2, hi + c, -236);
   if (f) {
     ctx.bezierCurveTo(hi + c, -262, B.wa + 1 + c * .5, -276, B.wa + 3 + c * .3, -290);
     ctx.bezierCurveTo(B.sw - 1, -312, B.sw + 4, -332, B.sw + 2, -350);
@@ -260,10 +262,10 @@ function aclarar(hex) { const n = parseInt(hex.slice(1), 16), f = (v) => Math.mi
 // Busto femenino con volumen (siempre bajo ropa).
 function busto(char, color, o = {}) {
   if (char.sex !== 'f') return;
-  const y = -327 + (o.dy || 0), rx = o.rx || 13.5, ry = o.ry || 12;
+  const y = -326 + (o.dy || 0), rx = o.rx || 15.5, ry = o.ry || 14;
   ctx.save(); ctx.shadowColor = 'transparent';
   for (const s of [-1, 1]) {
-    ctx.beginPath(); ctx.ellipse(s * 11, y, rx, ry, s * .18, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(s * 12, y, rx, ry, s * .2, 0, Math.PI * 2);
     if (HOLO) pintar(); else { const g = ctx.createRadialGradient(s * 7, y - 6, 1, s * 11, y + 1, rx * 1.15); g.addColorStop(0, aclarar(color)); g.addColorStop(.55, color); g.addColorStop(1, sombra(color)); pintar(g); }
   }
   if (!HOLO) {
@@ -294,8 +296,8 @@ function cabeza(char, p, o = {}) {
 }
 
 function rasgos(char, p, o = {}) {
-  const f = char.sex === 'f', ey = -404, sep = 8.5, tinta = HOLO ? '#fff' : '#120a08';
-  const er = o.ojoGrande ? 1.35 : 1;
+  const f = char.sex === 'f', ey = -405, sep = f ? 9.5 : 8.5, tinta = HOLO ? '#fff' : '#120a08';
+  const er = o.ojoGrande ? 1.5 : (f ? 1.3 : 1.05);
   // cejas
   ctx.strokeStyle = HOLO ? '#fff' : sombra(char.hair === '#e9e4f2' ? '#8a8095' : char.hair); ctx.lineWidth = f ? 1.6 : 2.6; ctx.lineCap = 'round';
   const cy = currentMood === 'crash' ? -2 : currentMood === 'win' ? -3 : 0;
@@ -323,7 +325,7 @@ function rasgos(char, p, o = {}) {
     ctx.moveTo(x - s * 5.6 * er, ey + .6); ctx.quadraticCurveTo(x, ey - ry * 2.1, x + s * 5.8 * er, ey - (f ? 1.6 * er : .4)); ctx.stroke();
     if (f && !o.ojoNegro) {
       ctx.beginPath(); ctx.moveTo(x + s * 5.6 * er, ey - 1.6 * er); ctx.lineTo(x + s * 8.4 * er, ey - 3.6 * er); ctx.stroke();
-      ctx.lineWidth = .9; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(x + s * (1.5 + k * 1.6) * er, ey - ry * 1.1 + k * .3); ctx.lineTo(x + s * (2.6 + k * 2) * er, ey - ry * 1.1 - 2.2); ctx.stroke(); }
+      ctx.lineWidth = 1.3; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(x + s * (1.5 + k * 1.6) * er, ey - ry * 1.1 + k * .3); ctx.lineTo(x + s * (2.6 + k * 2) * er, ey - ry * 1.1 - 2.2); ctx.stroke(); }
       if (!HOLO) { ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = .22; ctx.fillStyle = char.accent; ctx.beginPath(); ctx.ellipse(x + s * .5, ey - ry * 1.2 - 1, 5 * er, 2.2, s * -.12, Math.PI, 0); ctx.fill(); ctx.restore(); }
     }
   }
@@ -340,8 +342,8 @@ function rasgos(char, p, o = {}) {
     ctx.beginPath(); ctx.ellipse(0, my + 1, 3.2, 4.2 + Math.sin(time * 14) * .5, 0, 0, Math.PI * 2); ctx.fillStyle = '#2a0508'; ctx.fill(); ctx.strokeStyle = f ? char.lips : tinta; ctx.lineWidth = f ? 2 : 1.2; ctx.stroke();
   } else if (f) {
     ctx.fillStyle = HOLO ? '#fff' : char.lips;
-    ctx.beginPath(); ctx.moveTo(-6, my); ctx.quadraticCurveTo(-3, my - 3, 0, my - 1.5); ctx.quadraticCurveTo(3, my - 3, 6, my); ctx.quadraticCurveTo(0, my + 1, -6, my); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-5.5, my + .3); ctx.quadraticCurveTo(0, my + 5.5, 5.5, my + .3); ctx.quadraticCurveTo(0, my + 1.2, -5.5, my + .3); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-7, my); ctx.quadraticCurveTo(-3.5, my - 4, 0, my - 2); ctx.quadraticCurveTo(3.5, my - 4, 7, my); ctx.quadraticCurveTo(0, my + 1, -7, my); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6.5, my + .3); ctx.quadraticCurveTo(0, my + 7, 6.5, my + .3); ctx.quadraticCurveTo(0, my + 1.2, -6.5, my + .3); ctx.fill();
     if (!HOLO) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(-2, my + 2, 3, 1); }
   } else {
     ctx.strokeStyle = 'rgba(60,25,15,.8)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-6, my); ctx.quadraticCurveTo(1, my + 2.5, 7, my - 1); ctx.stroke();
@@ -417,13 +419,13 @@ function dibujarNova(char, p) {
   const c = p.cadera;
   for (const s of [-1, 1]) {
     ctx.beginPath(); ctx.moveTo(s * 9, -366); ctx.quadraticCurveTo(s * 33, -368, s * 34, -350);
-    ctx.bezierCurveTo(s * 35, -326, s * 21 + c * .3, -306, s * 20 + c * .4, -288);
-    ctx.bezierCurveTo(s * 22 + c * .5, -270, s * 40 + c, -200, s * 46 + c, -130);
+    ctx.bezierCurveTo(s * 35, -326, s * 16 + c * .3, -306, s * 15 + c * .4, -288);
+    ctx.bezierCurveTo(s * 17 + c * .5, -270, s * 46 + c, -236, s * 50 + c, -130);
     ctx.lineTo(s * 12 + c, -126); ctx.lineTo(s * 8 + c * .5, -290); ctx.lineTo(s * 21, -322); ctx.lineTo(s * 12, -354); ctx.closePath();
     const g = ctx.createLinearGradient(-40, 0, 40, 0); g.addColorStop(0, '#f6f8fb'); g.addColorStop(.6, '#e6ecf3'); g.addColorStop(1, '#a9b6c4'); pintar(g);
   }
   ctx.strokeStyle = '#c4cfda'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-10, -364); ctx.lineTo(-21, -322); ctx.moveTo(10, -364); ctx.lineTo(21, -322); ctx.stroke();
-  ctx.fillStyle = char.accent; ctx.fillRect(-23 + c * .4, -292, 46, 6); ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-4 + c * .4, -293, 8, 8);
+  ctx.fillStyle = char.accent; ctx.fillRect(-17 + c * .4, -292, 34, 6); ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-4 + c * .4, -293, 8, 8);
   ctx.fillStyle = '#c9d4df'; rr(-30 + c * .6, -258, 14, 14, 2); ctx.fill(); ctx.fillStyle = char.accent; ctx.fillRect(-27 + c * .6, -264, 2, 9);
   dibujarBrazo(char, p, -1, '#eef2f7', char.skin, 13, null);
   dibujarBrazo(char, p, 1, '#eef2f7', char.skin, 13, () => vial(char));
@@ -529,9 +531,9 @@ function dibujarAlien(char, p) {
   // vestido largo de noche: pierna asoma por la abertura
   dibujarPiernas(char, p, char.skin, '#c9d2e8', 22, true);
   ctx.beginPath();
-  ctx.moveTo(-17 + c * .3, -292); ctx.bezierCurveTo(-22 + c * .5, -276, -37 + c, -262, -36 + c, -236);
-  ctx.bezierCurveTo(-36 + c, -190, -38, -80, -46, -4); ctx.lineTo(-8, -4); ctx.lineTo(4, -150); ctx.lineTo(22, -4); ctx.lineTo(40, -4);
-  ctx.bezierCurveTo(36, -80, 35 + c, -190, 36 + c, -236); ctx.bezierCurveTo(37 + c, -262, 22 + c * .5, -276, 17 + c * .3, -292); ctx.closePath();
+  ctx.moveTo(-13 + c * .3, -292); ctx.bezierCurveTo(-20 + c * .5, -276, -45 + c, -262, -44 + c, -232);
+  ctx.bezierCurveTo(-42 + c, -190, -36, -80, -48, -4); ctx.lineTo(-8, -4); ctx.lineTo(4, -150); ctx.lineTo(22, -4); ctx.lineTo(40, -4);
+  ctx.bezierCurveTo(34, -80, 42 + c, -190, 44 + c, -232); ctx.bezierCurveTo(45 + c, -262, 20 + c * .5, -276, 13 + c * .3, -292); ctx.closePath();
   const g = ctx.createLinearGradient(-40, 0, 40, 0); g.addColorStop(0, '#eef2fb'); g.addColorStop(.45, '#b9c3dc'); g.addColorStop(.7, '#e3e8f5'); g.addColorStop(1, '#6f7894'); pintar(g);
   // brillo que recorre la tela
   if (!HOLO) { ctx.save(); ctx.clip(); const k = ((time * .35) % 1.4) - .2; ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(-60 + k * 120, -300); ctx.lineTo(-48 + k * 120, -300); ctx.lineTo(-88 + k * 120, 0); ctx.lineTo(-100 + k * 120, 0); ctx.closePath(); ctx.fill(); ctx.restore(); }
@@ -553,7 +555,7 @@ function dibujarAlien(char, p) {
   // tirantes y cinturón de luz
   ctx.strokeStyle = '#dfe5f3'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-16, -347); ctx.lineTo(-10, -366); ctx.moveTo(16, -347); ctx.lineTo(10, -366); ctx.stroke();
   const pul = .6 + .4 * Math.sin(time * 3);
-  ctx.strokeStyle = `rgba(45,225,194,${pul})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-19 + c * .3, -290); ctx.quadraticCurveTo(0, -284 + c * .2, 19 + c * .3, -290); ctx.stroke();
+  ctx.strokeStyle = `rgba(45,225,194,${pul})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-13 + c * .3, -290); ctx.quadraticCurveTo(0, -285 + c * .2, 13 + c * .3, -290); ctx.stroke();
   circ(c * .3, -287, 3.5, '#eafffb'); glow(c * .3, -287, 22, 'rgba(45,225,194,A)', .6 * pul);
   // brazos de piel con brazaletes de luz
   const prop = () => { const y = -30 + Math.sin(time * 3) * 5; glow(0, y, 40, 'rgba(45,225,194,A)', .55); circ(0, y, 9, '#d8fff8'); ctx.strokeStyle = 'rgba(216,255,248,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, y, 15, time * 3, time * 3 + 2); ctx.stroke(); };
@@ -650,7 +652,7 @@ ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.ellipse(0,0,64,13,0,0,Math.PI
 if(isSpotlight){const spot=ctx.createRadialGradient(0,-230,10,0,-230,280);spot.addColorStop(0,char.accent+'45');spot.addColorStop(1,'transparent');ctx.fillStyle=spot;ctx.beginPath();ctx.arc(0,-230,280,0,Math.PI*2);ctx.fill();}
 ctx.save();ctx.translate(0,pose.bobY);ctx.rotate(pose.tilt);
 // luz de borde (rim light) del color del personaje
-ctx.shadowColor=char.accent+'99';ctx.shadowBlur=14;ctx.shadowOffsetX=4;
+ctx.shadowColor=char.accent+'88';ctx.shadowBlur=9;ctx.shadowOffsetX=3;
 (DIBUJO[char.kind]||dibujarNova)(char,pose);
 ctx.restore();
 ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;
