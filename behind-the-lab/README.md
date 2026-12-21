@@ -12,7 +12,7 @@ Todo lo de este canal vive en esta carpeta, aparte de Behind The Dollar.
 Biblia visual animada (abrir en el navegador). Formato 16:9 o 9:16 y tres estados:
 Normal, Descubrimiento (`win`) y Peligro (`crash`).
 
-Elenco (7): Dra. Nova, El Astronauta, Prof. Quark, BOT-7, Zib, La Exploradora Abisal, IA Lumen.
+Elenco (7, estilo glam sci-fi, adultos, sin desnudos): Dra. Nova, Capitán Orion, Lyra, Dr. Kai, Zara (alienígena), Marina, LUMEN (IA holograma).
 
 Escenarios (10), con el nombre que usaría el guion:
 `[laboratorio]` `[estacion]` `[marte]` `[agujero]` `[sistema]` `[oceano]` `[celula]` `[volcan]` `[luna]` `[observatorio]`

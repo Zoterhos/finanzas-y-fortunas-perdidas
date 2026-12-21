@@ -58,12 +58,12 @@
     <span class="lbl">Elenco:</span>
     <button class="active" data-char="all">Todos (7)</button>
     <button data-char="0">1. Dra. Nova</button>
-    <button data-char="1">2. Astronauta</button>
-    <button data-char="2">3. Prof. Quark</button>
-    <button data-char="3">4. BOT-7</button>
+    <button data-char="1">2. Orion</button>
+    <button data-char="2">3. Lyra</button>
+    <button data-char="3">4. Dr. Kai</button>
     <button data-char="4">5. Zib</button>
-    <button data-char="5">6. Abisal</button>
-    <button data-char="6">7. IA Lumen</button>
+    <button data-char="5">6. Marina</button>
+    <button data-char="6">7. LUMEN</button>
   </div>
   <div class="fila" id="sceneButtons">
     <span class="lbl">Escenario:</span>
@@ -80,8 +80,8 @@
 <div class="stage"><div class="frame" id="frame"><canvas id="stage" width="1920" height="1080"></canvas></div></div>
 
 <div class="hud">
-  <h2 id="infoTitle">Elenco oficial — 7 exploradores de la ciencia</h2>
-  <p id="infoDesc">Siluetas limpias con luz de borde cian sobre fondo azul noche, grano fino y movimiento constante. Hermano visual de Behind The Dollar.</p>
+  <h2 id="infoTitle">Elenco oficial — 7 rostros de la ciencia</h2>
+  <p id="infoDesc">Glamour sci-fi: figuras adultas estilizadas, vestuario entallado, luz de borde del color de cada personaje y movimiento constante. Atractivo sin desnudos, apto para monetizar.</p>
 </div>
 
 <script>
@@ -102,27 +102,27 @@ let currentMood = 'neutral';
 let time = 0;
 
 const CAST = [
-  { id:0, kind:'nova', name:"Dra. Nova", role:"La científica · Pregunta todo",
-    desc:"Bata blanca, gafas de laboratorio en la frente y matraz burbujeante. Es la anfitriona: explica, prueba y se asombra con el espectador.",
-    accent:"#38e1ff", secondary:"#0e3a4a", skin:"#d8a47f", hair:"#2a1a12", ticker:"HYPOTHESIS" },
-  { id:1, kind:'astro', name:"El Astronauta", role:"Órbita y gravedad cero · Mira la Tierra desde arriba",
-    desc:"Traje blanco con franjas naranja, visor dorado que refleja estrellas y luces de pecho que parpadean. Protagoniza todo lo que pasa fuera de la atmósfera.",
-    accent:"#ff8a3d", secondary:"#e5e7eb", skin:"#e8b896", hair:"#3b2a1e", ticker:"ORBIT 408 KM" },
-  { id:2, kind:'quark', name:"Prof. Quark", role:"El genio veterano · Física y teorías locas",
-    desc:"Pelo blanco electrizado, gafas redondas, bigote y un átomo que gira en su mano. Aparece cuando la curiosidad se pone rara: cuántica, tiempo, relatividad.",
-    accent:"#ffd23f", secondary:"#5a3b1c", skin:"#f1c9a5", hair:"#f4f4f5", ticker:"E = MC²" },
-  { id:3, kind:'bot', name:"BOT-7", role:"El robot asistente · Datos y escaneos",
-    desc:"Cuerpo metálico, cara de pantalla con ojos LED, antena con luz y orugas. Escanea, mide y pone las cifras de cada curiosidad.",
-    accent:"#a3e635", secondary:"#334155", skin:"#94a3b8", hair:"#64748b", ticker:"SCANNING..." },
-  { id:4, kind:'alien', name:"Zib", role:"El visitante · Ve la humanidad desde fuera",
-    desc:"Pequeño, piel menta, ojos negros enormes y antenas que brillan. Hace las preguntas obvias que nadie se atreve a hacer.",
-    accent:"#b26bff", secondary:"#3b1466", skin:"#9fe5c0", hair:"#6ee7b7", ticker:"1,400 LY AWAY" },
-  { id:5, kind:'diver', name:"La Exploradora Abisal", role:"Océano profundo · Lo desconocido aquí abajo",
-    desc:"Traje de buceo de profundidad, casco esférico de cristal con linterna y tanques de oxígeno. Para criaturas abisales, fosas y misterios del mar.",
-    accent:"#2dd4bf", secondary:"#134e4a", skin:"#8d5524", hair:"#111827", ticker:"DEPTH 10,935 M" },
-  { id:6, kind:'holo', name:"IA Lumen", role:"El holograma · Futuro y tecnología",
-    desc:"Figura de luz rosa hecha de líneas, con parpadeos y fallas de señal, proyectada desde un disco. Para IA, computación y escenarios del futuro.",
-    accent:"#ff5fb8", secondary:"#3a0a2a", skin:"#ff5fb8", hair:"#ff5fb8", ticker:"PROCESSING" }
+  { id:0, kind:'nova', sex:'f', name:"Dra. Nova", role:"La científica · Explica y se asombra",
+    desc:"Melena ondulada castaña, labios rojos y gafas finas. Bata blanca entallada con cinturón cian sobre cuello alto negro y botines de tacón. Es la anfitriona del canal.",
+    accent:"#38e1ff", secondary:"#0b1220", skin:"#e2b08c", hair:"#5a2a1a", hair2:"#9a4a2a", lips:"#c0263e", iris:"#3a6b4f", ticker:"HYPOTHESIS" },
+  { id:1, kind:'astro', sex:'m', name:"Capitán Orion", role:"Astronauta · Órbita y gravedad cero",
+    desc:"Mandíbula marcada, barba de tres días y traje de vuelo azul marino entallado, abierto en el cuello, con franjas naranja. Lleva el casco bajo el brazo.",
+    accent:"#ff8a3d", secondary:"#14213d", skin:"#c98e66", hair:"#1d140f", hair2:"#3b2a1e", lips:"#8a4b3a", iris:"#4a3020", ticker:"ORBIT 408 KM" },
+  { id:2, kind:'pilot', sex:'f', name:"Lyra", role:"Piloto estelar · Velocidad y misiones",
+    desc:"Bob platino con flequillo recto, delineado gráfico y traje negro ajustado con costuras de luz violeta bajo una chaqueta bomber corta. Botas altas.",
+    accent:"#b26bff", secondary:"#0e0a18", skin:"#f0c7a8", hair:"#e9e4f2", hair2:"#ffffff", lips:"#a3245a", iris:"#5b4bd6", ticker:"WARP 0.8c" },
+  { id:3, kind:'kai', sex:'m', name:"Dr. Kai", role:"El físico · Teorías que vuelan la cabeza",
+    desc:"Pelo peinado hacia atrás, mirada intensa, cuello alto negro y blazer carbón a medida. Hace girar un átomo de luz sobre la palma.",
+    accent:"#ffd23f", secondary:"#1f2229", skin:"#d9a27a", hair:"#121212", hair2:"#2c2c2c", lips:"#8a4b3a", iris:"#2a1a10", ticker:"E = MC²" },
+  { id:4, kind:'alien', sex:'f', name:"Zara", role:"La visitante · La humanidad vista desde fuera",
+    cuerpo:{ wa:14, hi:35, sw:31 }, desc:"Alienígena de piel lavanda con cresta luminosa, ojos grandes brillantes y marcas de luz en las mejillas. Vestido plateado de noche con escote en V y curvas marcadas.",
+    accent:"#2de1c2", secondary:"#c9d2e8", skin:"#9aa6ff", hair:"#2de1c2", hair2:"#7a5cff", lips:"#5b2bb5", iris:"#2de1c2", ticker:"1,400 LY AWAY" },
+  { id:5, kind:'diver', sex:'f', name:"Marina", role:"Exploradora abisal · El océano profundo",
+    desc:"Coleta alta, piel bronceada y traje de neopreno ajustado con paneles turquesa. Gafas de buceo en la cabeza y linterna en la mano.",
+    accent:"#14d1b4", secondary:"#0d1b20", skin:"#a86b45", hair:"#1a0f0a", hair2:"#4a2a18", lips:"#9c3b3b", iris:"#3a2010", ticker:"DEPTH 10,935 M" },
+  { id:6, kind:'holo', sex:'f', name:"LUMEN", role:"La IA · Futuro y tecnología",
+    desc:"Silueta femenina hecha de luz rosa, con melena larga que se deshace en partículas, parpadeos y fallas de señal. Proyectada desde un disco.",
+    accent:"#ff5fb8", secondary:"#3a0a2a", skin:"#ff5fb8", hair:"#ff5fb8", hair2:"#ffd1ea", lips:"#ffffff", iris:"#ffffff", ticker:"PROCESSING" }
 ];
 
 // ---------------------------------------------------------------- utilidades
@@ -143,383 +143,486 @@ function circ(x, y, r, fill) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2)
 function glow(x, y, r, color, a) { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color.replace('A', a)); g.addColorStop(1, color.replace('A', 0)); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
 
 // ===================================================================
-// PERSONAJES
+// PERSONAJES — estilo glam sci-fi (figuras adultas, proporción de 8 cabezas)
+// Pies en (0,0), coronilla en y≈-432.
 // ===================================================================
+let HOLO = false; // modo holograma: todo se dibuja como luz
+function pintar(fill) {
+  if (HOLO) { ctx.fillStyle = 'rgba(255,95,184,.10)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,140,205,.95)'; ctx.lineWidth = 1.6; ctx.stroke(); }
+  else { ctx.fillStyle = fill; ctx.fill(); }
+}
+function limb(x1, y1, x2, y2, w1, w2, fill) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, a = Math.atan2(ny, nx);
+  ctx.beginPath();
+  ctx.moveTo(x1 + nx * w1 / 2, y1 + ny * w1 / 2); ctx.lineTo(x2 + nx * w2 / 2, y2 + ny * w2 / 2);
+  ctx.arc(x2, y2, w2 / 2, a, a + Math.PI, true);
+  ctx.lineTo(x1 - nx * w1 / 2, y1 - ny * w1 / 2);
+  ctx.arc(x1, y1, w1 / 2, a + Math.PI, a, true);
+  ctx.closePath(); pintar(fill);
+}
+function sombraLado(x1, y1, x2, y2, w) { if (HOLO) return; ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = .18; limb(x1 + w * .22, y1, x2 + w * .18, y2, w * .45, w * .35, '#000'); ctx.restore(); }
+
+const CUERPO = {
+  f: { sw: 31, wa: 17, hi: 31, cuello: 7, cabeza: 19 },
+  m: { sw: 42, wa: 29, hi: 28, cuello: 10, cabeza: 21 },
+};
+
 function poseDe(char) {
   const phase = time * 2.6 + char.id * 1.1;
-  let bobY = Math.sin(phase) * 4, tilt = Math.sin(phase * .5) * .018;
-  let armL = .14 + Math.sin(phase) * .06, armR = -.55 + Math.sin(phase + 1) * .05;
-  if (currentMood === 'win') {
-    bobY = Math.abs(Math.sin(time * 5 + char.id)) * -16; tilt = Math.sin(time * 4 + char.id) * .04;
-    armL = 2.55 + Math.sin(time * 9 + char.id) * .2; armR = -2.55 - Math.sin(time * 9 + char.id) * .2;
-  } else if (currentMood === 'crash') {
-    bobY = 10 + Math.sin(time * 18 + char.id) * 2.5; tilt = -.05 + Math.sin(time * 22) * .015;
-    armL = 2.35 + Math.sin(time * 20) * .06; armR = -2.35 + Math.sin(time * 21) * .06;
-  }
+  let bobY = Math.sin(phase) * 3, tilt = Math.sin(phase * .5) * .014;
+  let brazos = char.pose || 'hold';
+  if (currentMood === 'win') { bobY = Math.abs(Math.sin(time * 5 + char.id)) * -16; tilt = Math.sin(time * 4 + char.id) * .035; brazos = 'up'; }
+  else if (currentMood === 'crash') { bobY = 6 + Math.sin(time * 18 + char.id) * 2; tilt = -.04 + Math.sin(time * 22) * .012; brazos = 'face'; }
   const blink = Math.sin(time * 1.3 + char.id * 2.1) > .975;
-  return { phase, bobY, tilt, armL, armR, blink };
+  const cadera = Math.sin(phase * .5) * 3 + (char.sex === 'f' ? 5 : 0);
+  return { phase, bobY, tilt, brazos, blink, cadera };
 }
 
-// Brazo desde el hombro (sx,sy) con ángulo a (0 = colgando). prop() se dibuja en la mano.
-function brazo(sx, sy, a, manga, mano, largo, grosor, prop) {
-  ctx.save(); ctx.translate(sx, sy); ctx.rotate(a);
-  ctx.fillStyle = manga; rr(-grosor / 2, -6, grosor, largo, grosor / 2); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(0, 0, grosor / 2, largo - 10);
-  ctx.translate(0, largo);
-  circ(0, 0, grosor * .55, mano);
-  if (prop) { ctx.rotate(-a); prop(); }
-  ctx.restore();
+// Puntos de los brazos según la pose. lado: -1 izquierda, 1 derecha.
+function brazoPuntos(char, p, lado, cfg) {
+  const B = CUERPO[char.sex], sx = lado * B.sw, sy = -352;
+  let modo = p.brazos;
+  if (modo === 'hold') modo = lado === 1 ? 'hold' : (char.sex === 'f' ? 'hip' : 'down');
+  if (cfg && cfg.izq && lado === -1 && p.brazos === 'hold') modo = cfg.izq;
+  const w = Math.sin(time * 9 + char.id + lado) * 6;
+  const P = {
+    hip:  [[sx + lado * 22, -298], [lado * (B.hi - 2), -246]],
+    down: [[sx + lado * 6, -292], [sx + lado * 4, -232]],
+    hold: [[sx + lado * 12, -294], [sx + lado * 30, -262]],
+    helmet: [[sx + lado * 8, -292], [sx + lado * 14, -250]],
+    up:   [[sx + lado * 22, -398], [sx + lado * 14 + w, -452]],
+    face: [[sx + lado * 16, -306], [lado * 18, -392]],
+  }[modo];
+  return { s: [sx, sy], e: P[0], h: P[1], modo };
 }
 
-function piernas(pantalon, zapato, acento) {
-  ctx.fillStyle = pantalon; rr(-32, -150, 26, 142, 8); ctx.fill(); rr(6, -150, 26, 142, 8); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(18, -150, 14, 140);
-  ctx.fillStyle = zapato; rr(-40, -16, 36, 16, 6); ctx.fill(); rr(4, -16, 36, 16, 6); ctx.fill();
-  if (acento) { ctx.fillStyle = acento; ctx.fillRect(-36, -5, 28, 3); ctx.fillRect(8, -5, 28, 3); }
+function dibujarBrazo(char, p, lado, manga, mano, ancho, prop, cfg) {
+  const b = brazoPuntos(char, p, lado, cfg);
+  limb(b.s[0], b.s[1], b.e[0], b.e[1], ancho, ancho * .82, manga);
+  limb(b.e[0], b.e[1], b.h[0], b.h[1], ancho * .82, ancho * .62, manga);
+  // mano
+  ctx.beginPath(); ctx.ellipse(b.h[0], b.h[1] + 4, ancho * .34, ancho * .46, 0, 0, Math.PI * 2); pintar(mano);
+  if (prop && b.modo === 'hold') { ctx.save(); ctx.translate(b.h[0], b.h[1]); prop(); ctx.restore(); }
+  if (prop && b.modo === 'up' && lado === 1) { ctx.save(); ctx.translate(b.h[0], b.h[1]); prop(); ctx.restore(); }
+  return b;
 }
 
-function cabezaHumana(char, p, opts = {}) {
-  ctx.fillStyle = char.skin;
-  rr(-14, -314, 28, 30, 8); ctx.fill();
-  rr(-36, -390, 72, 84, 26); ctx.fill();
-  rr(-42, -356, 10, 20, 5); ctx.fill(); rr(32, -356, 10, 20, 5); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.moveTo(6, -390); ctx.lineTo(36, -384); ctx.lineTo(36, -312); ctx.lineTo(6, -306); ctx.closePath(); ctx.fill();
-  ojosBoca(char, p, opts);
+// Piernas: contrapposto (una recta, la otra cruzando un poco).
+function dibujarPiernas(char, p, pierna, bota, alturaBota, tacon) {
+  const B = CUERPO[char.sex], c = p.cadera, f = char.sex === 'f';
+  const L = { hip: [c - 13, -222], knee: [f ? -6 : -16, -114], ank: [f ? -4 : -20, -14] };
+  const R = { hip: [c + 13, -222], knee: [f ? 12 : 16, -112], ank: [f ? 6 : 20, -14] };
+  for (const P of [R, L]) {
+    limb(P.hip[0], P.hip[1], P.knee[0], P.knee[1], f ? 30 : 30, f ? 16 : 20, pierna);
+    limb(P.knee[0], P.knee[1], P.ank[0], P.ank[1], f ? 16 : 20, f ? 9 : 14, pierna);
+    sombraLado(P.hip[0], P.hip[1], P.ank[0], P.ank[1], 24);
+    // bota
+    const k = alturaBota || 30;
+    limb(P.ank[0] + (P.knee[0] - P.ank[0]) * (k / 100), -14 - k, P.ank[0], -10, f ? 15 : 21, f ? 11 : 16, bota);
+    ctx.beginPath();
+    if (tacon) { ctx.moveTo(P.ank[0] - 7, -12); ctx.lineTo(P.ank[0] + 16, -4); ctx.lineTo(P.ank[0] + 18, 0); ctx.lineTo(P.ank[0] + 2, 0); ctx.lineTo(P.ank[0] - 4, -6); ctx.lineTo(P.ank[0] - 6, 0); ctx.lineTo(P.ank[0] - 9, 0); ctx.closePath(); }
+    else { ctx.moveTo(P.ank[0] - 11, -14); ctx.lineTo(P.ank[0] + 16, -10); ctx.quadraticCurveTo(P.ank[0] + 22, -2, P.ank[0] + 16, 0); ctx.lineTo(P.ank[0] - 12, 0); ctx.closePath(); }
+    pintar(bota);
+  }
 }
 
-function ojosBoca(char, p, opts = {}) {
-  const eyeY = opts.eyeY || -350, sep = opts.sep || 15, mouthY = opts.mouthY || -326;
-  const tinta = opts.tinta || '#0b1220';
-  if (p.blink && currentMood === 'neutral') {
-    ctx.strokeStyle = tinta; ctx.lineWidth = 3; ctx.beginPath();
-    ctx.moveTo(-sep - 6, eyeY); ctx.lineTo(-sep + 6, eyeY); ctx.moveTo(sep - 6, eyeY); ctx.lineTo(sep + 6, eyeY); ctx.stroke();
+// Torso con hombros, cintura y cadera. abajo: dónde termina (y).
+function torsoPath(char, p, abajo, extraHi) {
+  const B = Object.assign({}, CUERPO[char.sex], char.cuerpo || {}), c = p.cadera, hi = B.hi + (extraHi || 0), f = char.sex === 'f';
+  ctx.beginPath();
+  ctx.moveTo(-B.cuello - 3, -366);
+  ctx.quadraticCurveTo(-B.sw + 2, -366, -B.sw - 2, -350);
+  if (f) {
+    ctx.bezierCurveTo(-B.sw - 4, -332, -B.sw + 1, -312, -B.wa - 3 + c * .3, -290);
+    ctx.bezierCurveTo(-B.wa - 1 + c * .5, -276, -hi + c, -262, -hi + c, -236);
   } else {
-    const r = currentMood === 'crash' ? 8 : currentMood === 'win' ? 7.5 : 6.5;
-    circ(-sep, eyeY, r, '#fff'); circ(sep, eyeY, r, '#fff');
-    const pr = currentMood === 'crash' ? 2.4 : 3.6;
-    const look = Math.sin(time * .7 + char.id) * 1.6;
-    circ(-sep + look, eyeY, pr, tinta); circ(sep + look, eyeY, pr, tinta);
-    if (currentMood === 'win') { circ(-sep + look + 1.5, eyeY - 1.5, 1.2, '#fff'); circ(sep + look + 1.5, eyeY - 1.5, 1.2, '#fff'); }
+    ctx.bezierCurveTo(-B.sw, -320, -B.wa - 6, -300, -B.wa, -276);
+    ctx.lineTo(-hi + c, -236);
   }
+  ctx.lineTo(-hi + c + 2, abajo); ctx.lineTo(hi + c - 2, abajo); ctx.lineTo(hi + c, -236);
+  if (f) {
+    ctx.bezierCurveTo(hi + c, -262, B.wa + 1 + c * .5, -276, B.wa + 3 + c * .3, -290);
+    ctx.bezierCurveTo(B.sw - 1, -312, B.sw + 4, -332, B.sw + 2, -350);
+  } else {
+    ctx.lineTo(B.wa, -276); ctx.bezierCurveTo(B.wa + 6, -300, B.sw, -320, B.sw + 2, -350);
+  }
+  ctx.quadraticCurveTo(B.sw - 2, -366, B.cuello + 3, -366);
+  ctx.closePath();
+}
+function torso(char, p, color, abajo, extraHi) {
+  torsoPath(char, p, abajo || -214, extraHi);
+  if (!HOLO && typeof color === 'string') { const g = ctx.createLinearGradient(-50, 0, 50, 0); g.addColorStop(0, color); g.addColorStop(.62, color); g.addColorStop(1, sombra(color)); pintar(g); }
+  else pintar(color);
+}
+function sombra(hex) { // oscurece un color #rrggbb
+  const n = parseInt(hex.slice(1), 16), k = .62; return `rgb(${(n >> 16 & 255) * k | 0},${(n >> 8 & 255) * k | 0},${(n & 255) * k | 0})`;
+}
+
+// Cabeza: cuello, cara, rasgos. pelo(cara) se pinta aparte (atrás y adelante).
+function cabeza(char, p, o = {}) {
+  const B = CUERPO[char.sex], f = char.sex === 'f', hw = B.cabeza;
+  limb(0, -372, 0, -352, B.cuello * 2, B.cuello * 2 + 2, char.skin);
+  
+  ctx.beginPath(); ctx.moveTo(0, -434);
+  ctx.bezierCurveTo(hw + 1, -434, hw + 2, -414, hw, -402);
+  if (f) ctx.bezierCurveTo(hw - 1, -388, 9, -376, 0, -375); else ctx.bezierCurveTo(hw + 1, -386, 14, -376, 0, -376);
+  if (f) ctx.bezierCurveTo(-9, -376, -hw + 1, -388, -hw, -402); else ctx.bezierCurveTo(-14, -376, -hw - 1, -386, -hw, -402);
+  ctx.bezierCurveTo(-hw - 2, -414, -hw - 1, -434, 0, -434); ctx.closePath();
+  if (!HOLO) { const g = ctx.createLinearGradient(-hw, 0, hw, 0); g.addColorStop(0, char.skin); g.addColorStop(.6, char.skin); g.addColorStop(1, sombra(char.skin)); pintar(g); } else pintar(char.skin);
+  if (!f && o.barba) { ctx.save(); ctx.globalAlpha = .28; ctx.beginPath(); ctx.moveTo(-hw + 1, -398); ctx.bezierCurveTo(-hw + 1, -384, -12, -376, 0, -376); ctx.bezierCurveTo(12, -376, hw - 1, -384, hw - 1, -398); ctx.lineTo(hw - 6, -394); ctx.quadraticCurveTo(0, -382, -hw + 6, -394); ctx.closePath(); ctx.fillStyle = '#1a120c'; ctx.fill(); ctx.restore(); }
+  rasgos(char, p, o);
+}
+
+function rasgos(char, p, o = {}) {
+  const f = char.sex === 'f', ey = -404, sep = 8.5, tinta = HOLO ? '#fff' : '#120a08';
+  const er = o.ojoGrande ? 1.35 : 1;
   // cejas
-  ctx.strokeStyle = opts.ceja || tinta; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath();
-  if (currentMood === 'crash') { ctx.moveTo(-sep - 10, eyeY - 12); ctx.lineTo(-sep + 7, eyeY - 18); ctx.moveTo(sep - 7, eyeY - 18); ctx.lineTo(sep + 10, eyeY - 12); }
-  else if (currentMood === 'win') { ctx.moveTo(-sep - 9, eyeY - 18); ctx.quadraticCurveTo(-sep, eyeY - 24, -sep + 8, eyeY - 18); ctx.moveTo(sep - 8, eyeY - 18); ctx.quadraticCurveTo(sep, eyeY - 24, sep + 9, eyeY - 18); }
-  else { ctx.moveTo(-sep - 9, eyeY - 14); ctx.lineTo(-sep + 8, eyeY - 15); ctx.moveTo(sep - 8, eyeY - 15); ctx.lineTo(sep + 9, eyeY - 14); }
-  ctx.stroke();
+  ctx.strokeStyle = HOLO ? '#fff' : sombra(char.hair === '#e9e4f2' ? '#8a8095' : char.hair); ctx.lineWidth = f ? 1.6 : 2.6; ctx.lineCap = 'round';
+  const cy = currentMood === 'crash' ? -2 : currentMood === 'win' ? -3 : 0;
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(s * (sep - 5), ey - 8 + cy + (currentMood === 'crash' ? -2 : 0));
+    ctx.quadraticCurveTo(s * (sep + 1), ey - 12 + cy - (f ? 1.5 : 0), s * (sep + 6), ey - 8 + cy + (currentMood === 'crash' ? 2 : 0)); ctx.stroke();
+  }
+  // ojos
+  for (const s of [-1, 1]) {
+    const x = s * sep;
+    if (p.blink && currentMood === 'neutral') {
+      ctx.strokeStyle = tinta; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 5 * er, ey + 1); ctx.quadraticCurveTo(x, ey + 3, x + 5 * er, ey + 1); ctx.stroke(); continue;
+    }
+    const ry = (currentMood === 'crash' ? 3.6 : currentMood === 'win' ? 2.6 : 3) * er;
+    const almendra = () => { ctx.beginPath(); ctx.moveTo(x - s * 5.6 * er, ey + .6); ctx.quadraticCurveTo(x, ey - ry * 2.1, x + s * 5.8 * er, ey - (f ? 1.6 * er : .4)); ctx.quadraticCurveTo(x, ey + ry * 1.5, x - s * 5.6 * er, ey + .6); ctx.closePath(); };
+    ctx.save(); almendra();
+    ctx.fillStyle = o.ojoNegro ? '#0a0620' : '#fbf7f2'; ctx.fill(); ctx.clip();
+    const lk = Math.sin(time * .7 + char.id) * 1.2;
+    if (!o.ojoNegro) { circ(x + lk, ey, 2.7 * er, char.iris); circ(x + lk, ey, 1.3 * er, '#050505'); }
+    else { circ(x + lk, ey, 2.6 * er, 'rgba(45,225,194,.9)'); circ(x + lk, ey, 1.2 * er, '#04020c'); }
+    circ(x + lk + 1, ey - 1, .9 * er, '#fff');
+    ctx.restore();
+    // delineado y pestañas
+    ctx.strokeStyle = tinta; ctx.lineWidth = o.ojoNegro ? 1 : f ? 1.7 : 1.2; ctx.beginPath();
+    ctx.moveTo(x - s * 5.6 * er, ey + .6); ctx.quadraticCurveTo(x, ey - ry * 2.1, x + s * 5.8 * er, ey - (f ? 1.6 * er : .4)); ctx.stroke();
+    if (f && !o.ojoNegro) {
+      ctx.beginPath(); ctx.moveTo(x + s * 5.6 * er, ey - 1.6 * er); ctx.lineTo(x + s * 8.4 * er, ey - 3.6 * er); ctx.stroke();
+      ctx.lineWidth = .9; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(x + s * (1.5 + k * 1.6) * er, ey - ry * 1.1 + k * .3); ctx.lineTo(x + s * (2.6 + k * 2) * er, ey - ry * 1.1 - 2.2); ctx.stroke(); }
+      if (!HOLO) { ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = .22; ctx.fillStyle = char.accent; ctx.beginPath(); ctx.ellipse(x + s * .5, ey - ry * 1.2 - 1, 5 * er, 2.2, s * -.12, Math.PI, 0); ctx.fill(); ctx.restore(); }
+    }
+  }
+  // nariz
+  if (!o.sinNariz) { ctx.strokeStyle = HOLO ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.28)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(1, -401); ctx.quadraticCurveTo(3, -394, -1, -392); ctx.stroke(); }
+  // rubor
+  if (f && !HOLO) { ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = .16; circ(-11, -394, 4.5, '#ff6a7a'); circ(11, -394, 4.5, '#ff6a7a'); ctx.restore(); }
   // boca
-  ctx.strokeStyle = tinta; ctx.lineWidth = 3; ctx.beginPath();
-  if (currentMood === 'win') { ctx.arc(0, mouthY - 2, 12, .08 * Math.PI, .92 * Math.PI); ctx.closePath(); ctx.fillStyle = '#3b0d12'; ctx.fill(); ctx.stroke(); }
-  else if (currentMood === 'crash') { ctx.ellipse(0, mouthY + 4, 8, 11 + Math.sin(time * 14) * 1.5, 0, 0, Math.PI * 2); ctx.fillStyle = '#2a0508'; ctx.fill(); ctx.stroke(); }
-  else { ctx.moveTo(-10, mouthY + 2); ctx.quadraticCurveTo(0, mouthY + 8, 10, mouthY + 2); ctx.stroke(); }
-  if (currentMood === 'crash' && !opts.sinSudor) {
-    const g = (time * 1.6 + char.id) % 1;
-    ctx.fillStyle = 'rgba(147,197,253,.85)'; ctx.beginPath(); ctx.ellipse(40, -372 + g * 40, 4, 7, 0, 0, Math.PI * 2); ctx.fill();
-  }
-}
-
-// --- 0. Dra. Nova ----------------------------------------------------------
-function dibujarNova(char, p) {
-  piernas('#16233a', '#0a0f18', char.accent);
-  // coleta detrás
-  ctx.save(); ctx.translate(-30, -372); ctx.rotate(.35 + Math.sin(time * 3) * .12 + (currentMood === 'win' ? .3 : 0));
-  ctx.fillStyle = char.hair; rr(-12, 0, 24, 74, 12); ctx.fill(); ctx.restore();
-  // bata
-  ctx.fillStyle = '#e8eef5'; rr(-58, -292, 116, 214, 22); ctx.fill();
-  ctx.fillStyle = char.secondary; ctx.beginPath(); ctx.moveTo(-22, -292); ctx.lineTo(0, -220); ctx.lineTo(22, -292); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#b7c3d0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-24, -292); ctx.lineTo(-4, -86); ctx.moveTo(24, -292); ctx.lineTo(4, -86); ctx.stroke();
-  ctx.fillStyle = '#c9d4df'; rr(-46, -180, 26, 30, 4); ctx.fill();
-  ctx.fillStyle = char.accent; ctx.fillRect(-42, -188, 3, 16); ctx.fillStyle = '#f472b6'; ctx.fillRect(-36, -190, 3, 18);
-  ctx.fillStyle = char.accent; rr(24, -262, 22, 14, 3); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(8, -290, 50, 210);
-  // brazos
-  brazo(-56, -276, p.armL, '#dfe7ef', char.skin, 112, 24, null);
-  brazo(56, -276, p.armR, '#dfe7ef', char.skin, 112, 24, () => matraz(char));
-  cabezaHumana(char, p);
-  // pelo
-  ctx.fillStyle = char.hair; rr(-40, -400, 80, 34, 16); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-40, -372); ctx.lineTo(-40, -340); ctx.lineTo(-32, -360); ctx.closePath(); ctx.fill();
-  // gafas de laboratorio en la frente
-  ctx.fillStyle = '#0b1220'; ctx.fillRect(-40, -386, 80, 6);
-  ctx.fillStyle = char.accent + 'aa'; ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 3;
-  rr(-32, -396, 28, 18, 7); ctx.fill(); ctx.stroke(); rr(4, -396, 28, 18, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(-26, -392, 6, 3); ctx.fillRect(10, -392, 6, 3);
-}
-function matraz(char) {
-  ctx.save();
-  const liq = currentMood === 'crash' ? '#ff4d4d' : char.accent;
-  ctx.fillStyle = 'rgba(200,240,255,.25)'; ctx.strokeStyle = 'rgba(220,245,255,.9)'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(-6, -50); ctx.lineTo(6, -50); ctx.lineTo(6, -30); ctx.lineTo(22, 0); ctx.quadraticCurveTo(24, 8, 14, 8); ctx.lineTo(-14, 8); ctx.quadraticCurveTo(-24, 8, -22, 0); ctx.lineTo(-6, -30); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = liq; ctx.globalAlpha = .85;
-  ctx.beginPath(); ctx.moveTo(-14, -14); ctx.lineTo(14, -14); ctx.lineTo(21, 1); ctx.quadraticCurveTo(22, 6, 14, 6); ctx.lineTo(-14, 6); ctx.quadraticCurveTo(-22, 6, -21, 1); ctx.closePath(); ctx.fill();
-  ctx.globalAlpha = 1;
-  for (let i = 0; i < 5; i++) {
-    const k = (time * (.8 + i * .15) + i * .37) % 1;
-    circ(-8 + i * 4 + Math.sin(time * 5 + i) * 2, -10 - k * 60, 2 + (1 - k) * 2.5, `rgba(180,245,255,${(1 - k) * .9})`);
-  }
-  glow(0, -4, 40, liq === char.accent ? 'rgba(56,225,255,A)' : 'rgba(255,77,77,A)', .35);
-  ctx.restore();
-}
-
-// --- 1. Astronauta ---------------------------------------------------------
-function dibujarAstro(char, p) {
-  // mochila
-  ctx.fillStyle = '#c7ccd4'; rr(-66, -300, 132, 150, 18); ctx.fill();
-  piernas('#e5e7eb', '#9aa3ad', char.accent);
-  ctx.fillStyle = char.accent; ctx.fillRect(-32, -96, 26, 8); ctx.fillRect(6, -96, 26, 8);
-  // traje
-  ctx.fillStyle = '#eef0f3'; rr(-58, -296, 116, 160, 24); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(10, -294, 48, 156);
-  ctx.fillStyle = char.accent; ctx.fillRect(-58, -200, 116, 10);
-  // panel de pecho con luces
-  ctx.fillStyle = '#4b5563'; rr(-28, -262, 56, 40, 6); ctx.fill();
-  ['#22c55e', '#ef4444', '#38bdf8'].forEach((c, i) => { const on = Math.sin(time * 4 + i * 2) > 0; circ(-14 + i * 14, -248, 4.5, on ? c : '#1f2937'); if (on) glow(-14 + i * 14, -248, 14, 'rgba(255,255,255,A)', .25); });
-  ctx.fillStyle = '#9ca3af'; ctx.fillRect(-20, -234, 40, 4);
-  // parche
-  circ(-38, -272, 9, '#1e3a8a'); circ(-38, -272, 4, '#fff');
-  brazo(-58, -280, p.armL, '#e5e7eb', '#cbd1d9', 112, 30, null);
-  brazo(58, -280, p.armR, '#e5e7eb', '#cbd1d9', 112, 30, null);
-  // casco
-  circ(0, -352, 62, '#f3f4f6');
-  ctx.fillStyle = '#d1d5db'; rr(-42, -300, 84, 16, 8); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.ellipse(0, -350, 46, 40, 0, 0, Math.PI * 2); ctx.clip();
-  const v = ctx.createLinearGradient(-46, -390, 46, -310); v.addColorStop(0, '#fbbf24'); v.addColorStop(.5, '#b45309'); v.addColorStop(1, '#451a03');
-  ctx.fillStyle = v; ctx.fillRect(-50, -394, 100, 90);
-  // reflejo de estrellas y barrido de luz
-  for (let i = 0; i < 9; i++) circ(-40 + rnd(i) * 80, -386 + rnd(i + 9) * 70, 1.2 + rnd(i + 3), `rgba(255,255,255,${.4 + .5 * Math.abs(Math.sin(time * 2 + i))})`);
-  const sw = ((time * .5) % 1.6) - .3;
-  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(-60 + sw * 120, -400); ctx.lineTo(-40 + sw * 120, -400); ctx.lineTo(-80 + sw * 120, -300); ctx.lineTo(-100 + sw * 120, -300); ctx.closePath(); ctx.fill();
-  if (currentMood === 'crash') { ctx.fillStyle = `rgba(239,68,68,${.25 + .2 * Math.sin(time * 10)})`; ctx.fillRect(-50, -394, 100, 90); }
-  ctx.restore();
-  ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, -350, 46, 40, 0, 0, Math.PI * 2); ctx.stroke();
-  // luz del casco
-  circ(44, -392, 7, '#fff'); glow(44, -392, 26, 'rgba(255,255,220,A)', .5);
-}
-
-// --- 2. Prof. Quark --------------------------------------------------------
-function dibujarQuark(char, p) {
-  piernas('#3f3a33', '#1a1410', null);
-  ctx.fillStyle = '#f5f5f4'; rr(-54, -292, 108, 160, 20); ctx.fill();
-  ctx.fillStyle = char.secondary; rr(-54, -292, 36, 160, 12); ctx.fill(); rr(18, -292, 36, 160, 12); ctx.fill();
-  ctx.fillStyle = char.secondary; ctx.fillRect(-54, -150, 108, 18);
-  ctx.fillStyle = '#d6b37a'; [-250, -222, -194].forEach((y) => circ(-24, y, 3.5)); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(10, -290, 44, 158);
-  // corbatín
-  ctx.fillStyle = char.accent; ctx.beginPath(); ctx.moveTo(0, -284); ctx.lineTo(-16, -294); ctx.lineTo(-16, -274); ctx.closePath(); ctx.moveTo(0, -284); ctx.lineTo(16, -294); ctx.lineTo(16, -274); ctx.closePath(); ctx.fill(); circ(0, -284, 4, char.accent);
-  brazo(-54, -276, p.armL, '#ece7df', char.skin, 108, 22, null);
-  brazo(54, -276, p.armR, '#ece7df', char.skin, 108, 22, () => atomo(char));
-  cabezaHumana(char, p, { tinta: '#1c1917' });
-  // bigote
-  ctx.fillStyle = '#e7e5e4'; ctx.beginPath(); ctx.ellipse(-9, -332, 12, 5, .2, 0, Math.PI * 2); ctx.ellipse(9, -332, 12, 5, -.2, 0, Math.PI * 2); ctx.fill();
-  // gafas redondas
-  ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(-15, -350, 12, 0, Math.PI * 2); ctx.moveTo(27, -350); ctx.arc(15, -350, 12, 0, Math.PI * 2); ctx.moveTo(-3, -351); ctx.lineTo(3, -351); ctx.stroke();
-  // pelo electrizado
-  ctx.fillStyle = char.hair; ctx.beginPath(); ctx.moveTo(-44, -360);
-  const puntas = 11, ext = currentMood === 'win' ? 1.35 : currentMood === 'crash' ? 1.2 : 1;
-  for (let i = 0; i <= puntas; i++) {
-    const a = Math.PI + (i / puntas) * Math.PI;
-    const r1 = (44 + (i % 2 ? 26 : 8) * ext + Math.sin(time * 6 + i) * 3);
-    ctx.lineTo(Math.cos(a) * r1, -362 + Math.sin(a) * r1 * .9);
-  }
-  ctx.lineTo(44, -360); ctx.lineTo(36, -378); ctx.lineTo(-36, -378); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-44, -362); ctx.lineTo(-56, -330); ctx.lineTo(-40, -340); ctx.closePath(); ctx.moveTo(44, -362); ctx.lineTo(56, -330); ctx.lineTo(40, -340); ctx.closePath(); ctx.fill();
+  const my = -386;
   if (currentMood === 'win') {
-    ctx.strokeStyle = char.accent; ctx.lineWidth = 2.5; ctx.beginPath();
-    for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + (k - 1) * .8 + Math.sin(time * 15 + k) * .1; let x = Math.cos(a) * 70, y = -362 + Math.sin(a) * 70; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 10 + 6, y + Math.sin(a) * 10); ctx.lineTo(x + Math.cos(a) * 20, y + Math.sin(a) * 20); }
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-6.5, my - 1); ctx.quadraticCurveTo(0, my + 7, 6.5, my - 1); ctx.quadraticCurveTo(0, my + 1, -6.5, my - 1); ctx.closePath();
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = f ? char.lips : tinta; ctx.lineWidth = f ? 2 : 1.4; ctx.stroke();
+  } else if (currentMood === 'crash') {
+    ctx.beginPath(); ctx.ellipse(0, my + 1, 3.2, 4.2 + Math.sin(time * 14) * .5, 0, 0, Math.PI * 2); ctx.fillStyle = '#2a0508'; ctx.fill(); ctx.strokeStyle = f ? char.lips : tinta; ctx.lineWidth = f ? 2 : 1.2; ctx.stroke();
+  } else if (f) {
+    ctx.fillStyle = HOLO ? '#fff' : char.lips;
+    ctx.beginPath(); ctx.moveTo(-6, my); ctx.quadraticCurveTo(-3, my - 3, 0, my - 1.5); ctx.quadraticCurveTo(3, my - 3, 6, my); ctx.quadraticCurveTo(0, my + 1, -6, my); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-5.5, my + .3); ctx.quadraticCurveTo(0, my + 5.5, 5.5, my + .3); ctx.quadraticCurveTo(0, my + 1.2, -5.5, my + .3); ctx.fill();
+    if (!HOLO) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(-2, my + 2, 3, 1); }
+  } else {
+    ctx.strokeStyle = 'rgba(60,25,15,.8)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-6, my); ctx.quadraticCurveTo(1, my + 2.5, 7, my - 1); ctx.stroke();
   }
+  if (currentMood === 'crash' && !HOLO) { const g = (time * 1.6 + char.id) % 1; ctx.fillStyle = 'rgba(147,197,253,.85)'; ctx.beginPath(); ctx.ellipse(21, -420 + g * 26, 2.2, 4, 0, 0, Math.PI * 2); ctx.fill(); }
+}
+
+function rellenoPelo(char, x0, y0, x1, y1) {
+  if (HOLO) return char.hair;
+  const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, char.hair); g.addColorStop(.3, char.hair2); g.addColorStop(.55, char.hair); g.addColorStop(1, sombra(char.hair)); return g;
+}
+function brillo(x, y, w, h, rot) { if (HOLO) return; ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = .22; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, y, w, h, rot || 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+// ---- peinados -------------------------------------------------------------
+function peloOndas(char, atras) {
+  const s = Math.sin(time * 2.2 + char.id) * 3;
+  if (atras) {
+    ctx.beginPath(); ctx.moveTo(-22, -420);
+    ctx.bezierCurveTo(-34, -400, -30, -370, -36 + s, -340);
+    ctx.bezierCurveTo(-40 + s, -320, -28 + s, -312, -30 + s, -300);
+    ctx.quadraticCurveTo(-18 + s, -306, -14, -330);
+    ctx.lineTo(14, -330); ctx.quadraticCurveTo(20 + s, -306, 32 + s, -302);
+    ctx.bezierCurveTo(30 + s, -318, 40 + s, -330, 34 + s, -352);
+    ctx.bezierCurveTo(30, -372, 34, -404, 22, -420); ctx.closePath();
+    pintar(rellenoPelo(char, -30, -430, 30, -300));
+  } else {
+    ctx.beginPath(); ctx.moveTo(-21, -404);
+    ctx.bezierCurveTo(-24, -440, 18, -446, 22, -414);
+    ctx.bezierCurveTo(24, -400, 22, -392, 20, -384);
+    ctx.bezierCurveTo(16, -400, 12, -420, -2, -424);
+    ctx.bezierCurveTo(-8, -414, -14, -408, -21, -396); ctx.closePath();
+    pintar(rellenoPelo(char, -20, -440, 20, -390));
+    brillo(-4, -432, 9, 3, -.2);
+  }
+}
+function peloCorto(char) {
+  ctx.beginPath(); ctx.moveTo(-22, -404); ctx.bezierCurveTo(-26, -440, 4, -450, 22, -432);
+  for (let i = 0; i < 6; i++) ctx.lineTo(20 - i * 7, -436 - (i % 2) * 6);
+  ctx.bezierCurveTo(24, -426, 24, -414, 22, -404); ctx.quadraticCurveTo(14, -428, -10, -424); ctx.quadraticCurveTo(-18, -418, -22, -404); ctx.closePath();
+  pintar(rellenoPelo(char, -20, -450, 20, -400)); brillo(-2, -437, 8, 2.5, -.15);
+}
+function peloBob(char, atras) {
+  const s = Math.sin(time * 2.5 + char.id) * 2;
+  if (atras) { ctx.beginPath(); ctx.moveTo(-24, -410); ctx.bezierCurveTo(-30, -390, -28 + s, -374, -26 + s, -370); ctx.lineTo(26 + s, -370); ctx.bezierCurveTo(28 + s, -374, 30, -390, 24, -410); ctx.closePath(); pintar(rellenoPelo(char, -20, -440, 20, -370)); return; }
+  ctx.beginPath(); ctx.moveTo(-24, -398); ctx.bezierCurveTo(-28, -446, 28, -446, 24, -398);
+  ctx.lineTo(24 + s, -372); ctx.lineTo(18 + s, -372); ctx.lineTo(19, -410); ctx.lineTo(-19, -410); ctx.lineTo(-18 + s, -372); ctx.lineTo(-24 + s, -372); ctx.closePath();
+  pintar(rellenoPelo(char, -20, -446, 20, -380)); brillo(-6, -432, 10, 3, -.2);
+}
+function peloAtras(char) {
+  ctx.beginPath(); ctx.moveTo(-22, -404); ctx.bezierCurveTo(-26, -446, 22, -452, 23, -414); ctx.lineTo(22, -404); ctx.bezierCurveTo(18, -428, -4, -432, -16, -422); ctx.quadraticCurveTo(-20, -414, -22, -404); ctx.closePath();
+  pintar(rellenoPelo(char, -20, -452, 20, -404)); brillo(0, -440, 10, 2.5, -.1);
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-14 + i * 6, -428); ctx.quadraticCurveTo(0 + i * 6, -446, 18, -430 + i * 4); ctx.stroke(); }
+}
+function peloColeta(char, atras) {
+  const s = Math.sin(time * 3 + char.id) * .2 + (currentMood === 'win' ? Math.sin(time * 10) * .2 : 0);
+  if (atras) {
+    ctx.save(); ctx.translate(4, -440); ctx.rotate(.5 + s);
+    ctx.beginPath(); ctx.moveTo(-6, 0); ctx.bezierCurveTo(-16, 20, 10, 46, -2, 78); ctx.bezierCurveTo(8, 60, 20, 30, 7, 0); ctx.closePath(); pintar(rellenoPelo(char, 0, 0, 10, 80));
+    ctx.restore(); return;
+  }
+  ctx.beginPath(); ctx.moveTo(-21, -404); ctx.bezierCurveTo(-24, -444, 22, -448, 21, -404); ctx.quadraticCurveTo(14, -426, -8, -426); ctx.quadraticCurveTo(-18, -420, -21, -404); ctx.closePath();
+  pintar(rellenoPelo(char, -20, -446, 20, -404)); brillo(-4, -436, 8, 2.5, -.2);
+  if (!HOLO) { ctx.fillStyle = char.accent; ctx.fillRect(1, -446, 8, 5); }
+}
+
+// ---- 0. Dra. Nova -----------------------------------------------------------
+function dibujarNova(char, p) {
+  peloOndas(char, true);
+  dibujarPiernas(char, p, '#111827', '#0a0a0f', 26, true);
+  torso(char, p, '#0d1117');
+  // bata entallada con faldón
+  const c = p.cadera;
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(s * 9, -366); ctx.quadraticCurveTo(s * 33, -368, s * 34, -350);
+    ctx.bezierCurveTo(s * 35, -326, s * 21 + c * .3, -306, s * 20 + c * .4, -288);
+    ctx.bezierCurveTo(s * 22 + c * .5, -270, s * 40 + c, -200, s * 46 + c, -130);
+    ctx.lineTo(s * 12 + c, -126); ctx.lineTo(s * 6 + c * .5, -290); ctx.lineTo(s * 4, -340); ctx.closePath();
+    const g = ctx.createLinearGradient(-40, 0, 40, 0); g.addColorStop(0, '#f6f8fb'); g.addColorStop(.6, '#e6ecf3'); g.addColorStop(1, '#a9b6c4'); pintar(g);
+  }
+  ctx.strokeStyle = '#c4cfda'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-8, -366); ctx.lineTo(-17, -330); ctx.moveTo(8, -366); ctx.lineTo(17, -330); ctx.stroke();
+  ctx.fillStyle = char.accent; ctx.fillRect(-23 + c * .4, -292, 46, 6); ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-4 + c * .4, -293, 8, 8);
+  ctx.fillStyle = '#c9d4df'; rr(-30 + c * .6, -258, 14, 14, 2); ctx.fill(); ctx.fillStyle = char.accent; ctx.fillRect(-27 + c * .6, -264, 2, 9);
+  dibujarBrazo(char, p, -1, '#eef2f7', char.skin, 13, null);
+  dibujarBrazo(char, p, 1, '#eef2f7', char.skin, 13, () => vial(char));
+  cabeza(char, p);
+  peloOndas(char, false);
+  // gafas finas
+  ctx.strokeStyle = '#2b2b33'; ctx.lineWidth = 1.2; ctx.beginPath(); rr(-15, -409, 12, 9, 3); rr(3, -409, 12, 9, 3); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-3, -406); ctx.lineTo(3, -406); ctx.stroke();
+}
+function vial(char) {
+  const liq = currentMood === 'crash' ? '#ff4d4d' : char.accent;
+  ctx.fillStyle = 'rgba(200,240,255,.25)'; ctx.strokeStyle = 'rgba(220,245,255,.9)'; ctx.lineWidth = 1.6;
+  rr(-5, -40, 10, 40, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = liq; rr(-4, -22, 8, 21, 4); ctx.fill();
+  glow(0, -12, 34, liq === char.accent ? 'rgba(56,225,255,A)' : 'rgba(255,77,77,A)', .45);
+  for (let i = 0; i < 3; i++) { const k = (time * (.9 + i * .2) + i * .33) % 1; circ(Math.sin(time * 5 + i) * 2, -20 - k * 40, 1.5 + (1 - k), `rgba(180,245,255,${(1 - k) * .9})`); }
+}
+
+// ---- 1. Capitán Orion --------------------------------------------------------
+function dibujarAstro(char, p) {
+  dibujarPiernas(char, p, '#1b2a4a', '#2a2f3a', 34, false);
+  ctx.fillStyle = char.accent; for (const x of [-22, 14]) ctx.fillRect(x + (x < 0 ? 0 : 2), -170, 10, 4);
+  torso(char, p, '#1b2a4a');
+  // cuello abierto con camiseta
+  ctx.beginPath(); ctx.moveTo(-12, -366); ctx.lineTo(0, -326); ctx.lineTo(12, -366); ctx.closePath(); pintar('#e8e8e8');
+  ctx.strokeStyle = '#0f1a30'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-14, -368); ctx.lineTo(0, -326); ctx.lineTo(14, -368); ctx.moveTo(0, -326); ctx.lineTo(0, -222); ctx.stroke();
+  ctx.fillStyle = char.accent; ctx.fillRect(-42, -322, 84, 5); ctx.fillRect(-30, -232, 60, 6);
+  circ(-26, -344, 6, '#c0392b'); circ(-26, -344, 3, '#fff'); ctx.fillStyle = '#d4d4d8'; ctx.fillRect(16, -350, 18, 7);
+  // casco bajo el brazo izquierdo
+  const b = brazoPuntos(char, p, -1, { izq: 'helmet' });
+  if (b.modo === 'helmet') {
+    const hx = -54, hy = -262; circ(hx, hy, 26, '#eef0f3');
+    ctx.save(); ctx.beginPath(); ctx.ellipse(hx + 6, hy - 2, 17, 15, 0, 0, Math.PI * 2); ctx.clip();
+    const v = ctx.createLinearGradient(hx - 10, hy - 18, hx + 22, hy + 14); v.addColorStop(0, '#fbbf24'); v.addColorStop(.5, '#b45309'); v.addColorStop(1, '#451a03'); ctx.fillStyle = v; ctx.fillRect(hx - 20, hy - 20, 50, 40);
+    circ(hx + 1 + ((time * 8) % 20), hy - 8, 2, 'rgba(255,255,255,.7)'); ctx.restore();
+    ctx.fillStyle = char.accent; ctx.fillRect(hx - 24, hy + 14, 48, 4);
+  }
+  dibujarBrazo(char, p, -1, '#1b2a4a', char.skin, 17, null, { izq: 'helmet' });
+  dibujarBrazo(char, p, 1, '#1b2a4a', char.skin, 17, () => { circ(0, -6, 4, '#9ca3af'); glow(0, -6, 18, 'rgba(255,138,61,A)', .4); });
+  cabeza(char, p, { barba: true });
+  peloCorto(char);
+}
+
+// ---- 2. Lyra ------------------------------------------------------------------
+function dibujarPilot(char, p) {
+  peloBob(char, true);
+  dibujarPiernas(char, p, '#0e0a18', '#16101f', 90, true);
+  torso(char, p, '#120c1e');
+  // costuras de luz
+  const c = p.cadera, pul = .6 + .4 * Math.sin(time * 3);
+  ctx.strokeStyle = `rgba(178,107,255,${pul})`; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(-16, -340); ctx.bezierCurveTo(-8, -300, -16 + c * .5, -270, -24 + c, -228); ctx.moveTo(16, -340); ctx.bezierCurveTo(8, -300, 16 + c * .5, -270, 24 + c, -228); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(c - 13, -214); ctx.lineTo(-7, -120); ctx.moveTo(c + 13, -214); ctx.lineTo(10, -120); ctx.stroke();
+  glow(0, -330, 30, 'rgba(178,107,255,A)', .25 * pul);
+  // bomber corta
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(s * 10, -366); ctx.quadraticCurveTo(s * 33, -368, s * 35, -350); ctx.bezierCurveTo(s * 37, -330, s * 30, -316, s * 26, -304); ctx.lineTo(s * 12, -306); ctx.lineTo(s * 7, -350); ctx.closePath();
+    pintar('#2a1f3d');
+  }
+  ctx.fillStyle = char.accent; ctx.fillRect(-27, -308, 16, 4); ctx.fillRect(11, -308, 16, 4);
+  ctx.fillStyle = '#3a2d52'; ctx.beginPath(); ctx.moveTo(-12, -368); ctx.lineTo(-4, -352); ctx.lineTo(4, -352); ctx.lineTo(12, -368); ctx.closePath(); ctx.fill();
+  dibujarBrazo(char, p, -1, '#2a1f3d', char.skin, 13, null);
+  dibujarBrazo(char, p, 1, '#2a1f3d', char.skin, 13, () => {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = char.accent; ctx.lineWidth = 1.5;
+    rr(-14, -46, 28, 22, 3); ctx.stroke(); ctx.beginPath(); for (let i = 0; i < 5; i++) { ctx.moveTo(-10, -40 + i * 4); ctx.lineTo(-10 + 20 * Math.abs(Math.sin(time * 3 + i)), -40 + i * 4); } ctx.stroke();
+    glow(0, -35, 30, 'rgba(178,107,255,A)', .4); ctx.restore();
+  });
+  cabeza(char, p);
+  peloBob(char, false);
+}
+
+// ---- 3. Dr. Kai ---------------------------------------------------------------
+function dibujarKai(char, p) {
+  dibujarPiernas(char, p, '#23262e', '#0c0c0e', 22, false);
+  torso(char, p, '#0d0d10');
+  // blazer
+  const c = p.cadera;
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(s * 12, -368); ctx.quadraticCurveTo(s * 44, -368, s * 44, -350);
+    ctx.bezierCurveTo(s * 43, -320, s * 32, -300, s * 30, -276); ctx.lineTo(s * 31 + c, -206); ctx.lineTo(s * 4 + c, -214); ctx.lineTo(s * 4, -290); ctx.lineTo(s * 13, -334); ctx.closePath();
+    const g = ctx.createLinearGradient(-44, 0, 44, 0); g.addColorStop(0, '#3a3d46'); g.addColorStop(.6, '#2e3139'); g.addColorStop(1, '#16181d'); pintar(g);
+    ctx.strokeStyle = '#4a4e59'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(s * 13, -366); ctx.lineTo(s * 22, -330); ctx.lineTo(s * 8, -296); ctx.stroke();
+  }
+  circ(-2 + c * .5, -262, 2.5, '#888'); circ(-2 + c * .5, -240, 2.5, '#888');
+  ctx.fillStyle = char.accent; ctx.fillRect(20, -326, 12, 2);
+  dibujarBrazo(char, p, -1, '#2e3139', char.skin, 17, null);
+  dibujarBrazo(char, p, 1, '#2e3139', char.skin, 17, () => atomo(char));
+  limb(0, -374, 0, -356, 22, 24, '#0d0d10');
+  cabeza(char, p, { barba: true });
+  peloAtras(char);
 }
 function atomo(char) {
-  ctx.save(); ctx.translate(0, -34);
-  glow(0, 0, 46, 'rgba(255,210,63,A)', .35);
-  ctx.strokeStyle = 'rgba(255,230,140,.85)'; ctx.lineWidth = 1.8;
-  for (let k = 0; k < 3; k++) {
-    ctx.save(); ctx.rotate(k * Math.PI / 3 + time * .4); ctx.beginPath(); ctx.ellipse(0, 0, 30, 10, 0, 0, Math.PI * 2); ctx.stroke();
-    const a = time * (3 + k) + k * 2; circ(Math.cos(a) * 30, Math.sin(a) * 10, 3.5, '#38e1ff'); ctx.restore();
-  }
-  circ(0, 0, 6, char.accent);
-  ctx.restore();
+  ctx.save(); ctx.translate(0, -44); ctx.globalCompositeOperation = 'lighter';
+  glow(0, 0, 46, 'rgba(255,210,63,A)', .4);
+  ctx.strokeStyle = 'rgba(255,230,140,.85)'; ctx.lineWidth = 1.5;
+  for (let k = 0; k < 3; k++) { ctx.save(); ctx.rotate(k * Math.PI / 3 + time * .4); ctx.beginPath(); ctx.ellipse(0, 0, 26, 8, 0, 0, Math.PI * 2); ctx.stroke(); const a = time * (3 + k) + k * 2; circ(Math.cos(a) * 26, Math.sin(a) * 8, 3, '#38e1ff'); ctx.restore(); }
+  circ(0, 0, 5, char.accent); ctx.restore();
 }
 
-// --- 3. BOT-7 --------------------------------------------------------------
-function dibujarBot(char, p) {
-  const metal = ctx.createLinearGradient(-60, 0, 60, 0); metal.addColorStop(0, '#cbd5e1'); metal.addColorStop(.55, '#94a3b8'); metal.addColorStop(1, '#475569');
-  // orugas
-  for (const sx of [-1, 1]) {
-    ctx.fillStyle = '#1f2937'; rr(sx * 38 - 26, -58, 52, 58, 18); ctx.fill();
-    ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 3;
-    for (let i = 0; i < 4; i++) { const y = -52 + ((i * 14 + time * 40) % 56); ctx.beginPath(); ctx.moveTo(sx * 38 - 22, y); ctx.lineTo(sx * 38 + 22, y); ctx.stroke(); }
-    circ(sx * 38, -29, 9, '#6b7280'); circ(sx * 38, -29, 3, '#111827');
-  }
-  ctx.fillStyle = '#374151'; rr(-14, -110, 28, 56, 6); ctx.fill();
-  // cuerpo
-  ctx.fillStyle = metal; rr(-62, -282, 124, 176, 18); ctx.fill();
-  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#0b1220'; rr(-40, -250, 80, 70, 8); ctx.fill();
-  for (let i = 0; i < 7; i++) {
-    const h = 8 + Math.abs(Math.sin(time * (4 + i * .7) + i)) * 48 * (currentMood === 'neutral' ? .7 : 1);
-    ctx.fillStyle = currentMood === 'crash' ? '#ef4444' : char.accent; ctx.fillRect(-34 + i * 10.5, -186 - h, 7, h);
-  }
-  ['#a3e635', '#38e1ff', '#ffd23f'].forEach((c, i) => circ(-24 + i * 24, -150, 6, Math.sin(time * 3 + i * 2) > 0 ? c : '#1f2937'));
-  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(14, -280, 46, 172);
-  // brazos (pinzas)
-  const pinza = (lado) => () => { ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6; const ab = .4 + Math.sin(time * 4) * .2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-10, 16 + ab * 8); ctx.moveTo(0, 0); ctx.lineTo(10, 16 + ab * 8); ctx.stroke(); };
-  brazo(-64, -262, p.armL, '#64748b', '#94a3b8', 104, 18, pinza(-1));
-  brazo(64, -262, p.armR, '#64748b', '#94a3b8', 104, 18, pinza(1));
-  // cuello y cabeza pantalla
-  ctx.fillStyle = '#475569'; rr(-10, -306, 20, 28, 4); ctx.fill();
-  ctx.fillStyle = metal; rr(-56, -404, 112, 100, 18); ctx.fill(); ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#06090f'; rr(-44, -392, 88, 74, 12); ctx.fill();
-  const led = currentMood === 'crash' ? '#ef4444' : char.accent;
-  ctx.strokeStyle = led; ctx.fillStyle = led; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  if (currentMood === 'win') { ctx.beginPath(); ctx.moveTo(-28, -350); ctx.lineTo(-18, -362); ctx.lineTo(-8, -350); ctx.moveTo(8, -350); ctx.lineTo(18, -362); ctx.lineTo(28, -350); ctx.stroke(); }
-  else if (currentMood === 'crash') { ctx.beginPath(); ctx.moveTo(-26, -364); ctx.lineTo(-10, -348); ctx.moveTo(-10, -364); ctx.lineTo(-26, -348); ctx.moveTo(10, -364); ctx.lineTo(26, -348); ctx.moveTo(26, -364); ctx.lineTo(10, -348); ctx.stroke(); }
-  else if (p.blink) { ctx.beginPath(); ctx.moveTo(-26, -356); ctx.lineTo(-10, -356); ctx.moveTo(10, -356); ctx.lineTo(26, -356); ctx.stroke(); }
-  else { const lk = Math.sin(time * .9) * 4; rr(-26 + lk, -366, 14, 20, 5); ctx.fill(); rr(12 + lk, -366, 14, 20, 5); ctx.fill(); }
-  ctx.beginPath(); if (currentMood === 'crash') { ctx.moveTo(-14, -330); for (let i = 0; i <= 4; i++) ctx.lineTo(-14 + i * 7, -330 + (i % 2 ? -5 : 5)); } else { ctx.moveTo(-14, -334); ctx.quadraticCurveTo(0, currentMood === 'win' ? -322 : -328, 14, -334); } ctx.stroke();
-  // scanline de pantalla
-  ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(-44, -392 + ((time * 60) % 74), 88, 4);
-  glow(0, -355, 60, currentMood === 'crash' ? 'rgba(239,68,68,A)' : 'rgba(163,230,53,A)', .12);
-  // antena
-  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(20, -404); ctx.lineTo(28, -432 + Math.sin(time * 5) * 2); ctx.stroke();
-  const on = Math.sin(time * 6) > 0; circ(28, -434 + Math.sin(time * 5) * 2, 6, on ? led : '#334155'); if (on) glow(28, -434, 22, 'rgba(255,255,255,A)', .3);
-}
-
-// --- 4. Zib ----------------------------------------------------------------
+// ---- 4. Zara (alienígena) ----------------------------------------------------------
 function dibujarAlien(char, p) {
-  ctx.save(); ctx.scale(.86, .86);
-  // piernas finas
-  ctx.fillStyle = char.secondary; rr(-24, -130, 18, 122, 8); ctx.fill(); rr(6, -130, 18, 122, 8); ctx.fill();
-  ctx.fillStyle = char.skin; ctx.beginPath(); ctx.ellipse(-16, -6, 18, 8, 0, 0, Math.PI * 2); ctx.ellipse(16, -6, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
-  // mono
-  ctx.fillStyle = char.secondary; rr(-44, -262, 88, 142, 30); ctx.fill();
-  ctx.fillStyle = char.accent; ctx.fillRect(-44, -170, 88, 8);
-  circ(0, -230, 12, '#1b0636'); circ(0, -230, 7 + Math.sin(time * 4) * 1.5, char.accent); glow(0, -230, 28, 'rgba(178,107,255,A)', .5);
-  ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(10, -260, 34, 138);
-  brazo(-44, -248, p.armL, char.skin, char.skin, 110, 13, null);
-  brazo(44, -248, p.armR, char.skin, char.skin, 110, 13, () => {
-    const y = -36 + Math.sin(time * 3) * 6; glow(0, y, 40, 'rgba(178,107,255,A)', .55); circ(0, y, 11, '#e9d5ff');
-    ctx.strokeStyle = 'rgba(233,213,255,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, y, 18, time * 3, time * 3 + 2); ctx.stroke();
-  });
-  // cuello y cabezón
-  ctx.fillStyle = char.skin; rr(-10, -290, 20, 34, 8); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(0, -284); ctx.bezierCurveTo(-34, -284, -70, -340, -66, -392); ctx.bezierCurveTo(-62, -446, 62, -446, 66, -392); ctx.bezierCurveTo(70, -340, 34, -284, 0, -284); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.13)'; ctx.beginPath(); ctx.moveTo(10, -436); ctx.bezierCurveTo(50, -430, 66, -412, 66, -392); ctx.bezierCurveTo(70, -340, 34, -284, 10, -284); ctx.closePath(); ctx.fill();
-  // ojos almendra
-  const ab = p.blink && currentMood === 'neutral' ? .12 : currentMood === 'crash' ? 1.15 : 1;
-  for (const s of [-1, 1]) {
-    ctx.save(); ctx.translate(s * 26, -364); ctx.rotate(s * .45); ctx.scale(1, ab);
-    ctx.fillStyle = '#05050a'; ctx.beginPath(); ctx.ellipse(0, 0, 22, 13, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(178,107,255,.55)'; ctx.beginPath(); ctx.ellipse(4, -3, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
-    circ(-6, -4, 3, '#fff'); ctx.restore();
-  }
-  ctx.strokeStyle = '#1f4d3a'; ctx.lineWidth = 2.5; ctx.beginPath();
-  if (currentMood === 'win') ctx.arc(0, -322, 8, .1 * Math.PI, .9 * Math.PI); else if (currentMood === 'crash') ctx.ellipse(0, -318, 4, 6, 0, 0, Math.PI * 2); else { ctx.moveTo(-6, -320); ctx.lineTo(6, -320); }
-  ctx.stroke();
-  // antenas
-  for (const s of [-1, 1]) {
-    const a = Math.sin(time * 2.4 + s) * .18 + (currentMood === 'win' ? Math.sin(time * 12) * .15 : 0);
-    ctx.save(); ctx.translate(s * 26, -430); ctx.rotate(s * .35 + a);
-    ctx.strokeStyle = char.skin; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * 10, -24, 0, -46); ctx.stroke();
-    const c = currentMood === 'crash' ? (Math.sin(time * 12) > 0 ? '#ef4444' : '#450a0a') : char.hair;
-    circ(0, -50, 7, c); glow(0, -50, 22, currentMood === 'crash' ? 'rgba(239,68,68,A)' : 'rgba(110,231,183,A)', .55);
+  const c = p.cadera;
+  // vestido largo de noche: pierna asoma por la abertura
+  dibujarPiernas(char, p, char.skin, '#c9d2e8', 22, true);
+  ctx.beginPath();
+  ctx.moveTo(-17 + c * .3, -292); ctx.bezierCurveTo(-22 + c * .5, -276, -37 + c, -262, -36 + c, -236);
+  ctx.bezierCurveTo(-36 + c, -190, -38, -80, -46, -4); ctx.lineTo(-8, -4); ctx.lineTo(4, -150); ctx.lineTo(22, -4); ctx.lineTo(40, -4);
+  ctx.bezierCurveTo(36, -80, 35 + c, -190, 36 + c, -236); ctx.bezierCurveTo(37 + c, -262, 22 + c * .5, -276, 17 + c * .3, -292); ctx.closePath();
+  const g = ctx.createLinearGradient(-40, 0, 40, 0); g.addColorStop(0, '#eef2fb'); g.addColorStop(.45, '#b9c3dc'); g.addColorStop(.7, '#e3e8f5'); g.addColorStop(1, '#6f7894'); pintar(g);
+  // brillo que recorre la tela
+  if (!HOLO) { ctx.save(); ctx.clip(); const k = ((time * .35) % 1.4) - .2; ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(-60 + k * 120, -300); ctx.lineTo(-48 + k * 120, -300); ctx.lineTo(-88 + k * 120, 0); ctx.lineTo(-100 + k * 120, 0); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  // corpiño con escote en V
+  torsoPath(char, p, -232); ctx.save(); ctx.clip();
+  ctx.fillStyle = char.skin; ctx.fillRect(-60, -380, 120, 160);
+  ctx.beginPath(); ctx.moveTo(-36, -352); ctx.quadraticCurveTo(-22, -344, -14, -350); ctx.lineTo(0, -306); ctx.lineTo(14, -350); ctx.quadraticCurveTo(22, -344, 36, -352);
+  ctx.lineTo(40, -220); ctx.lineTo(-40, -220); ctx.closePath();
+  const gb = ctx.createLinearGradient(-40, 0, 40, 0); gb.addColorStop(0, '#e8edf8'); gb.addColorStop(.5, '#aeb9d6'); gb.addColorStop(1, '#5f6886'); pintar(gb);
+  ctx.restore();
+  if (!HOLO) { ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-6, -326); ctx.quadraticCurveTo(-12, -320, -18, -322); ctx.moveTo(6, -326); ctx.quadraticCurveTo(12, -320, 18, -322); ctx.stroke(); }
+  // tirantes y cinturón de luz
+  ctx.strokeStyle = '#dfe5f3'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-14, -350); ctx.lineTo(-10, -366); ctx.moveTo(14, -350); ctx.lineTo(10, -366); ctx.stroke();
+  const pul = .6 + .4 * Math.sin(time * 3);
+  ctx.strokeStyle = `rgba(45,225,194,${pul})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-19 + c * .3, -290); ctx.quadraticCurveTo(0, -284 + c * .2, 19 + c * .3, -290); ctx.stroke();
+  circ(c * .3, -287, 3.5, '#eafffb'); glow(c * .3, -287, 22, 'rgba(45,225,194,A)', .6 * pul);
+  // brazos de piel con brazaletes de luz
+  const prop = () => { const y = -30 + Math.sin(time * 3) * 5; glow(0, y, 40, 'rgba(45,225,194,A)', .55); circ(0, y, 9, '#d8fff8'); ctx.strokeStyle = 'rgba(216,255,248,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, y, 15, time * 3, time * 3 + 2); ctx.stroke(); };
+  const bL = dibujarBrazo(char, p, -1, char.skin, char.skin, 11, null);
+  const bR = dibujarBrazo(char, p, 1, char.skin, char.skin, 11, prop);
+  for (const b of [bL, bR]) { ctx.strokeStyle = `rgba(45,225,194,${pul})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.e[0] + (b.h[0] - b.e[0]) * .7, b.e[1] + (b.h[1] - b.e[1]) * .7, 5, 0, Math.PI * 2); ctx.stroke(); }
+  // corona-cresta luminosa en abanico detrás de la cabeza
+  ctx.save(); ctx.translate(0, -418);
+  for (let k = -3; k <= 3; k++) {
+    const a = k * .32 + Math.sin(time * 2 + k) * .03, L = 34 - Math.abs(k) * 4;
+    ctx.save(); ctx.rotate(a);
+    ctx.beginPath(); ctx.moveTo(-5, 0); ctx.quadraticCurveTo(-4, -L * .6, 0, -L); ctx.quadraticCurveTo(4, -L * .6, 5, 0); ctx.closePath();
+    const gc = ctx.createLinearGradient(0, 0, 0, -L); gc.addColorStop(0, char.hair2); gc.addColorStop(1, char.hair); pintar(gc);
+    circ(0, -L, 1.8, '#eafffb');
     ctx.restore();
   }
+  glow(0, -20, 46, 'rgba(45,225,194,A)', .28 + .12 * Math.sin(time * 2));
   ctx.restore();
+  cabeza(char, p, { ojoGrande: true, ojoNegro: true });
+  // marcas de luz en mejillas y frente
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(45,225,194,${.5 + .4 * pul})`;
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) circ(s * (14 + k * 2), -396 + k * 4, 1.3);
+  circ(0, -422, 2.2); ctx.restore();
+  // cabello liso brillante (tipo casco)
+  ctx.beginPath(); ctx.moveTo(-20, -404); ctx.bezierCurveTo(-24, -444, 24, -444, 20, -404); ctx.quadraticCurveTo(14, -424, 0, -426); ctx.quadraticCurveTo(-14, -424, -20, -404); ctx.closePath();
+  pintar(rellenoPelo({ hair: '#3b2a8f', hair2: '#7a5cff' }, -20, -444, 20, -404)); brillo(-5, -434, 8, 2.5, -.2);
 }
 
-// --- 5. Exploradora Abisal --------------------------------------------------
+// ---- 5. Marina ---------------------------------------------------------------------
 function dibujarDiver(char, p) {
-  // tanques
-  ctx.fillStyle = '#b45309'; rr(-62, -300, 34, 120, 14); ctx.fill(); rr(28, -300, 34, 120, 14); ctx.fill();
-  ctx.fillStyle = '#d97706'; ctx.fillRect(-62, -270, 34, 6); ctx.fillRect(28, -270, 34, 6);
-  piernas('#1f2f2e', '#0b1110', null);
-  ctx.fillStyle = '#4b5563'; rr(-44, -26, 40, 26, 6); ctx.fill(); rr(4, -26, 40, 26, 6); ctx.fill();
-  // traje
-  ctx.fillStyle = '#26413f'; rr(-56, -296, 112, 162, 26); ctx.fill();
-  ctx.fillStyle = char.accent; ctx.fillRect(-56, -220, 112, 6); ctx.fillRect(-56, -170, 112, 6);
-  ctx.fillStyle = '#9ca3af'; rr(-26, -262, 52, 30, 6); ctx.fill();
-  ctx.fillStyle = '#0b1110'; ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-  ctx.fillText(String(Math.floor(10935 + Math.sin(time) * 8)) + 'm', 0, -242);
-  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(10, -294, 46, 158);
-  // collar del casco
-  ctx.fillStyle = '#a16207'; rr(-44, -312, 88, 22, 10); ctx.fill();
-  brazo(-56, -280, p.armL, '#26413f', '#374151', 110, 30, null);
-  brazo(56, -280, p.armR, '#26413f', '#374151', 110, 30, () => {
-    ctx.fillStyle = '#111827'; rr(-8, -10, 16, 34, 4); ctx.fill(); circ(0, -12, 9, '#fef9c3');
+  peloColeta(char, true);
+  dibujarPiernas(char, p, '#101c22', '#0a1014', 34, false);
+  const c = p.cadera;
+  ctx.strokeStyle = char.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(c - 20, -214); ctx.lineTo(-10, -118); ctx.moveTo(c + 22, -214); ctx.lineTo(16, -118); ctx.stroke();
+  torso(char, p, '#101c22');
+  // paneles turquesa
+  ctx.save(); torsoPath(char, p, -214); ctx.clip();
+  ctx.fillStyle = char.accent; ctx.beginPath(); ctx.moveTo(-40, -350); ctx.lineTo(-24, -350); ctx.bezierCurveTo(-14, -320, -22, -290, -40, -260); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(40, -350); ctx.lineTo(24, -350); ctx.bezierCurveTo(14, -320, 22, -290, 40, -260); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // cremallera
+  ctx.strokeStyle = '#c0c7cc'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, -364); ctx.lineTo(c * .4, -230); ctx.stroke(); ctx.fillStyle = '#c0c7cc'; ctx.fillRect(-2, -356, 4, 7);
+  // reloj de profundidad
+  dibujarBrazo(char, p, -1, '#101c22', char.skin, 13, null);
+  const bR = dibujarBrazo(char, p, 1, '#101c22', char.skin, 13, () => {
+    ctx.fillStyle = '#1f2937'; rr(-5, -30, 10, 30, 3); ctx.fill(); circ(0, -32, 6, '#fef9c3');
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.rotate(1.05 + Math.sin(time * .8) * .2);
+    const haz = ctx.createLinearGradient(0, -32, 0, -230); haz.addColorStop(0, 'rgba(254,249,195,.4)'); haz.addColorStop(1, 'rgba(254,249,195,0)');
+    ctx.fillStyle = haz; ctx.beginPath(); ctx.moveTo(-3, -32); ctx.lineTo(-50, -230); ctx.lineTo(50, -230); ctx.lineTo(3, -32); ctx.closePath(); ctx.fill(); ctx.restore();
   });
-  // casco esférico
-  circ(0, -360, 60, 'rgba(160,220,230,.16)');
-  ctx.save(); ctx.beginPath(); ctx.arc(0, -360, 58, 0, Math.PI * 2); ctx.clip();
-  // cara dentro del casco
-  ctx.fillStyle = char.skin; rr(-32, -396, 64, 76, 24); ctx.fill();
-  ctx.fillStyle = char.hair; rr(-34, -404, 68, 24, 12); ctx.fill();
-  ojosBoca(char, p, { eyeY: -364, sep: 13, mouthY: -340, sinSudor: true });
-  // burbujas
-  ctx.restore();
-  ctx.strokeStyle = '#a16207'; ctx.lineWidth = 6; circ(0, -360, 60); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.beginPath(); ctx.ellipse(-26, -388, 14, 26, .5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#a16207'; circ(-60, -360, 9); ctx.fill(); circ(60, -360, 9); ctx.fill();
-  // linterna del casco con haz
-  ctx.fillStyle = '#374151'; rr(-12, -432, 24, 16, 4); ctx.fill();
-  circ(0, -424, 6, '#fef9c3');
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const ang = -.15 + Math.sin(time * .8) * .25;
-  ctx.translate(0, -424); ctx.rotate(ang);
-  const haz = ctx.createLinearGradient(0, 0, 250, 0); haz.addColorStop(0, 'rgba(254,249,195,.35)'); haz.addColorStop(1, 'rgba(254,249,195,0)');
-  ctx.fillStyle = haz; ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(250, -60); ctx.lineTo(250, 46); ctx.lineTo(0, 4); ctx.closePath(); ctx.fill();
-  ctx.restore();
-  for (let i = 0; i < 4; i++) { const k = (time * .6 + i * .25) % 1; circ(30 + Math.sin(time * 3 + i) * 6, -400 - k * 120, 3 + i, `rgba(200,240,255,${.6 * (1 - k)})`); }
+  cabeza(char, p);
+  peloColeta(char, false);
+  // gafas de buceo sobre la cabeza
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(-21, -428, 42, 4);
+  ctx.fillStyle = 'rgba(20,209,180,.55)'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; rr(-16, -436, 32, 11, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(-10, -433, 5, 2);
 }
 
-// --- 6. IA Lumen (holograma) ------------------------------------------------
+// ---- 6. LUMEN (holograma) --------------------------------------------------------------
 function dibujarHolo(char, p) {
-  // disco proyector
-  ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.ellipse(0, -6, 64, 14, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = char.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -8, 54, 10, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.ellipse(0, -6, 62, 13, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = char.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -8, 52, 9, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const cono = ctx.createLinearGradient(0, -10, 0, -420); cono.addColorStop(0, 'rgba(255,95,184,.28)'); cono.addColorStop(1, 'rgba(255,95,184,0)');
-  ctx.fillStyle = cono; ctx.beginPath(); ctx.moveTo(-54, -8); ctx.lineTo(-80, -430); ctx.lineTo(80, -430); ctx.lineTo(54, -8); ctx.closePath(); ctx.fill();
-  const flick = currentMood === 'crash' ? (Math.sin(time * 37) > .2 ? .35 : 1) : (.82 + .18 * Math.sin(time * 23));
+  const cono = ctx.createLinearGradient(0, -10, 0, -460); cono.addColorStop(0, 'rgba(255,95,184,.26)'); cono.addColorStop(1, 'rgba(255,95,184,0)');
+  ctx.fillStyle = cono; ctx.beginPath(); ctx.moveTo(-52, -8); ctx.lineTo(-80, -470); ctx.lineTo(80, -470); ctx.lineTo(52, -8); ctx.closePath(); ctx.fill();
+  const flick = currentMood === 'crash' ? (Math.sin(time * 37) > .2 ? .35 : 1) : (.85 + .15 * Math.sin(time * 23));
   const glitch = (currentMood === 'crash' || Math.sin(time * 2.1) > .985) ? (rnd(Math.floor(time * 20)) - .5) * 18 : 0;
-  ctx.globalAlpha = flick; ctx.translate(glitch, -20 + Math.sin(time * 2) * 6);
-  ctx.strokeStyle = char.accent; ctx.fillStyle = 'rgba(255,95,184,.12)'; ctx.lineWidth = 2.5;
-  // cuerpo de alambre
-  rr(-50, -290, 100, 150, 30); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-26, -140); ctx.lineTo(-20, -20); ctx.moveTo(26, -140); ctx.lineTo(20, -20); ctx.stroke();
-  for (let y = -280; y < -150; y += 16) { ctx.globalAlpha = flick * .35; ctx.beginPath(); ctx.moveTo(-46, y); ctx.lineTo(46, y); ctx.stroke(); }
-  ctx.globalAlpha = flick;
-  // núcleo
-  const pulso = 10 + Math.sin(time * 5) * 3; circ(0, -230, pulso, 'rgba(255,255,255,.85)'); glow(0, -230, 44, 'rgba(255,95,184,A)', .7);
-  // brazos de luz
-  for (const [sx, a] of [[-50, p.armL], [50, p.armR]]) { ctx.save(); ctx.translate(sx, -276); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 104); ctx.stroke(); circ(0, 108, 7); ctx.stroke(); ctx.restore(); }
-  // cabeza
-  ctx.beginPath(); ctx.ellipse(0, -350, 38, 44, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.globalAlpha = flick * .4; ctx.beginPath(); ctx.ellipse(0, -350, 38, 14, 0, 0, Math.PI * 2); ctx.moveTo(0, -394); ctx.lineTo(0, -306); ctx.stroke(); ctx.globalAlpha = flick;
-  ctx.fillStyle = '#fff'; const oy = currentMood === 'win' ? 4 : currentMood === 'crash' ? 9 : p.blink ? 2 : 6;
-  rr(-22, -360 - oy / 2, 14, oy, 2); ctx.fill(); rr(8, -360 - oy / 2, 14, oy, 2); ctx.fill();
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath();
-  if (currentMood === 'win') ctx.arc(0, -334, 9, .1 * Math.PI, .9 * Math.PI); else if (currentMood === 'crash') { ctx.moveTo(-10, -330); ctx.lineTo(-4, -336); ctx.lineTo(2, -330); ctx.lineTo(8, -336); } else { ctx.moveTo(-8, -332); ctx.lineTo(8, -332); }
-  ctx.stroke();
-  // líneas de escaneo horizontales
-  ctx.globalAlpha = .18; ctx.fillStyle = char.accent;
-  for (let y = -420; y < 0; y += 7) ctx.fillRect(-90, y + ((time * 30) % 7), 180, 1.5);
+  ctx.globalAlpha = flick; ctx.translate(glitch, -14 + Math.sin(time * 2) * 5);
+  HOLO = true;
+  // melena de luz que se deshace en partículas
+  ctx.strokeStyle = 'rgba(255,150,210,.7)'; ctx.lineWidth = 1.2;
+  for (let i = 0; i < 14; i++) { const x0 = -18 + i * 2.8, s = Math.sin(time * 2 + i * .5) * 6; ctx.beginPath(); ctx.moveTo(x0, -428); ctx.bezierCurveTo(x0 - 16, -400, x0 - 8 + s, -350, x0 * 1.4 + s, -300 - (i % 3) * 8); ctx.stroke(); }
+  for (let i = 0; i < 16; i++) { const k = (time * .5 + rnd(i)) % 1; circ(-30 + rnd(i + 3) * 60 + Math.sin(time + i) * 8, -300 + k * 40, 1.4, `rgba(255,200,230,${1 - k})`); }
+  dibujarPiernas(char, p, '', '', 26, true);
+  torso(char, p, '');
+  ctx.strokeStyle = 'rgba(255,140,205,.35)'; for (let y = -350; y < -220; y += 12) { ctx.beginPath(); ctx.moveTo(-26, y); ctx.lineTo(26, y); ctx.stroke(); }
+  dibujarBrazo(char, p, -1, '', '', 11, null);
+  dibujarBrazo(char, p, 1, '', '', 11, () => { circ(0, -24, 7, 'rgba(255,255,255,.8)'); glow(0, -24, 30, 'rgba(255,95,184,A)', .6); });
+  cabeza(char, p, { sinNariz: true });
+  HOLO = false;
+  const pulso = 6 + Math.sin(time * 5) * 2; circ(0, -320, pulso, 'rgba(255,255,255,.85)'); glow(0, -320, 36, 'rgba(255,95,184,A)', .7);
+  ctx.globalAlpha = .16; ctx.fillStyle = char.accent;
+  for (let y = -460; y < 0; y += 7) ctx.fillRect(-80, y + ((time * 30) % 7), 160, 1.4);
   ctx.restore();
 }
 
-const DIBUJO = { nova: dibujarNova, astro: dibujarAstro, quark: dibujarQuark, bot: dibujarBot, alien: dibujarAlien, diver: dibujarDiver, holo: dibujarHolo };
+const DIBUJO = { nova: dibujarNova, astro: dibujarAstro, pilot: dibujarPilot, kai: dibujarKai, alien: dibujarAlien, diver: dibujarDiver, holo: dibujarHolo };
 
 function drawCharacter(char,cx,cy,scale,isSpotlight){ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);const pose=poseDe(char);const phase=pose.phase;
-ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.ellipse(0,0,74,16,0,0,Math.PI*2);ctx.fill();
-if(isSpotlight){const spot=ctx.createRadialGradient(0,-210,10,0,-210,260);spot.addColorStop(0,char.accent+'45');spot.addColorStop(1,'transparent');ctx.fillStyle=spot;ctx.beginPath();ctx.arc(0,-210,260,0,Math.PI*2);ctx.fill();}
+ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.ellipse(0,0,64,13,0,0,Math.PI*2);ctx.fill();
+if(isSpotlight){const spot=ctx.createRadialGradient(0,-230,10,0,-230,280);spot.addColorStop(0,char.accent+'45');spot.addColorStop(1,'transparent');ctx.fillStyle=spot;ctx.beginPath();ctx.arc(0,-230,280,0,Math.PI*2);ctx.fill();}
 ctx.save();ctx.translate(0,pose.bobY);ctx.rotate(pose.tilt);
 // luz de borde (rim light) del color del personaje
-ctx.shadowColor=char.accent+'aa';ctx.shadowBlur=18;ctx.shadowOffsetX=6;
+ctx.shadowColor=char.accent+'99';ctx.shadowBlur=14;ctx.shadowOffsetX=4;
 (DIBUJO[char.kind]||dibujarNova)(char,pose);
 ctx.restore();
 ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;
-const badgeY=-460+Math.sin(phase)*4;ctx.fillStyle='rgba(10,14,22,.88)';ctx.strokeStyle=char.accent;ctx.lineWidth=2;drawRoundedRect(-72,badgeY-22,144,28,6);ctx.fill();ctx.stroke();ctx.fillStyle=char.accent;ctx.font='bold 12px "JetBrains Mono", monospace';ctx.textAlign='center';ctx.fillText(char.ticker,0,badgeY-4);ctx.restore();}
-
+const badgeY=-482+Math.sin(phase)*4;ctx.fillStyle='rgba(10,14,22,.88)';ctx.strokeStyle=char.accent;ctx.lineWidth=2;drawRoundedRect(-72,badgeY-22,144,28,6);ctx.fill();ctx.stroke();ctx.fillStyle=char.accent;ctx.font='bold 12px "JetBrains Mono", monospace';ctx.textAlign='center';ctx.fillText(char.ticker,0,badgeY-4);ctx.restore();}
 // ===================================================================
 // ESCENARIOS  — firma: (t, mood, W, H, piso)
 // ===================================================================
@@ -883,16 +986,16 @@ const ESCENARIOS = {
 window.ESCENARIOS = ESCENARIOS;
 
 const INFO_ESC = {
-  laboratorio: ['Laboratorio', 'Pizarra con fórmulas, pantalla con ADN girando, frascos que brillan y luces de techo. Base de la Dra. Nova y el Prof. Quark.', ['nova', 'quark']],
-  estacion: ['Estación espacial', 'Ventana redonda con la Tierra girando, paneles de luces y objetos flotando en gravedad cero.', ['astro', 'bot']],
-  marte: ['Marte', 'Cielo color caramelo, dos lunas, Olympus Mons, remolino de polvo y un rover cruzando a lo lejos.', ['astro', 'bot', 'alien']],
-  agujero: ['Agujero negro', 'Disco de acreción girando, anillo de fotones y estrellas arrastradas hacia el centro, visto desde una plataforma.', ['quark', 'alien']],
+  laboratorio: ['Laboratorio', 'Pizarra con fórmulas, pantalla con ADN girando, frascos que brillan y luces de techo. Base de la Dra. Nova y el Dr. Kai.', ['nova', 'kai']],
+  estacion: ['Estación espacial', 'Ventana redonda con la Tierra girando, paneles de luces y objetos flotando en gravedad cero.', ['astro', 'pilot']],
+  marte: ['Marte', 'Cielo color caramelo, dos lunas, Olympus Mons, remolino de polvo y un rover cruzando a lo lejos.', ['astro', 'pilot', 'alien']],
+  agujero: ['Agujero negro', 'Disco de acreción girando, anillo de fotones y estrellas arrastradas hacia el centro, visto desde una plataforma.', ['kai', 'alien']],
   sistema: ['Sistema solar', 'Sol con resplandor, 8 planetas en órbita a su velocidad relativa, Saturno con anillos y cinturón de asteroides.', ['nova', 'alien', 'holo']],
   oceano: ['Océano profundo', 'Rayos de luz, nieve marina, medusas bioluminiscentes, pez abisal con señuelo y fumarolas en el fondo.', ['diver']],
   celula: ['Microscopio', 'Células que respiran, doble hélice gigante y virus girando, con el borde del ocular y aumento × 40,000.', ['nova', 'holo']],
-  volcan: ['Volcán', 'Cráter de lava, ríos que corren, piedras incandescentes, columna de ceniza y rayos en modo peligro.', ['diver', 'bot']],
+  volcan: ['Volcán', 'Cráter de lava, ríos que corren, piedras incandescentes, columna de ceniza y rayos en modo peligro.', ['diver', 'pilot']],
   luna: ['La Luna', 'Tierra en el cielo, cráteres, módulo lunar y huellas en el polvo gris.', ['astro']],
-  observatorio: ['Observatorio', 'Aurora verde y violeta, vía láctea, estrella fugaz y cúpula con telescopio.', ['quark', 'alien']],
+  observatorio: ['Observatorio', 'Aurora verde y violeta, vía láctea, estrella fugaz y cúpula con telescopio.', ['kai', 'alien']],
 };
 
 const CURIOSIDADES = {
@@ -1060,7 +1163,7 @@ ORDEN_ESC.forEach((k) => { const b = document.createElement('button'); b.dataset
 function marcar(grupo, btn) { document.querySelectorAll(grupo).forEach((b) => b.classList.remove('active')); if (btn) btn.classList.add('active'); }
 document.querySelectorAll('#charButtons button').forEach((btn) => btn.addEventListener('click', () => {
   marcar('#charButtons button', btn); marcar('#sceneButtons button'); selectedScene = null; selectedChar = btn.dataset.char;
-  if (selectedChar === 'all') { infoTitle.textContent = 'Elenco oficial — 7 exploradores de la ciencia'; infoDesc.textContent = 'Siluetas limpias con luz de borde cian sobre fondo azul noche, grano fino y movimiento constante. Hermano visual de Behind The Dollar.'; }
+  if (selectedChar === 'all') { infoTitle.textContent = 'Elenco oficial — 7 rostros de la ciencia'; infoDesc.textContent = 'Glamour sci-fi: figuras adultas estilizadas, vestuario entallado, luz de borde del color de cada personaje y movimiento constante. Atractivo sin desnudos, apto para monetizar.'; }
   else { const c = CAST[Number(selectedChar)]; infoTitle.textContent = `${c.name} — ${c.role}`; infoDesc.textContent = c.desc; }
 }));
 sceneBtns.addEventListener('click', (e) => {
