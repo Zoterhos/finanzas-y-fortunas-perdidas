@@ -15,27 +15,25 @@ El texto de las frases es el del guion y es el que sale en los subtítulos.
 Isaac Newton explained gravity.
 In 1720, the stock market taught him a lesson about falling.
 
-## estratega: normal $2,000,000 [oficina] ! GONE
+## nuevo rico: euforia $1,000,000 > $1,500,000 [bolsa]
 London had gone wild for the South Sea Company and its promise of riches from South American trade.
 
-## estratega: euforia $2,000,000 > $2,500,000 [tienda]
-<!-- saldo: estratega: sube un 25 % (la escena cuenta una ganancia) -->
+## estratega: euforia $2,000,000 > $2,500,000 + nuevo rico: euforia $1,500,000 > $3,000,000 [tienda]
 Newton bought early, sold, and walked away with a solid profit.
 Then he watched his friends keep getting richer.
 
-## estafador: euforia $6,000,000 > $6,500,000 + estratega: panico $2,500,000 > $2,000,000 [bolsa]
-<!-- saldo: estratega: baja un 20 % (la escena cuenta una pérdida); estafador: se queda lo que pierde la víctima -->
+## estratega: normal suda $2,500,000 + nuevo rico: euforia $3,000,000 > $4,000,000 [bolsa]
 The shares kept climbing, and staying out started to feel like losing.
 So the greatest mind of his age jumped back in, near the top.
 
-## estratega: normal $2,000,000 [oficina]
+## estratega: panico $2,500,000 > $500,000 + nuevo rico: panico $4,000,000 > $800,000 [ruina]
 Within months, the bubble burst.
 Newton reportedly lost a fortune, far more than he first made.
 
-## estratega: normal $2,000,000 [lounge]
+## estratega: panico abatido $500,000 [lounge]
 He is said to have admitted that he could calculate the motions of the heavens, but not the madness of people.
 
-## estratega: normal $2,000,000 [tienda]
+## estratega: normal $500,000 [oficina]
 Watching others win is the most expensive feeling in finance.
 * BEHIND THE DOLLAR
 Stay tuned to Behind The Dollar for more stories on wealth and human nature.
