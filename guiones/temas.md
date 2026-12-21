@@ -3,6 +3,8 @@
 La tarea diaria lee este archivo antes de escribir. Regla: no repetir un tema usado ni
 su ángulo central; alternar categorías (no dos guiones seguidos de la misma categoría).
 Al escribir un guion nuevo, pasar su idea de "Banco de ideas" a "Usados".
+También usados fuera del repo (lote del 21-dic): dinero "seguro" que pierde contra la inflación · pagar solo el mínimo de la tarjeta.
+Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otro de máx. 75 s (~160-175 palabras). Reglas de MIKE: títulos largos de alta identificación, 4 tiempos implícitos (gancho, punto ciego, consecuencia en números/tiempo, regla mental + cierre), sin [ ] ni ( ).
 
 ## Usados
 
@@ -22,16 +24,13 @@ Al escribir un guion nuevo, pasar su idea de "Banco de ideas" a "Usados".
 | 12 | Lifestyle Creep | estilo de vida | gastos que suben con el sueldo |
 | 13 | The Lottery Curse | golpes de suerte | ganadores de lotería que quiebran |
 | 14 | The Family Bank | familia | préstamo a un familiar que rompe la familia |
-
-## Pendiente de voz
-
-- guiones/pendientes/newtons-bubble.txt: "Newton's Bubble" (historia: Isaac Newton y la burbuja de los Mares del Sur, envidia de ver ganar a otros). Escrito el 2026-12-20, sin voz por falta de créditos de ElevenLabs. Usarlo como siguiente video cuando haya créditos (no reescribir el tema).
+| 15 | Why Watching Others Get Rich Makes Smart People Reckless (Newton's Bubble) | historia | Newton y la burbuja de los Mares del Sur: la envidia de ver ganar a otros |
 
 ## Banco de ideas (por categoría)
 
 - historia: Tulip mania (1637, burbuja de tulipanes) · el crash de 1929 y los que compraban a crédito
 - deportistas y famosos: atletas que ganan millones y quiebran tras retirarse · estrellas infantiles y el dinero que manejaron otros
-- psicología: el costo hundido (seguir apostando para "recuperar") · la trampa de compararse con el vecino · por qué los ricos discretos odian las deudas
+- psicología: el costo hundido (seguir apostando para "recuperar") · por qué los ricos discretos odian las deudas
 - estafas: el falso gurú de trading en redes · estafas románticas que vacían cuentas · fraude de inversión "garantizada" con afinidad (iglesia, comunidad)
 - negocios caídos: empresa gigante que ignoró el cambio tecnológico · franquicia que parecía segura · restaurante soñado que quema los ahorros
 - bancos y sistema: corrida bancaria (cómo un rumor quiebra un banco) · el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
