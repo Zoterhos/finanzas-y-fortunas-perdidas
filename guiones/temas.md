@@ -25,6 +25,7 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 13 | The Lottery Curse | golpes de suerte | ganadores de lotería que quiebran |
 | 14 | The Family Bank | familia | préstamo a un familiar que rompe la familia |
 | 15 | Why Watching Others Get Rich Makes Smart People Reckless (Newton's Bubble) | historia | Newton y la burbuja de los Mares del Sur: la envidia de ver ganar a otros |
+| 16 | Why Your Neighbor's New Truck Feels Like Your Problem | psicología | compararse con el vecino: comprar a crédito para no quedarse atrás |
 
 ## Banco de ideas (por categoría)
 
