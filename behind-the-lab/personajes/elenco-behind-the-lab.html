@@ -237,43 +237,68 @@ function torsoPath(char, p, abajo, extraHi) {
   ctx.moveTo(-B.cuello - 3, -366);
   ctx.quadraticCurveTo(-B.sw + 2, -366, -B.sw - 2, -350);
   if (f) {
-    ctx.bezierCurveTo(-B.sw - 4, -332, -B.sw + 1, -312, -B.wa - 3 + c * .3, -290);
-    ctx.bezierCurveTo(-B.wa - 1 + c * .5, -276, -hi + c, -262, -hi + c, -236);
+    ctx.bezierCurveTo(-B.sw - 6, -342, -B.sw - 10, -328, -B.sw - 8, -314);
+    ctx.bezierCurveTo(-B.sw - 6, -302, -B.wa - 6 + c * .3, -298, -B.wa - 3 + c * .3, -288);
+    ctx.bezierCurveTo(-B.wa - 1 + c * .5, -272, -hi + c, -258, -hi + c, -230);
   } else {
     ctx.bezierCurveTo(-B.sw, -320, -B.wa - 6, -300, -B.wa, -276);
     ctx.lineTo(-hi + c, -236);
   }
-  ctx.quadraticCurveTo(-hi + c, abajo + 2, -hi * .5 + c, abajo); ctx.lineTo(hi * .5 + c, abajo); ctx.quadraticCurveTo(hi + c, abajo + 2, hi + c, -236);
+  const hy = f ? -230 : -236, bx = f ? .62 : .5;
+  ctx.quadraticCurveTo(-hi + c, abajo - (f ? 4 : -2), -hi * bx + c, abajo); ctx.lineTo(hi * bx + c, abajo); ctx.quadraticCurveTo(hi + c, abajo - (f ? 4 : -2), hi + c, hy);
   if (f) {
-    ctx.bezierCurveTo(hi + c, -262, B.wa + 1 + c * .5, -276, B.wa + 3 + c * .3, -290);
-    ctx.bezierCurveTo(B.sw - 1, -312, B.sw + 4, -332, B.sw + 2, -350);
+    ctx.bezierCurveTo(hi + c, -258, B.wa + 1 + c * .5, -272, B.wa + 3 + c * .3, -288);
+    ctx.bezierCurveTo(B.wa + 6 + c * .3, -298, B.sw + 6, -302, B.sw + 8, -314);
+    ctx.bezierCurveTo(B.sw + 10, -328, B.sw + 6, -342, B.sw + 2, -350);
   } else {
     ctx.lineTo(B.wa, -276); ctx.bezierCurveTo(B.wa + 6, -300, B.sw, -320, B.sw + 2, -350);
   }
   ctx.quadraticCurveTo(B.sw - 2, -366, B.cuello + 3, -366);
   ctx.closePath();
 }
+// Une los muslos con la cadera sin la línea del borde inferior del torso.
+function unirPiernas(char, p, color) {
+  const c = p.cadera, prev = CONTORNO; CONTORNO = false;
+  ctx.save(); ctx.shadowColor = 'transparent'; ctx.beginPath(); ctx.rect(-80, -224, 160, 60); ctx.clip();
+  for (const [hx, kx] of [[c - 19, -8], [c + 19, 11]]) limb(hx, -222, hx + (kx - hx) * .35, -222 + 108 * .35, 36, 30, color);
+  ctx.restore(); CONTORNO = prev;
+}
 function torso(char, p, color, abajo, extraHi) {
-  torsoPath(char, p, abajo || -214, extraHi);
+  torsoPath(char, p, abajo || (char.sex === 'f' ? -202 : -214), extraHi);
   if (!HOLO && typeof color === 'string') { const g = ctx.createLinearGradient(-50, 0, 50, 0); g.addColorStop(0, color); g.addColorStop(.62, color); g.addColorStop(1, sombra(color)); pintar(g); }
   else pintar(color);
 }
 function aclarar(hex) { const n = parseInt(hex.slice(1), 16), f = (v) => Math.min(255, v + (255 - v) * .35) | 0; return `rgb(${f(n >> 16 & 255)},${f(n >> 8 & 255)},${f(n & 255)})`; }
-// Busto femenino con volumen (siempre bajo ropa).
-function busto(char, color, o = {}) {
+// Busto femenino integrado en la silueta del torso: solo luz, sombra y la
+// línea inferior, como en la animación 2D. Siempre bajo la ropa.
+function busto(char, p, color, o = {}) {
   if (char.sex !== 'f') return;
-  const y = -326 + (o.dy || 0), rx = o.rx || 15.5, ry = o.ry || 14;
+  const y = -325 + (o.dy || 0);
   ctx.save(); ctx.shadowColor = 'transparent';
+  torsoPath(char, p, -202); ctx.clip();
+  if (HOLO) {
+    ctx.strokeStyle = 'rgba(255,170,220,.9)'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 36, y - 2); ctx.bezierCurveTo(s * 32, y + 15, s * 11, y + 21, s * 2, y + 9); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(0, y - 10); ctx.quadraticCurveTo(1.5, y - 2, 0, y + 6); ctx.stroke();
+    ctx.restore(); return;
+  }
   for (const s of [-1, 1]) {
-    ctx.beginPath(); ctx.ellipse(s * 12, y, rx, ry, s * .2, 0, Math.PI * 2);
-    if (HOLO) pintar(); else { const g = ctx.createRadialGradient(s * 7, y - 6, 1, s * 11, y + 1, rx * 1.15); g.addColorStop(0, aclarar(color)); g.addColorStop(.55, color); g.addColorStop(1, sombra(color)); pintar(g); }
+    // sombra bajo el busto (media luna)
+    ctx.fillStyle = 'rgba(0,0,0,.30)'; ctx.beginPath();
+    ctx.moveTo(s * 37, y); ctx.bezierCurveTo(s * 34, y + 16, s * 12, y + 22, s * 2, y + 10);
+    ctx.lineTo(s * 2, y + 18); ctx.bezierCurveTo(s * 12, y + 29, s * 35, y + 25, s * 39, y + 8); ctx.closePath(); ctx.fill();
+    // volumen: luz arriba y hacia fuera
+    const g = ctx.createRadialGradient(s * 15, y - 8, 1, s * 16, y - 2, 21);
+    g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(.45, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(s * 16, y - 2, 21, 19, 0, 0, Math.PI * 2); ctx.fill();
+    // borde interior en sombra hacia el centro
+    const g2 = ctx.createLinearGradient(s * 2, 0, s * 9, 0); g2.addColorStop(0, 'rgba(0,0,0,.22)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g2; ctx.fillRect(s > 0 ? 0 : -9, y - 12, 9, 22);
+    // línea inferior (pliegue) en tinta
+    ctx.strokeStyle = 'rgba(10,7,18,.75)'; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(s * 34, y + 6); ctx.bezierCurveTo(s * 28, y + 17, s * 12, y + 20, s * 3, y + 10); ctx.stroke();
   }
-  if (!HOLO) {
-    ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 1.2;
-    for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 11, y, rx, ry, s * .18, Math.PI * .15, Math.PI * .85); ctx.stroke(); }
-    ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.moveTo(0, y - 6); ctx.quadraticCurveTo(1, y, 0, y + 6); ctx.stroke();
-    ctx.globalAlpha = .25; ctx.fillStyle = '#fff'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 8, y - 6, 4, 2, s * -.4, 0, Math.PI * 2); ctx.fill(); }
-  }
+  if (o.escote !== false) { ctx.strokeStyle = 'rgba(10,7,18,.45)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(0, y - 9); ctx.quadraticCurveTo(1.2, y - 1, 0, y + 6); ctx.stroke(); }
   ctx.restore();
 }
 function sombra(hex) { // oscurece un color #rrggbb
@@ -414,7 +439,7 @@ function dibujarNova(char, p) {
   peloOndas(char, true);
   dibujarPiernas(char, p, '#111827', '#0a0a0f', 26, true);
   torso(char, p, '#0d1117');
-  busto(char, '#1a2130');
+  busto(char, p, '#1a2130');
   // bata entallada con faldón
   const c = p.cadera;
   for (const s of [-1, 1]) {
@@ -473,7 +498,8 @@ function dibujarPilot(char, p) {
   peloBob(char, true);
   dibujarPiernas(char, p, '#0e0a18', '#16101f', 90, true);
   torso(char, p, '#120c1e');
-  busto(char, '#22173a');
+  unirPiernas(char, p, '#0e0a18');
+  busto(char, p, '#22173a');
   // costuras de luz
   const c = p.cadera, pul = .6 + .4 * Math.sin(time * 3);
   ctx.strokeStyle = `rgba(178,107,255,${pul})`; ctx.lineWidth = 1.8;
@@ -537,23 +563,19 @@ function dibujarAlien(char, p) {
   const g = ctx.createLinearGradient(-40, 0, 40, 0); g.addColorStop(0, '#eef2fb'); g.addColorStop(.45, '#b9c3dc'); g.addColorStop(.7, '#e3e8f5'); g.addColorStop(1, '#6f7894'); pintar(g);
   // brillo que recorre la tela
   if (!HOLO) { ctx.save(); ctx.clip(); const k = ((time * .35) % 1.4) - .2; ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(-60 + k * 120, -300); ctx.lineTo(-48 + k * 120, -300); ctx.lineTo(-88 + k * 120, 0); ctx.lineTo(-100 + k * 120, 0); ctx.closePath(); ctx.fill(); ctx.restore(); }
-  // corpiño con escote en V profundo
-  torsoPath(char, p, -232); ctx.save(); ctx.clip();
-  ctx.fillStyle = char.skin; ctx.fillRect(-60, -380, 120, 160);
-  ctx.beginPath(); ctx.moveTo(-40, -300); ctx.lineTo(40, -300); ctx.lineTo(40, -220); ctx.lineTo(-40, -220); ctx.closePath();
-  const gb = ctx.createLinearGradient(-40, 0, 40, 0); gb.addColorStop(0, '#e8edf8'); gb.addColorStop(.5, '#aeb9d6'); gb.addColorStop(1, '#5f6886'); pintar(gb);
-  ctx.restore();
-  busto(char, char.skin, { dy: -1 });
-  // copas plateadas que cubren, dejando el escote en V
-  for (const sd of [-1, 1]) {
-    ctx.beginPath(); ctx.moveTo(sd * 2, -300); ctx.lineTo(sd * 3, -312);
-    ctx.quadraticCurveTo(sd * 9, -330, sd * 14, -344); ctx.lineTo(sd * 18, -348);
-    ctx.bezierCurveTo(sd * 30, -340, sd * 30, -316, sd * 22, -300); ctx.closePath();
-    const gc = ctx.createLinearGradient(sd * 2, -345, sd * 28, -300); gc.addColorStop(0, '#f4f7fd'); gc.addColorStop(.5, '#c3cce3'); gc.addColorStop(1, '#6d7693'); pintar(gc);
+  // corpiño plateado con escote en V profundo
+  torsoPath(char, p, -232);
+  const gb = ctx.createLinearGradient(-40, 0, 40, 0); gb.addColorStop(0, '#eef2fb'); gb.addColorStop(.5, '#b4bfda'); gb.addColorStop(1, '#5f6886'); pintar(gb);
+  busto(char, p, '#b4bfda', { escote: false });
+  ctx.beginPath(); ctx.moveTo(-16, -356); ctx.quadraticCurveTo(-4, -336, 0, -304); ctx.quadraticCurveTo(4, -336, 16, -356); ctx.quadraticCurveTo(0, -361, -16, -356); ctx.closePath(); pintar(char.skin);
+  if (!HOLO) {
+    ctx.save(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(40,20,90,.55)'; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-1, -309); ctx.quadraticCurveTo(-6, -316, -7, -330); ctx.moveTo(1, -309); ctx.quadraticCurveTo(6, -316, 7, -330); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(-9, -340, 3, 6, .3, 0, Math.PI * 2); ctx.ellipse(9, -340, 3, 6, -.3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
-  if (!HOLO) { ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-3, -313); ctx.quadraticCurveTo(-9, -330, -14, -344); ctx.moveTo(3, -313); ctx.quadraticCurveTo(9, -330, 14, -344); ctx.stroke(); }
   // tirantes y cinturón de luz
-  ctx.strokeStyle = '#dfe5f3'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-16, -347); ctx.lineTo(-10, -366); ctx.moveTo(16, -347); ctx.lineTo(10, -366); ctx.stroke();
+  ctx.strokeStyle = '#dfe5f3'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-17, -355); ctx.lineTo(-10, -366); ctx.moveTo(17, -355); ctx.lineTo(10, -366); ctx.stroke();
   const pul = .6 + .4 * Math.sin(time * 3);
   ctx.strokeStyle = `rgba(45,225,194,${pul})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-13 + c * .3, -290); ctx.quadraticCurveTo(0, -285 + c * .2, 13 + c * .3, -290); ctx.stroke();
   circ(c * .3, -287, 3.5, '#eafffb'); glow(c * .3, -287, 22, 'rgba(45,225,194,A)', .6 * pul);
@@ -591,7 +613,8 @@ function dibujarDiver(char, p) {
   const c = p.cadera;
   ctx.strokeStyle = char.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(c - 20, -214); ctx.lineTo(-10, -118); ctx.moveTo(c + 22, -214); ctx.lineTo(16, -118); ctx.stroke();
   torso(char, p, '#101c22');
-  busto(char, '#17282f');
+  unirPiernas(char, p, '#101c22');
+  busto(char, p, '#17282f', { escote: false });
   // paneles turquesa
   ctx.save(); torsoPath(char, p, -214); ctx.clip();
   ctx.fillStyle = char.accent; ctx.beginPath(); ctx.moveTo(-40, -350); ctx.lineTo(-24, -350); ctx.bezierCurveTo(-14, -320, -22, -290, -40, -260); ctx.closePath(); ctx.fill();
@@ -633,7 +656,7 @@ function dibujarHolo(char, p) {
   for (let i = 0; i < 16; i++) { const k = (time * .5 + rnd(i)) % 1; circ(-30 + rnd(i + 3) * 60 + Math.sin(time + i) * 8, -300 + k * 40, 1.4, `rgba(255,200,230,${1 - k})`); }
   dibujarPiernas(char, p, '', '', 26, true);
   torso(char, p, '');
-  busto(char, '', { rx: 14, ry: 12.5 });
+  busto(char, p, '');
   ctx.strokeStyle = 'rgba(255,140,205,.3)'; for (let y = -300; y < -220; y += 12) { ctx.beginPath(); ctx.moveTo(-24, y); ctx.lineTo(24, y); ctx.stroke(); }
   dibujarBrazo(char, p, -1, '', '', 11, null);
   dibujarBrazo(char, p, 1, '', '', 11, () => { circ(0, -24, 7, 'rgba(255,255,255,.8)'); glow(0, -24, 30, 'rgba(255,95,184,A)', .6); });
