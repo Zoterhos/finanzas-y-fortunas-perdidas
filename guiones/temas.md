@@ -26,17 +26,19 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 14 | The Family Bank | familia | préstamo a un familiar que rompe la familia |
 | 15 | Why Watching Others Get Rich Makes Smart People Reckless (Newton's Bubble) | historia | Newton y la burbuja de los Mares del Sur: la envidia de ver ganar a otros |
 | 16 | Why Your Neighbor's New Truck Feels Like Your Problem | psicología | compararse con el vecino: comprar a crédito para no quedarse atrás |
+| 17 | What Happens When You Buy the Most House You Can Afford | inmuebles | aprobación del banco no es capacidad de pago: la casa que se come el margen |
+| 18 | Why You Keep Paying for a Decision You Already Regret | psicología | costo hundido: seguir metiendo dinero para no admitir la pérdida |
 
 ## Banco de ideas (por categoría)
 
 - historia: Tulip mania (1637, burbuja de tulipanes) · el crash de 1929 y los que compraban a crédito
 - deportistas y famosos: atletas que ganan millones y quiebran tras retirarse · estrellas infantiles y el dinero que manejaron otros
-- psicología: el costo hundido (seguir apostando para "recuperar") · por qué los ricos discretos odian las deudas
+- psicología: por qué los ricos discretos odian las deudas
 - estafas: el falso gurú de trading en redes · estafas románticas que vacían cuentas · fraude de inversión "garantizada" con afinidad (iglesia, comunidad)
 - negocios caídos: empresa gigante que ignoró el cambio tecnológico · franquicia que parecía segura · restaurante soñado que quema los ahorros
 - bancos y sistema: corrida bancaria (cómo un rumor quiebra un banco) · el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
 - familia: divorcio y división de fortunas · ser el "banco" de todo el mundo
-- inmuebles: comprar la casa más cara que el sueldo aguanta · flipping de casas en la cima del mercado · el casero accidental
+- inmuebles: flipping de casas en la cima del mercado · el casero accidental
 - cripto y modas: comprar en la euforia de una moneda nueva · NFT y activos de moda que valen cero
 - hábitos que construyen: el interés compuesto contado como historia · el millonario de al lado (sueldo normal, patrimonio alto) · el fondo de emergencia que salva un negocio
 - seguros y riesgos: el negocio sin seguro que un incendio borra · la salud como el gasto que nadie presupuesta
