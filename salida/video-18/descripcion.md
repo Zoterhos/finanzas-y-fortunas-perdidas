@@ -2,7 +2,7 @@ Most people know the feeling of staying too long. The bad movie you finish becau
 
 Chapters:
 0:00 The Hook
-0:18 The Fall
+0:18 The Pattern
 0:37 The Lesson
 
 Subscribe to Behind The Dollar for more stories from the shadows of finance.

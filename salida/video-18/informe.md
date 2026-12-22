@@ -1,7 +1,7 @@
 # Informe de subtítulos
 
 - Video: video-18
-- Escenas: 9 (de salida/video-18/escenas.md)
+- Escenas: 10 (de salida/video-18/escenas.md)
 - Tiempos: alineación forzada (MMS) del texto del guion
 - Control cruzado: Whisper: 170 palabras oídas
 - Palabras del guion: 169
@@ -12,10 +12,10 @@
 - Fin del último bloque: 66.50 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: SUNK / COST
-- Planos: 24
-- Transiciones usadas: flash ×1, iris ×2, parallax ×5, persiana ×5, sombra ×4, whip ×6
+- Planos: 25
+- Transiciones usadas: flash ×3, iris ×3, parallax ×5, persiana ×2, sombra ×5, whip ×6
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 30 s, metadatos y miniaturas 10 s, render 136 s, mezcla y comprobaciones 9 s
+- Tiempos por paso: escenas 0 s, subtítulos 20 s, metadatos y miniaturas 2 s, render 101 s, mezcla y comprobaciones 8 s
 
 ## Errores (0)
 
@@ -27,5 +27,5 @@
 
 ## Saldos por personaje
 
-- estratega: $400,000 (escena 1) → $320,000 (escena 2) → $400,000 (escena 4) → $800,000 (escena 5) → $640,000 (escena 8)
-- banquero: $10,000,000 (escena 4)
+- visionario: $200,000 (escena 1) → $150,000 (escena 2) → $100,000 (escena 4) → $40,000 (escena 6)
+- estratega: $400,000 (escena 7) → $380,000 (escena 9) → $450,000 (escena 10)
