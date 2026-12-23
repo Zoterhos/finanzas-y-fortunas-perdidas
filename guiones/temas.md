@@ -29,6 +29,7 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 17 | What Happens When You Buy the Most House You Can Afford | inmuebles | aprobación del banco no es capacidad de pago: la casa que se come el margen |
 | 18 | Why You Keep Paying for a Decision You Already Regret | psicología | costo hundido: seguir metiendo dinero para no admitir la pérdida |
 | 19 | What Happens When You Cancel the Insurance You Never Use | seguros y riesgos | asimetría: confundir un pasado tranquilo con seguridad; el incendio que borra un negocio sin seguro |
+| 20 | Why Your First Winning Bet Is the Most Expensive One | apuestas | apuestas deportivas en el móvil: la primera victoria se toma por talento y el margen de la casa vacía la cuenta |
 
 ## Banco de ideas (por categoría)
 
@@ -43,4 +44,4 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 - cripto y modas: comprar en la euforia de una moneda nueva · NFT y activos de moda que valen cero
 - hábitos que construyen: el interés compuesto contado como historia · el millonario de al lado (sueldo normal, patrimonio alto) · el fondo de emergencia que salva un negocio
 - seguros y riesgos: la salud como el gasto que nadie presupuesta
-- apuestas: casinos y la casa siempre gana · apuestas deportivas en el móvil
+- apuestas: casinos y la casa siempre gana
