@@ -2,8 +2,8 @@ When you open your banking app, the number looks like cash in a vault. Then a ru
 
 Chapters:
 0:00 The Hook
-0:20 The Pattern
-0:37 The Lesson
+0:15 The Pattern
+0:33 The Lesson
 
 Subscribe to Behind The Dollar for more stories from the shadows of finance.
 

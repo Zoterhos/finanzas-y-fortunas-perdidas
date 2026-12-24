@@ -1,7 +1,7 @@
 # Informe de subtítulos
 
 - Video: video-21
-- Escenas: 7 (de salida/video-21/escenas.md)
+- Escenas: 10 (de salida/video-21/escenas.md)
 - Tiempos: alineación forzada (MMS) del texto del guion
 - Control cruzado: Whisper: 140 palabras oídas
 - Palabras del guion: 140
@@ -12,10 +12,10 @@
 - Fin del último bloque: 53.47 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: BANK / RUN
-- Planos: 21
-- Transiciones usadas: flash ×1, iris ×2, parallax ×4, persiana ×5, sombra ×4, whip ×4
+- Planos: 24
+- Transiciones usadas: flash ×3, parallax ×3, persiana ×4, sombra ×6, whip ×7
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 15 s, metadatos y miniaturas 19 s, render 61 s, mezcla y comprobaciones 5 s
+- Tiempos por paso: escenas 0 s, subtítulos 23 s, metadatos y miniaturas 17 s, render 78 s, mezcla y comprobaciones 6 s
 
 ## Errores (0)
 
@@ -26,5 +26,6 @@
 
 ## Saldos por personaje
 
-- banquero: $40,000,000 (escena 1)
-- estratega: $2,000,000 (escena 4)
+- nuevo rico: $90,000 (escena 1) → $0 (escena 7)
+- banquero: $900,000,000 (escena 4) → $200,000,000 (escena 6)
+- estratega: $400,000 (escena 8) → $420,000 (escena 10)
