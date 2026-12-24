@@ -31,6 +31,7 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 19 | What Happens When You Cancel the Insurance You Never Use | seguros y riesgos | asimetría: confundir un pasado tranquilo con seguridad; el incendio que borra un negocio sin seguro |
 | 20 | Why Your First Winning Bet Is the Most Expensive One | apuestas | apuestas deportivas en el móvil: la primera victoria se toma por talento y el margen de la casa vacía la cuenta |
 | 21 | What Happens When Everyone Wants Their Money Back at Once | bancos y sistema | corrida bancaria: el saldo es una promesa, no un montón de billetes; un rumor y miles de decisiones razonables quiebran el banco |
+| 22 | What Happens When You Put Your Savings Into a Dream Restaurant | negocios caídos | confundir el amor por la cocina con talento para el negocio: costos fijos, mesas vacías y no fijar de antemano cuánto se puede perder |
 
 ## Banco de ideas (por categoría)
 
