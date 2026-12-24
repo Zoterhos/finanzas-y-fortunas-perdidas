@@ -30,6 +30,7 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 18 | Why You Keep Paying for a Decision You Already Regret | psicología | costo hundido: seguir metiendo dinero para no admitir la pérdida |
 | 19 | What Happens When You Cancel the Insurance You Never Use | seguros y riesgos | asimetría: confundir un pasado tranquilo con seguridad; el incendio que borra un negocio sin seguro |
 | 20 | Why Your First Winning Bet Is the Most Expensive One | apuestas | apuestas deportivas en el móvil: la primera victoria se toma por talento y el margen de la casa vacía la cuenta |
+| 21 | What Happens When Everyone Wants Their Money Back at Once | bancos y sistema | corrida bancaria: el saldo es una promesa, no un montón de billetes; un rumor y miles de decisiones razonables quiebran el banco |
 
 ## Banco de ideas (por categoría)
 
@@ -37,8 +38,8 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 - deportistas y famosos: atletas que ganan millones y quiebran tras retirarse · estrellas infantiles y el dinero que manejaron otros
 - psicología: por qué los ricos discretos odian las deudas
 - estafas: el falso gurú de trading en redes · estafas románticas que vacían cuentas · fraude de inversión "garantizada" con afinidad (iglesia, comunidad)
-- negocios caídos: empresa gigante que ignoró el cambio tecnológico · franquicia que parecía segura · restaurante soñado que quema los ahorros
-- bancos y sistema: corrida bancaria (cómo un rumor quiebra un banco) · el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
+- negocios caídos: empresa gigante que ignoró el cambio tecnológico · franquicia que parecía segura
+- bancos y sistema: el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
 - familia: divorcio y división de fortunas · ser el "banco" de todo el mundo
 - inmuebles: flipping de casas en la cima del mercado · el casero accidental
 - cripto y modas: comprar en la euforia de una moneda nueva · NFT y activos de moda que valen cero
