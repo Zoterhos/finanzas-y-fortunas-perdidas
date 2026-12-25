@@ -2,8 +2,8 @@ When someone wins the house in a divorce, it feels like saving the last piece of
 
 Chapters:
 0:00 The Hook
-0:25 The Pattern
-0:45 The Lesson
+0:19 The Pattern
+0:41 The Lesson
 
 Subscribe to Behind The Dollar for more stories from the shadows of finance.
 

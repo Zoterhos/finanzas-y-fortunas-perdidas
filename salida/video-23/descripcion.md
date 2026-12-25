@@ -2,8 +2,8 @@ When an athlete signs the biggest contract of a lifetime, the whole room believe
 
 Chapters:
 0:00 The Hook
-0:16 The Pattern
-0:37 The Lesson
+0:16 The Rise
+0:33 The Lesson
 
 Subscribe to Behind The Dollar for more stories from the shadows of finance.
 
