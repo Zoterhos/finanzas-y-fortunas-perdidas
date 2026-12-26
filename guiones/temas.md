@@ -35,6 +35,7 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 23 | What Happens When the Big Paychecks Stop at Thirty-Four | deportistas y famosos | atleta retirado: confundir una temporada con un sueldo; el ingreso se corta en un día y el tren de vida no |
 | 24 | What Happens When You Fight to Keep the House in a Divorce | familia | divorcio: ganar la casa y perder la liquidez; confundir un recuerdo con un activo y pagar la pelea por horas |
 | 25 | What Happens When You Send Money to Someone You Never Met | estafas | estafa romántica: confundir atención con prueba; el secreto aísla a la víctima y la deja sin testigos |
+| 26 | Why You Fix Your Car Before You See a Doctor | seguros y riesgos | salud como mantenimiento aplazado: esperar parece gratis hasta que la factura llega junta y se corta el ingreso |
 
 ## Banco de ideas (por categoría)
 
@@ -48,5 +49,4 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 - inmuebles: flipping de casas en la cima del mercado · el casero accidental
 - cripto y modas: comprar en la euforia de una moneda nueva · NFT y activos de moda que valen cero
 - hábitos que construyen: el interés compuesto contado como historia · el millonario de al lado (sueldo normal, patrimonio alto) · el fondo de emergencia que salva un negocio
-- seguros y riesgos: la salud como el gasto que nadie presupuesta
 - apuestas: casinos y la casa siempre gana
