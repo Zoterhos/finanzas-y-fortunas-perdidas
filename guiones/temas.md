@@ -34,13 +34,14 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 22 | What Happens When You Put Your Savings Into a Dream Restaurant | negocios caídos | confundir el amor por la cocina con talento para el negocio: costos fijos, mesas vacías y no fijar de antemano cuánto se puede perder |
 | 23 | What Happens When the Big Paychecks Stop at Thirty-Four | deportistas y famosos | atleta retirado: confundir una temporada con un sueldo; el ingreso se corta en un día y el tren de vida no |
 | 24 | What Happens When You Fight to Keep the House in a Divorce | familia | divorcio: ganar la casa y perder la liquidez; confundir un recuerdo con un activo y pagar la pelea por horas |
+| 25 | What Happens When You Send Money to Someone You Never Met | estafas | estafa romántica: confundir atención con prueba; el secreto aísla a la víctima y la deja sin testigos |
 
 ## Banco de ideas (por categoría)
 
 - historia: Tulip mania (1637, burbuja de tulipanes) · el crash de 1929 y los que compraban a crédito
 - deportistas y famosos: estrellas infantiles y el dinero que manejaron otros
 - psicología: por qué los ricos discretos odian las deudas
-- estafas: el falso gurú de trading en redes · estafas románticas que vacían cuentas · fraude de inversión "garantizada" con afinidad (iglesia, comunidad)
+- estafas: el falso gurú de trading en redes · fraude de inversión "garantizada" con afinidad (iglesia, comunidad)
 - negocios caídos: empresa gigante que ignoró el cambio tecnológico · franquicia que parecía segura
 - bancos y sistema: el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
 - familia: ser el "banco" de todo el mundo
