@@ -610,9 +610,11 @@ def mezclar(imagen: Path, audio: Path, sfx: Path, musica: Path | None, desde: fl
         cmd += ["-stream_loop", "-1", "-ss", str(desde), "-t", str(hasta - desde), "-i", str(musica)]
         # La música baja sola cuando hablas (sidechain).
         mezcla += ("[3:a]volume=0.35[m0];[v]asplit[v1][vk];[m0][vk]sidechaincompress=threshold=0.03:"
-                   "ratio=8:attack=20:release=400[m];[v1][s][m]amix=inputs=3:normalize=0[a]")
+                   "ratio=8:attack=20:release=400[m];[v1][s][m]amix=inputs=3:normalize=0[a0]")
     else:
-        mezcla += "[v][s]amix=inputs=2:normalize=0[a]"
+        mezcla += "[v][s]amix=inputs=2:normalize=0[a0]"
+    # YouTube reproduce a unos -14 LUFS y no sube lo que llega bajo: se entrega ya a ese nivel.
+    mezcla += ";[a0]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
     cmd += ["-filter_complex", mezcla, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)]
     subprocess.run(cmd, check=True)
