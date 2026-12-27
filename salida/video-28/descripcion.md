@@ -3,7 +3,7 @@ The loyal brother is selling his living room furniture. Two years earlier, two b
 Chapters:
 0:00 The Hook
 0:15 The Pattern
-0:34 The Lesson
+0:29 The Lesson
 
 Subscribe to Behind The Dollar for more stories from the shadows of finance.
 

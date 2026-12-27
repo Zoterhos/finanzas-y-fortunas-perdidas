@@ -1,21 +1,21 @@
 # Informe de subtítulos
 
 - Video: video-28
-- Escenas: 6 (de salida/video-28/escenas.md)
+- Escenas: 17 (de salida/video-28/escenas.md)
 - Tiempos: alineación forzada (MMS) del texto del guion
 - Control cruzado: Whisper: 128 palabras oídas
 - Palabras del guion: 127
 - Cuadradas con el audio: 127 (100 %)
 - Pausas reales en el mp3: 18
-- Bloques: 20
+- Bloques: 22
 - Duración del audio: 50.36 s
 - Fin del último bloque: 50.33 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: LOYAL AND / BROKE
 - Planos: 19
-- Transiciones usadas: parallax ×3, persiana ×6, sombra ×4, whip ×5
+- Transiciones usadas: flash ×4, iris ×1, parallax ×3, persiana ×4, sombra ×2, whip ×4
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 18 s, metadatos y miniaturas 2 s, render 53 s, mezcla y comprobaciones 5 s
+- Tiempos por paso: escenas 0 s, subtítulos 24 s, metadatos y miniaturas 2 s, render 108 s, mezcla y comprobaciones 8 s
 
 ## Errores (0)
 
@@ -31,5 +31,6 @@
 
 ## Saldos por personaje
 
-- heredero: $500,000 (escena 1)
-- estafador: $1,500,000 (escena 4)
+- heredero: $500,000 (inicio) → -$60,000 (escena 1) → $500,000 (escena 2) → $310,000 (escena 9) → $45,000 (escena 10) → -$60,000 (escena 11)
+- estratega: $500,000 (escena 2) → $512,000 (escena 6) → $548,000 (escena 13)
+- banquero: $10,000,000 (escena 11)
