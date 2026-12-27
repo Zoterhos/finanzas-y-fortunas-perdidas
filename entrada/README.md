@@ -30,6 +30,8 @@ hashtags: #Ponzi #Madoff
 
 - `titulo`: va como primera opción de título.
 - `miniatura`: 2 o 3 palabras para la portada (si no, se eligen solas).
+- `pregunta`: (opcional) letrero fijo arriba durante todo el video, p. ej. `Who wins: loyalty or logic?`
+  (máx. unos 28 caracteres). Lo de antes de ":" sale en dorado.
 - `idioma`: `en` o `es` (si no, se detecta).
 
 ## Ajustar un video

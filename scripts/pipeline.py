@@ -279,6 +279,8 @@ def main() -> None:
     palabras_guion = [{"w": p.texto, "inicio": p.inicio, "fin": p.fin} for p in del_guion]
     montaje = gv.construir_montaje(escenas, palabras_guion, bloques, *gv.FORMATOS["vertical"])
     montaje["textos"] = gv.TEXTOS[idioma]
+    # Pregunta fija arriba durante todo el video ("Who wins: loyalty or logic?"); sin ella no sale nada.
+    montaje["pregunta"] = str(meta.get("pregunta") or guion_txt.cabecera.get("pregunta") or "").strip()
     informe.errores += transiciones_seguidas(montaje)
     trabajo = carpeta / ".trabajo"
     trabajo.mkdir(exist_ok=True)

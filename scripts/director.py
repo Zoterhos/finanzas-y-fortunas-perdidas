@@ -26,6 +26,7 @@ import saldos
 
 CLAVES_CABECERA = {"titulo": "titulo", "título": "titulo", "title": "titulo",
                    "miniatura": "miniatura", "thumbnail": "miniatura",
+                   "pregunta": "pregunta", "question": "pregunta",
                    "idioma": "idioma", "language": "idioma", "hashtags": "hashtags"}
 
 # Palabras que delatan a cada arquetipo. "x*" = empieza por x; si no, palabra exacta o frase.

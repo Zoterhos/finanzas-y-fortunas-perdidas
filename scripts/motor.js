@@ -376,6 +376,27 @@
     ctx.restore();
   }
 
+  // Pregunta fija arriba durante todo el video: "WHO WINS: LOYALTY OR LOGIC?".
+  // Lo que va antes de ":" sale en color de marca y el resto en claro.
+  function preguntaFija(texto) {
+    const tx = texto.toUpperCase(), corte = tx.indexOf(':') + 1;
+    const a = tx.slice(0, corte), b = tx.slice(corte).trim();
+    const y = H * .07;
+    ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    let tam = 60, wa, wb, esp;
+    do {
+      tam -= 2; ctx.font = `900 ${tam}px Cinzel, serif`;
+      wa = a ? ctx.measureText(a).width : 0; wb = ctx.measureText(b).width; esp = a ? tam * .32 : 0;
+    } while (wa + esp + wb > W - 150 && tam > 30);
+    const ancho = wa + esp + wb, x = W / 2 - ancho / 2;
+    rr(x - 36, y - tam * .95, ancho + 72, tam * 1.9, 20);
+    ctx.fillStyle = '#07090d'; ctx.globalAlpha = .82; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.lineWidth = 4; ctx.strokeStyle = '#C9A24B'; ctx.stroke();
+    ctx.fillStyle = '#C9A24B'; ctx.fillText(a, x, y + 3);
+    ctx.fillStyle = '#F5F0E6'; ctx.fillText(b, x + wa + esp, y + 3);
+    ctx.restore();
+  }
+
   let bufA = null, bufB = null;
   function lienzo() { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
 
@@ -418,6 +439,7 @@
     for (const ob of TL.objetos || []) objeto(ob, t);
     for (const ed of TL.editoriales || []) editorial(ed, t);
     for (const st of TL.sellos) sello(st, t);
+    if (TL.pregunta) preguntaFija(TL.pregunta);
     for (const g of TL.subtitulos) subtitulo(g, t);
   };
 })();
