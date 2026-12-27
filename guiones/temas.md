@@ -37,6 +37,11 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 | 25 | What Happens When You Send Money to Someone You Never Met | estafas | estafa romántica: confundir atención con prueba; el secreto aísla a la víctima y la deja sin testigos |
 | 26 | Why You Fix Your Car Before You See a Doctor | seguros y riesgos | salud como mantenimiento aplazado: esperar parece gratis hasta que la factura llega junta y se corta el ingreso |
 | 27 | Why Almost Nobody Steals a Fortune in One Day | estafas | desfalco del empleado de confianza por niveles: $200, $9,000 y $140,000; llamar préstamo a lo que ya es robo |
+| 28 | What Happens When Two Brothers Inherit the Same $500,000 | herencias | comparación: el hermano leal conserva las acciones de la empresa del padre por duelo y acaba en deuda; el que vendió, tachado de frío, queda bien |
+
+## Series abiertas
+
+- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 1 de 3-4: video 28. Siguiente: otro arquetipo, decisión y desenlace.
 
 ## Banco de ideas (por categoría)
 
