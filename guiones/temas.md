@@ -4,7 +4,7 @@ La tarea diaria lee este archivo antes de escribir. Regla: no repetir un tema us
 su ángulo central; alternar categorías (no dos guiones seguidos de la misma categoría).
 Al escribir un guion nuevo, pasar su idea de "Banco de ideas" a "Usados".
 También usados fuera del repo (lote del 21-dic): dinero "seguro" que pierde contra la inflación · pagar solo el mínimo de la tarjeta.
-Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otro de máx. 75 s (~160-175 palabras). Reglas de MIKE: títulos largos de alta identificación, 4 tiempos implícitos (gancho, punto ciego, consecuencia en números/tiempo, regla mental + cierre), sin [ ] ni ( ).
+Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y un largo de máx. 60 s (115-135 palabras). Reglas de MIKE: títulos largos de alta identificación, 4 tiempos implícitos (gancho, punto ciego, consecuencia en números/tiempo, regla mental + cierre), sin [ ] ni ( ).
 
 ## Usados
 
@@ -36,6 +36,7 @@ Desde el 21-dic-2026: 2 videos diarios, uno de 50-60 s (~125-140 palabras) y otr
 | 24 | What Happens When You Fight to Keep the House in a Divorce | familia | divorcio: ganar la casa y perder la liquidez; confundir un recuerdo con un activo y pagar la pelea por horas |
 | 25 | What Happens When You Send Money to Someone You Never Met | estafas | estafa romántica: confundir atención con prueba; el secreto aísla a la víctima y la deja sin testigos |
 | 26 | Why You Fix Your Car Before You See a Doctor | seguros y riesgos | salud como mantenimiento aplazado: esperar parece gratis hasta que la factura llega junta y se corta el ingreso |
+| 27 | Why Almost Nobody Steals a Fortune in One Day | estafas | desfalco del empleado de confianza por niveles: $200, $9,000 y $140,000; llamar préstamo a lo que ya es robo |
 
 ## Banco de ideas (por categoría)
 
