@@ -162,7 +162,8 @@
     // Cinta de cotizaciones arriba.
     ctx.fillStyle = '#000'; ctx.fillRect(0, 170, W, 80);
     ctx.font = '800 40px "JetBrains Mono", monospace'; ctx.fillStyle = color;
-    const cinta = sube ? 'ORO +4.2%  ▲  BTC +12%  ▲  S&P +1.8%  ▲  ACCIONES +9%  ▲  ' : 'ORO -4.2%  ▼  BTC -31%  ▼  S&P -8.8%  ▼  DEUDA +98%  ▼  ';
+    const tc = (window.TEXTOS_VIDEO || {}).cinta || { oro: 'ORO', acciones: 'ACCIONES', deuda: 'DEUDA' };
+    const cinta = sube ? `${tc.oro} +4.2%  ▲  BTC +12%  ▲  S&P +1.8%  ▲  ${tc.acciones} +9%  ▲  ` : `${tc.oro} -4.2%  ▼  BTC -31%  ▼  S&P -8.8%  ▼  ${tc.deuda} +98%  ▼  `;
     const ancho = ctx.measureText(cinta).width, off = -(t * 260) % ancho;
     for (let x = off; x < W; x += ancho) ctx.fillText(cinta, x, 225);
     suelo(W, H, piso, '#0b1220', '#020306', 'rgba(56,189,248,.12)');
