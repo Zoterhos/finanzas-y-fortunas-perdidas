@@ -39,10 +39,11 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 | 27 | Why Almost Nobody Steals a Fortune in One Day | estafas | desfalco del empleado de confianza por niveles: $200, $9,000 y $140,000; llamar préstamo a lo que ya es robo |
 | 28 | What Happens When Two Brothers Inherit the Same $500,000 | herencias | comparación: el hermano leal conserva las acciones de la empresa del padre por duelo y acaba en deuda; el que vendió, tachado de frío, queda bien |
 | 29 | One Bought the Garage. One Kept the Paycheck. | emprendimiento | duelo empleo vs negocio propio: dos mecánicos con $30,000; el dueño casi quiebra y acaba vendiendo por $900,000 pero solo; el empleado pierde el puesto y debe un barco, pero nunca faltó a una cena |
+| 30 | The $2 Million Inheritance That Disappeared at Dinner | herencias | por niveles: el heredero siente culpa por no haber ganado el dinero y paga por todos ($200, $20,000, $1 million) hasta que le rechazan la tarjeta |
 
 ## Series abiertas
 
-- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 1 de 3-4: video 28. Siguiente: otro arquetipo, decisión y desenlace.
+- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 2 de 3-4: videos 28 y 30. Siguiente: otro arquetipo, decisión y desenlace.
 
 ## Banco de ideas (por categoría)
 
