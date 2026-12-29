@@ -40,10 +40,12 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 | 28 | What Happens When Two Brothers Inherit the Same $500,000 | herencias | comparación: el hermano leal conserva las acciones de la empresa del padre por duelo y acaba en deuda; el que vendió, tachado de frío, queda bien |
 | 29 | One Bought the Garage. One Kept the Paycheck. | emprendimiento | duelo empleo vs negocio propio: dos mecánicos con $30,000; el dueño casi quiebra y acaba vendiendo por $900,000 pero solo; el empleado pierde el puesto y debe un barco, pero nunca faltó a una cena |
 | 30 | The $2 Million Inheritance That Disappeared at Dinner | herencias | por niveles: el heredero siente culpa por no haber ganado el dinero y paga por todos ($200, $20,000, $1 million) hasta que le rechazan la tarjeta |
+| 31 | The House Flipper Was Rich Until Spring | inmuebles | duelo rapidez vs paciencia: dos amigos con $60,000; el que compra y revende casas llega a $400,000, compra cuatro a la vez con hipotecas y lo pierde todo; el que alquila una sola casa la conserva, pero nunca estrenó la maleta |
+| 32 | The Son Who Spent His Inheritance Before the Funeral | herencias | por niveles: hijo que pide prestado contra una herencia futura ($5,000, $95,000, $900,000) y no aparece en el testamento |
 
 ## Series abiertas
 
-- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 2 de 3-4: videos 28 y 30. Siguiente: otro arquetipo, decisión y desenlace.
+- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 3 de 3-4: videos 28, 30 y 32. Siguiente: otro arquetipo, decisión y desenlace.
 
 ## Banco de ideas (por categoría)
 
@@ -54,7 +56,7 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 - negocios caídos: empresa gigante que ignoró el cambio tecnológico · franquicia que parecía segura
 - bancos y sistema: el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
 - familia: ser el "banco" de todo el mundo
-- inmuebles: flipping de casas en la cima del mercado · el casero accidental
+- inmuebles: el casero accidental
 - cripto y modas: comprar en la euforia de una moneda nueva · NFT y activos de moda que valen cero
 - hábitos que construyen: el interés compuesto contado como historia · el millonario de al lado (sueldo normal, patrimonio alto) · el fondo de emergencia que salva un negocio
 - apuestas: casinos y la casa siempre gana
