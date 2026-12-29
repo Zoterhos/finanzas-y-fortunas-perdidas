@@ -129,9 +129,13 @@
     }
   }
 
+  // Arranque (28-dic, retención): la primera escena va con el personaje más grande y la imagen más clara.
+  const arranque = (plano) => plano.escena_inicio < .05;
+
   // Dónde va cada personaje según el tipo de plano.
   function colocar(plano) {
     const cs = plano.personajes;
+    if (arranque(plano) && cs.length === 1 && plano.tipo !== 'primer') return [{ c: cs[0], x: W / 2, y: H * .97, s: 3.1 }];
     if (plano.tipo === 'primer') {
       const c = cs[plano.foco % cs.length];
       return [{ c, x: W / 2, y: H * .37 + 340 * 3.1, s: 3.1 }];
@@ -160,6 +164,11 @@
     const zf = (1 + (zoom - 1) * .5) * (1 + .12 * empuje);
     ctx.translate(W / 2 + dx * .4, H / 2 + dy * .4); ctx.scale(zf, zf); ctx.translate(-W / 2, -H / 2);
     fondo(plano.mood, t, plano.semilla, plano.lugar);
+    if (arranque(plano)) {
+      // Aclara solo el escenario; el personaje conserva su contraste.
+      ctx.globalCompositeOperation = 'color-dodge'; ctx.fillStyle = 'rgb(105,100,92)'; ctx.fillRect(-W, -H, W * 3, H * 3);
+      ctx.globalCompositeOperation = 'source-over';
+    }
     ctx.restore();
 
     ctx.save();
@@ -177,7 +186,8 @@
         ch.tickerColor = v < 0 ? '#ef4444' : c.saldo > c.antes ? '#22c55e' : c.saldo < c.antes ? '#f97316' : null;
       } else { ch.ticker = ORIGINAL[Number(c.id)]; ch.tickerColor = null; }
       // Al empezar la escena entran caminando desde los lados.
-      const k = ease(desdeEscena / .7);
+      // En la primera escena ya están ahí: el cuadro 0 nunca sale vacío.
+      const k = arranque(plano) ? 1 : ease(desdeEscena / .7);
       const lado = lista.length === 1 ? (plano.dir > 0 ? 1 : -1) : (i < lista.length / 2 ? -1 : 1);
       let px = x + (1 - k) * lado * W * .75, py = y;
       if (k < 1) py -= Math.abs(Math.sin(desdeEscena * 14)) * 28 * s;
@@ -331,9 +341,10 @@
     if (local < 0 || t > st.fin) return;
     const k = easeBack(local / .22), alfa = Math.min(1, (st.fin - t) / .2);
     ctx.save(); ctx.globalAlpha = alfa;
-    ctx.translate(W / 2, H * .2); ctx.rotate(-.12); ctx.scale(2.4 - 1.4 * k, 2.4 - 1.4 * k);
+    ctx.translate(W / 2, H * (st.inicio < 1.5 ? .155 : .2)); ctx.rotate(-.12); ctx.scale(2.4 - 1.4 * k, 2.4 - 1.4 * k);
     ctx.font = '900 120px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const ancho = ctx.measureText(st.texto).width + 80;
+    ctx.fillStyle = 'rgba(7,9,13,.78)'; ctx.fillRect(-ancho / 2, -85, ancho, 170);  // se lee sobre cualquier fondo
     ctx.lineWidth = 14; ctx.strokeStyle = st.color; ctx.strokeRect(-ancho / 2, -85, ancho, 170);
     ctx.fillStyle = st.color; ctx.fillText(st.texto, 0, 6);
     ctx.restore();
@@ -378,11 +389,14 @@
 
   // Pregunta fija arriba durante todo el video: "WHO WINS: LOYALTY OR LOGIC?".
   // Lo que va antes de ":" sale en color de marca y el resto en claro.
-  function preguntaFija(texto) {
+  // Entra a los 1,5 s: el primer segundo es solo para la imagen (28-dic, retención).
+  function preguntaFija(texto, t) {
+    const entra = ease((t - 1.5) / .35);
+    if (entra <= 0) return;
     const tx = texto.toUpperCase(), corte = tx.indexOf(':') + 1;
     const a = tx.slice(0, corte), b = tx.slice(corte).trim();
     const y = H * .07;
-    ctx.save(); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.save(); ctx.translate(0, -H * .12 * (1 - entra)); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     let tam = 60, wa, wb, esp;
     do {
       tam -= 2; ctx.font = `900 ${tam}px Cinzel, serif`;
@@ -408,7 +422,7 @@
     personajes(plano, t, local, empuje);
     ctx.restore();
     const v = ctx.createRadialGradient(W / 2, H / 2, W * .45, W / 2, H / 2, H * .75);
-    v.addColorStop(0, 'transparent'); v.addColorStop(1, 'rgba(0,0,0,.75)');
+    v.addColorStop(0, 'transparent'); v.addColorStop(1, arranque(plano) ? 'rgba(0,0,0,.3)' : 'rgba(0,0,0,.75)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.globalAlpha = .3; ctx.fillStyle = ctx.createPattern(grainCanvas, 'repeat');
     ctx.translate((t * 613) % 256, (t * 331) % 256); ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore();
@@ -439,7 +453,7 @@
     for (const ob of TL.objetos || []) objeto(ob, t);
     for (const ed of TL.editoriales || []) editorial(ed, t);
     for (const st of TL.sellos) sello(st, t);
-    if (TL.pregunta) preguntaFija(TL.pregunta);
+    if (TL.pregunta) preguntaFija(TL.pregunta, t);
     for (const g of TL.subtitulos) subtitulo(g, t);
   };
 })();
