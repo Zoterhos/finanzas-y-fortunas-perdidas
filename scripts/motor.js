@@ -344,6 +344,7 @@
     ctx.translate(W / 2, H * (st.inicio < 1.5 ? .155 : .2)); ctx.rotate(-.12); ctx.scale(2.4 - 1.4 * k, 2.4 - 1.4 * k);
     ctx.font = '900 120px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const ancho = ctx.measureText(st.texto).width + 80;
+    ctx.fillStyle = 'rgba(7,9,13,.78)'; ctx.fillRect(-ancho / 2, -85, ancho, 170);  // se lee sobre cualquier fondo
     ctx.lineWidth = 14; ctx.strokeStyle = st.color; ctx.strokeRect(-ancho / 2, -85, ancho, 170);
     ctx.fillStyle = st.color; ctx.fillText(st.texto, 0, 6);
     ctx.restore();
