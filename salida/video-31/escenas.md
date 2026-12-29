@@ -30,11 +30,11 @@ Then he did it again.
 ## estratega: normal $60,000 [calle]
 The patient one bought one small house and rented it.
 
-## estratega: panico $60,000 > $41,000 [ruina]
+## estratega: panico $60,000 > $41,000 [mansion]
 * TEST 1: WINTER
 That winter, the pipes burst.
 
-## estratega: normal $41,000 [mansion]
+## estratega: normal $41,000 [oficina]
 The patient one paid, and ate at home for months.
 
 ## falso rico: euforia $180,000 [aeropuerto]
