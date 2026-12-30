@@ -41,9 +41,6 @@ Then one statement
 came to the house.
 
 10
-00:00:24,233 --> 00:00:25,667
+00:00:24,233 --> 00:00:26,867
 She did not shout.
-
-11
-00:00:25,700 --> 00:00:26,867
 She made copies.
