@@ -15,16 +15,15 @@
 - Planos: 22
 - Transiciones usadas: flash ×3, iris ×3, parallax ×3, persiana ×1, sombra ×4, whip ×7
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 27 s, metadatos y miniaturas 11 s, render 119 s, mezcla y comprobaciones 8 s
+- Tiempos por paso: escenas 0 s, subtítulos 19 s, metadatos y miniaturas 2 s, render 66 s, mezcla y comprobaciones 6 s
 
 ## Errores (0)
 
 ## Avisos (0)
 
-## Palabras que la transcripción oyó distinto y se dejaron como en el guion (3)
+## Palabras que la transcripción oyó distinto y se dejaron como en el guion (2)
 - «—» → «$40,000.»
 - «—» → «$50,000»
-- «lion» → «line»
 
 ## Saldos por personaje
 

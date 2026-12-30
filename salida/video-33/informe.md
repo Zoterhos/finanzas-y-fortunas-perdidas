@@ -8,17 +8,17 @@
 - Cuadradas con el audio: 58 (100 %)
 - Pausas reales en el mp3: 12
 - Bloques: 11
-- Duración del audio: 26.83 s
-- Fin del último bloque: 26.80 s
+- Duración del audio: 27.25 s
+- Fin del último bloque: 26.87 s
 - Desfase máximo inicio de bloque / voz: 0.03 s
 - Miniatura: SHE MADE / COPIES
-- Tiempos por paso: escenas 0 s, subtítulos 10 s, metadatos y miniaturas 18 s
+- Tiempos por paso: escenas 0 s, subtítulos 11 s, metadatos y miniaturas 2 s
 
 ## Errores (1)
-- Bloque 11 (25.7 s): «She made copies.»: dura 1.10 s
+- Bloque 11 (25.7 s): «She made copies.»: dura 1.17 s
 
 ## Avisos (4)
-- Alineación con poca confianza (0.12) en «five,» hacia 7.2 s
+- Alineación con poca confianza (0.11) en «five,» hacia 7.2 s
 - Alineación con poca confianza (0.12) en «$40,000» hacia 8.0 s
 - Alineación con poca confianza (0.18) en «$700,000» hacia 12.2 s
 - Bloque 11 (25.7 s): «She made copies.»: 3 palabras (la frase del guion es así de corta)
