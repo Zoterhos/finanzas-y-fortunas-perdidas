@@ -27,7 +27,7 @@ One kept a notebook, and let people pay later.
 ## estratega: normal $40,000 [oficina]
 The other hung a sign that said cash only.
 
-## nuevo rico: panico $40,000 > $12,000 [ruina]
+## nuevo rico: panico $40,000 > $12,000 [oficina]
 * TEST 1: WINTER
 That winter, the factory closed.
 
