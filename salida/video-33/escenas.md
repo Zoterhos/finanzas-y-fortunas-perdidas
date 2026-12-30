@@ -38,7 +38,4 @@ It was a divorce he had been paying for in advance.
 Then one statement came to the house.
 
 ## estafador: panico suda $700,000 [mansion]
-She did not shout.
-
-## estafador: panico $700,000 + banquero: normal $10,000,000 [oficina]
-She made copies.
+She did not shout. She made copies.
