@@ -42,10 +42,13 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 | 30 | The $2 Million Inheritance That Disappeared at Dinner | herencias | por niveles: el heredero siente culpa por no haber ganado el dinero y paga por todos ($200, $20,000, $1 million) hasta que le rechazan la tarjeta |
 | 31 | The House Flipper Was Rich Until Spring | inmuebles | duelo rapidez vs paciencia: dos amigos con $60,000; el que compra y revende casas llega a $400,000, compra cuatro a la vez con hipotecas y lo pierde todo; el que alquila una sola casa la conserva, pero nunca estrenó la maleta |
 | 32 | The Son Who Spent His Inheritance Before the Funeral | herencias | por niveles: hijo que pide prestado contra una herencia futura ($5,000, $95,000, $900,000) y no aparece en el testamento |
+| 33 | What Happens When You Hide Money From the Person You Married | familia | por niveles: marido que esconde dinero a su esposa ($300, $40,000, $700,000) y el juez se lo da todo a ella; la llamaba protección y era un divorcio pagado por adelantado |
+| 34 | Everyone on the Street Owed Him Money | negocios de barrio | duelo confianza vs cautela: dos tenderos con $40,000; el que fía casi quiebra pero la calle le paga cuando lo pide y conserva la tienda; el de "cash only" ahorra el doble y cierra sin clientes; giro: el que fiaba cuelga el letrero de "cash only" |
 
 ## Series abiertas
 
 - Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 3 de 3-4: videos 28, 30 y 32. Siguiente: otro arquetipo, decisión y desenlace.
+- Dinero y divorcio (abierta el 30-dic-2026 por el video 24: 165 vistas frente a una mediana de ~45). Van 1 de 3-4: video 33. Siguiente: otro arquetipo, decisión y desenlace.
 
 ## Banco de ideas (por categoría)
 
