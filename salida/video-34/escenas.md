@@ -11,7 +11,7 @@ Duelo confianza o cautela: mismo saldo inicial ($40,000). El que fía (nuevo ric
 el cauto (estratega) dobla sus ahorros, se queda sin clientes y cierra. El banquero es el dueño del local.
 -->
 
-## nuevo rico: panico $40,000 > $300 [tienda] ! EMPTY SHELVES
+## nuevo rico: panico $40,000 > $300 [bolsa] ! NOBODY PAID
 His shelves are empty.
 
 ## nuevo rico: panico $300 [calle]
@@ -27,7 +27,7 @@ One kept a notebook, and let people pay later.
 ## estratega: normal $40,000 [oficina]
 The other hung a sign that said cash only.
 
-## nuevo rico: panico $40,000 > $12,000 [bolsa]
+## nuevo rico: panico $40,000 > $12,000 [ruina]
 * TEST 1: WINTER
 That winter, the factory closed.
 
