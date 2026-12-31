@@ -1,7 +1,7 @@
 # Informe de subtítulos
 
 - Video: video-35
-- Escenas: 17 (de salida/video-35/escenas.md)
+- Escenas: 18 (de salida/video-35/escenas.md)
 - Tiempos: alineación forzada (MMS) del texto del guion
 - Control cruzado: Whisper: 137 palabras oídas
 - Palabras del guion: 136
@@ -13,9 +13,9 @@
 - Desfase máximo inicio de bloque / voz: 0.05 s
 - Miniatura: NOBODY / KNEW
 - Planos: 23
-- Transiciones usadas: flash ×1, iris ×2, parallax ×2, persiana ×7, sombra ×2, whip ×8
+- Transiciones usadas: flash ×2, iris ×1, parallax ×3, persiana ×6, sombra ×2, whip ×8
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 27 s, metadatos y miniaturas 3 s, render 123 s, mezcla y comprobaciones 8 s
+- Tiempos por paso: escenas 0 s, subtítulos 28 s, metadatos y miniaturas 3 s, render 123 s, mezcla y comprobaciones 8 s
 
 ## Errores (0)
 
@@ -32,5 +32,5 @@
 
 ## Saldos por personaje
 
-- falso: $80,000 (inicio) → $61,000 (escena 1) → $80,000 (escena 3) → $52,000 (escena 7) → $38,000 (escena 10) → $600 (escena 12) → $9,000 (escena 14) → -$70,000 (escena 15)
-- visionario: $80,000 (escena 3) → $81,000 (escena 5) → $84,000 (escena 11) → $95,000 (escena 16)
+- visionario: $80,000 (inicio) → $61,000 (escena 1) → $80,000 (escena 3) → $52,000 (escena 8) → $38,000 (escena 11) → $600 (escena 13) → $9,000 (escena 15) → -$70,000 (escena 16)
+- estratega: $80,000 (escena 3) → $81,000 (escena 6) → $84,000 (escena 12) → $95,000 (escena 17)
