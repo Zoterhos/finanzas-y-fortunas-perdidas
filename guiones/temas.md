@@ -46,10 +46,12 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 | 34 | Everyone on the Street Owed Him Money | negocios de barrio | duelo confianza vs cautela: dos tenderos con $40,000; el que fía casi quiebra pero la calle le paga cuando lo pide y conserva la tienda; el de "cash only" ahorra el doble y cierra sin clientes; giro: el que fiaba cuelga el letrero de "cash only" |
 | 35 | Two Men Were Fired. Only One Told His Wife. | trabajo y despido | duelo orgullo vs dinero en mano: dos gerentes despedidos con $80,000; el orgulloso finge que sigue trabajando, casi se queda en cero y consigue un puesto mejor, pero debe un préstamo que ocultó; el práctico reparte paquetes, acepta la mitad del sueldo y acaba con $95,000 y un escritorio junto a la puerta |
 | 36 | The $90,000 Loan That Survived the Divorce | familia | por niveles: ella se queda el barco y su préstamo, pero siguen las dos firmas ($900, $14,000, $90,000) y el banco vacía la cuenta de él; un divorcio acaba con el matrimonio, no con la firma |
+| 37 | The Grandson Who Inherited a Mansion and Slept in His Coat | herencias | por niveles: nieto que hereda una mansión y $700,000 y se niega a venderla por orgullo familiar; la calefacción, los impuestos y el techo ($8,000, $90,000, $600,000) se lo comen todo: un regalo también pasa factura |
+| 38 | Who Ends Up Ahead: The Lucky Waiter or the Careful One? | cripto y modas | duelo suerte vs hábito: dos camareros con $10,000; el de la moneda de moda llega a $700,000 y acaba con $900 y el delantal, pero le compró una casa a su madre; el que ahorra cada viernes tiene $40,000 y su madre sigue de alquiler |
 
 ## Series abiertas
 
-- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). Van 3 de 3-4: videos 28, 30 y 32. Siguiente: otro arquetipo, decisión y desenlace.
+- Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). El 1-ene-2027 el video 30 llevaba 332 vistas frente a una mediana de ~40. COMPLETA, 4 de 4: videos 28, 30, 32 y 37. No abrir otra de herencias hasta ver cómo va el 37.
 - Dinero y divorcio (abierta el 30-dic-2026 por el video 24: 165 vistas frente a una mediana de ~45). Van 2 de 3-4: videos 33 y 36. Siguiente: otro arquetipo, decisión y desenlace.
 
 ## Banco de ideas (por categoría)
@@ -62,6 +64,6 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 - bancos y sistema: el trader solitario que hundió un banco centenario · la inflación como impuesto silencioso
 - familia: ser el "banco" de todo el mundo
 - inmuebles: el casero accidental
-- cripto y modas: comprar en la euforia de una moneda nueva · NFT y activos de moda que valen cero
+- cripto y modas: NFT y activos de moda que valen cero
 - hábitos que construyen: el interés compuesto contado como historia · el millonario de al lado (sueldo normal, patrimonio alto) · el fondo de emergencia que salva un negocio
 - apuestas: casinos y la casa siempre gana
