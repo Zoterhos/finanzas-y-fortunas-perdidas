@@ -15,7 +15,7 @@
 - Planos: 12
 - Transiciones usadas: flash ×1, iris ×1, parallax ×2, persiana ×3, whip ×4
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 14 s, metadatos y miniaturas 3 s, render 48 s, mezcla y comprobaciones 4 s
+- Tiempos por paso: escenas 0 s, subtítulos 15 s, metadatos y miniaturas 13 s, render 48 s, mezcla y comprobaciones 4 s
 
 ## Errores (0)
 

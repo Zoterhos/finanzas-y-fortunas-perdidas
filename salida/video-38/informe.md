@@ -1,7 +1,7 @@
 # Informe de subtítulos
 
 - Video: video-38
-- Escenas: 19 (de salida/video-38/escenas.md)
+- Escenas: 20 (de salida/video-38/escenas.md)
 - Tiempos: alineación forzada (MMS) del texto del guion
 - Control cruzado: Whisper: 139 palabras oídas
 - Palabras del guion: 135
@@ -15,7 +15,7 @@
 - Planos: 24
 - Transiciones usadas: flash ×3, iris ×2, parallax ×5, persiana ×6, sombra ×1, whip ×6
 - Tramos quietos > 1.5 s: 0
-- Tiempos por paso: escenas 0 s, subtítulos 27 s, metadatos y miniaturas 2 s, render 81 s, mezcla y comprobaciones 7 s
+- Tiempos por paso: escenas 0 s, subtítulos 30 s, metadatos y miniaturas 2 s, render 81 s, mezcla y comprobaciones 7 s
 
 ## Errores (0)
 
@@ -38,5 +38,5 @@
 
 ## Saldos por personaje
 
-- nuevo rico: $700,000 (inicio) → $100,000 (escena 1) → $700,000 (escena 3) → $10,000 (escena 4) → $700,000 (escena 10) → $900 (escena 13)
-- estratega: $10,000 (escena 4) → $10,400 (escena 6) → $1,200 (escena 8) → $3,000 (escena 12) → $40,000 (escena 15)
+- nuevo rico: $700,000 (inicio) → $100,000 (escena 1) → $700,000 (escena 3) → $10,000 (escena 4) → $700,000 (escena 10) → $900 (escena 14)
+- estratega: $10,000 (escena 4) → $10,400 (escena 6) → $1,200 (escena 8) → $3,000 (escena 12) → $40,000 (escena 16)
