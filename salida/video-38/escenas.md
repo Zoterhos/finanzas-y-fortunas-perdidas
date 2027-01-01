@@ -48,7 +48,10 @@ By summer, it was worth $700,000.
 The lucky one quit,
 
 ## nuevo rico: euforia $700,000 + estratega: normal abatido $3,000 [lounge]
-and came back to be served. The careful one poured his wine.
+and came back to be served.
+
+## estratega: normal abatido $3,000 [lounge]
+The careful one poured his wine.
 
 ## nuevo rico: panico $700,000 > $900 [bolsa]
 * TEST 3: THE FALL

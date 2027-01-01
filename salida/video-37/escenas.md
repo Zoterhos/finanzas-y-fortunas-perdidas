@@ -23,7 +23,7 @@ The first winter cost $8,000.
 * YEAR 2
 By year two, taxes took $90,000.
 
-## heredero: panico $602,000 > $2,000 [ruina]
+## heredero: panico abatido $602,000 > $2,000 [mansion]
 * YEAR 5
 In year five, the roof took $600,000.
 
