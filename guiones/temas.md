@@ -48,11 +48,13 @@ Desde el 27-dic-2026: 2 videos diarios, un corto de 20-30 s (52-68 palabras) y u
 | 36 | The $90,000 Loan That Survived the Divorce | familia | por niveles: ella se queda el barco y su préstamo, pero siguen las dos firmas ($900, $14,000, $90,000) y el banco vacía la cuenta de él; un divorcio acaba con el matrimonio, no con la firma |
 | 37 | The Grandson Who Inherited a Mansion and Slept in His Coat | herencias | por niveles: nieto que hereda una mansión y $700,000 y se niega a venderla por orgullo familiar; la calefacción, los impuestos y el techo ($8,000, $90,000, $600,000) se lo comen todo: un regalo también pasa factura |
 | 38 | Who Ends Up Ahead: The Lucky Waiter or the Careful One? | cripto y modas | duelo suerte vs hábito: dos camareros con $10,000; el de la moneda de moda llega a $700,000 y acaba con $900 y el delantal, pero le compró una casa a su madre; el que ahorra cada viernes tiene $40,000 y su madre sigue de alquiler |
+| 39 | Number One on the Radio, Broke at Home | deportistas y famosos | duelo dinero ya vs derechos: dos compositores con $20,000; el que vende la canción y firma con el sello por $300,000 acaba sin piano y debiendo más de lo que ganó, mientras su canción es número uno; el que no firma pierde la oferta, cobra cada mes por una película y tiene $400,000, pero su hermana ya no lo llama |
+| 40 | Why Smart People Stop Opening Their Mail | deuda | por niveles: miedo a abrir el sobre (efecto avestruz): una factura de $140 pasa a $2,000 y $16,000 y la ciudad subasta la casa; tenía el dinero, no el valor de mirar |
 
 ## Series abiertas
 
 - Riqueza heredada sin ganarla (abierta el 27-dic-2026 por el video 07: 1,210 vistas frente a una mediana de ~50). El 1-ene-2027 el video 30 llevaba 332 vistas frente a una mediana de ~40. COMPLETA, 4 de 4: videos 28, 30, 32 y 37. No abrir otra de herencias hasta ver cómo va el 37.
-- Dinero y divorcio (abierta el 30-dic-2026 por el video 24: 165 vistas frente a una mediana de ~45). Van 2 de 3-4: videos 33 y 36. Siguiente: otro arquetipo, decisión y desenlace.
+- Dinero y divorcio (abierta el 30-dic-2026 por el video 24: 165 vistas frente a una mediana de ~45). Van 2 de 3-4: videos 33 y 36. El 2-ene-2027 el video 24 iba en 167 frente a una mediana de ~66 (ya no llega a 3 veces) y el 33 en 79: en pausa.
 
 ## Banco de ideas (por categoría)
 
